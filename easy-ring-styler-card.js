@@ -1,11 +1,11 @@
-// Version: v2026.10.16.39
+// Version: v2026.10.16.40
 /*!
  * Easy Ring Styler - a Ring camera card with an arrangeable control layout.
- * Build:  2026.10.16.39
+ * Build:  2026.10.16.40
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.10.16.39";
+const RV_BUILD = "2026.10.16.40";
 console.info(
   "%c Easy Ring Styler %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -641,7 +641,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.snapshot_capture": "Aufnahmemethode",
   "editor.snapshot_capture_server": "Home Assistant anfragen (liefert evtl. ein altes Bild)",
   "editor.snapshot_capture_live": "Bild vom Bildschirm aufnehmen (echt in Echtzeit)",
-  "editor.helper_snapshot_capture": "Home Assistant fragt die Kamera-Integration nach einem Standbild, das bei Ring oft veraltet ist. Die Bildschirmaufnahme erfasst genau das laufende Bild. Erfordert eine laufende Live-Ansicht und speichert nur in /media-Ordner.",
+  "editor.helper_snapshot_capture": "Home Assistant fragt die Kamera-Integration nach einem Standbild, das bei Ring oft veraltet ist. Die Bildschirmaufnahme erfasst genau das laufende Bild. Erfordert eine laufende Live-Ansicht und speichert nur in /media-Ordner. Home Assistant erlaubt das Hochladen nur Admin-Benutzern; für andere Benutzer speichert die Karte automatisch über Home Assistant.",
   "editor.snapshot_source": "Schnappschuss aufnehmen von",
   "editor.snapshot_source_auto": "Automatisch (Geräte-Schnappschusskamera, sonst Live)",
   "editor.snapshot_source_snapshot": "Geräte-Schnappschusskamera",
@@ -895,6 +895,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "snapshot.take": "Schnappschuss aufnehmen",
   "snapshot.saving": "Schnappschuss wird aufgenommen",
   "snapshot.saved": "Schnappschuss gespeichert",
+  "snapshot.server_fallback": "Die Bildschirmaufnahme braucht einen Admin-Benutzer, daher hat Home Assistant den Schnappschuss gespeichert (evtl. ein älteres Bild).",
   "snapshot.unavailable": "Schnappschuss-Kamera nicht verfügbar.",
   "snapshot.write_failed": "Home Assistant kann nicht in den Schnappschuss-Ordner schreiben.",
   "snapshot.camera_failed": "Die Kamera konnte keinen Schnappschuss bereitstellen.",
@@ -971,7 +972,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.snapshot_capture": "Capture method",
   "editor.snapshot_capture_server": "Ask Home Assistant (may return a cached frame)",
   "editor.snapshot_capture_live": "Grab the frame on screen (true real time)",
-  "editor.helper_snapshot_capture": "Home Assistant asks the camera integration for a still, which for Ring is often an old cached image. Grabbing the on-screen frame captures exactly what is playing. It needs Live running and saves only to /media folders.",
+  "editor.helper_snapshot_capture": "Home Assistant asks the camera integration for a still, which for Ring is often an old cached image. Grabbing the on-screen frame captures exactly what is playing. It needs Live running and saves only to /media folders. Home Assistant only lets admin users upload, so for other users the card saves through Home Assistant instead.",
   "editor.snapshot_source": "Take snapshot from",
   "editor.snapshot_source_auto": "Automatic (device snapshot camera, else live)",
   "editor.snapshot_source_snapshot": "Device snapshot camera",
@@ -1225,6 +1226,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "snapshot.take": "Take snapshot",
   "snapshot.saving": "Taking snapshot",
   "snapshot.saved": "Snapshot saved",
+  "snapshot.server_fallback": "On-screen capture needs an admin user, so Home Assistant saved this snapshot instead (it may be an older frame).",
   "snapshot.unavailable": "Snapshot camera unavailable.",
   "snapshot.write_failed": "Home Assistant cannot write to the snapshot folder.",
   "snapshot.camera_failed": "The camera could not provide a snapshot.",
@@ -8913,6 +8915,37 @@ function rvOrderSel() {
   Ln.__rvWrapped = !0;
 })();
 
+/* ===== Snapshot routing: on-screen capture needs an admin ===== */
+/* The on-screen frame is saved through Home Assistant's media upload endpoint,
+   which only admin users may call. For anyone else the card falls back to
+   camera.snapshot (any user may call it), and says so once per session. */
+function rvCanUploadFrames(hass) {
+  return !(hass && hass.user && hass.user.is_admin === false);
+}
+const RV_FORBIDDEN = "forbidden";
+function rvSnapshotRouter(dialog, upstream, capture) {
+  return async () => {
+    const cfg = dialog.config;
+    if (!cfg || cfg.snapshot_capture !== "live_frame") return upstream();
+    if (rvCanUploadFrames(dialog.hass)) {
+      const result = await capture(dialog);
+      if (result !== RV_FORBIDDEN) return result;
+    }
+    if (!dialog.__rvFallbackNoted) {
+      dialog.__rvFallbackNoted = !0;
+      const message = s(dialog.hass, "snapshot.server_fallback");
+      console.info("[easy-ring-styler] " + message);
+      dialog.statusAnnouncement = message;
+      try {
+        dialog.dispatchEvent(new CustomEvent("hass-notification", { detail: { message }, bubbles: !0, composed: !0 }));
+      } catch {
+        // Notification is optional.
+      }
+    }
+    return upstream();
+  };
+}
+
 /* ===== Ring View layout spike: live frame capture ===== */
 /* camera.snapshot is served by the camera integration, and for Ring that means a
    cached still - both the Ring-MQTT interval camera and the official live camera
@@ -8985,9 +9018,11 @@ function rvOrderSel() {
     });
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      throw new Error(
+      const err = new Error(
         "Upload rejected (" + response.status + ") " + detail.slice(0, 200)
       );
+      err.status = response.status;
+      throw err;
     }
   }
 
@@ -9037,6 +9072,11 @@ function rvOrderSel() {
         }
       }, 2e3);
     } catch (err) {
+      if (err && (err.status === 401 || err.status === 403)) {
+        // Not allowed to upload (non-admin): let the router save it through Home Assistant.
+        dialog.snapshotActionStatus = "idle";
+        return RV_FORBIDDEN;
+      }
       console.warn("[easy-ring-styler] live frame capture failed:", err);
       const message = s(dialog.hass, Ln(err));
       dialog.snapshotActionStatus = "error";
@@ -9060,13 +9100,7 @@ function rvOrderSel() {
     if (origUpdated) origUpdated.call(this, changed);
     if (this.__rvCaptureWrapped) return;
     this.__rvCaptureWrapped = !0;
-    const upstream = this.takeSnapshot;
-    this.takeSnapshot = async () => {
-      if (this.config && this.config.snapshot_capture === "live_frame") {
-        return captureLiveFrame(this);
-      }
-      return upstream();
-    };
+    this.takeSnapshot = rvSnapshotRouter(this, this.takeSnapshot, captureLiveFrame);
   };
 
   D.prototype.__rvLiveCapturePatched = !0;

@@ -1,5 +1,18 @@
 # Changelog
 
+## v2026.10.16.40
+
+Snapshots work for every user.
+
+### Changed
+
+- **On-screen capture falls back for non-admin users.** Home Assistant only lets admin users upload
+  files, so *Grab the frame on screen* failed with "Upload rejected (401)" for anyone else. The card
+  now saves through Home Assistant instead (the *Ask Home Assistant* method, which any user may use)
+  and says so once per session. It does the same if an upload is rejected for any other permission
+  reason. Admin users are unchanged.
+- The **Capture method** help in the editor says that on-screen capture needs an admin user.
+
 ## v2026.10.16.39
 
 Faster on older tablets, and the live stream starts sooner.

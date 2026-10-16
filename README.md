@@ -2,7 +2,7 @@
 
 A Home Assistant Dashboard **custom card** for **Ring cameras and doorbells**: recordings, live view, two-way audio, door release and snapshots in one viewer, with a **fully arrangeable control layout**, two recording sources side by side, real-time frame capture, ding **and** motion alerts, and a complete visual editor.
 
-Current build: **v2026.10.16.39** · full history in [CHANGELOG.md](CHANGELOG.md)
+Current build: **v2026.10.16.40** · full history in [CHANGELOG.md](CHANGELOG.md)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Ltek&repository=easy-ring-styler-card&category=plugin)
 
@@ -82,7 +82,7 @@ live_entity: camera.front_door_live_view
       - /config/www
   ```
 
-- **Live frame capture** needs Live playing in the card and a `/media` folder — it uploads through the media source, which can't write to `/config/www`.
+- **Live frame capture** needs Live playing in the card, a `/media` folder — it uploads through the media source, which can't write to `/config/www` — and an **admin** user: Home Assistant only lets admins upload. For other users the card saves through Home Assistant instead (the *Ask Home Assistant* method) and says so once.
 
 ## Concepts
 
@@ -118,6 +118,7 @@ Everything is in the visual editor (Card behavior · Recording playback · Live 
 | Works without a dashboard open | yes | **no** — it runs in the browser |
 | Can save to `/media` | yes | yes |
 | Can save to `/config/www` | yes (with `allowlist_external_dirs`) | **no** — uploads go through the media source |
+| Who can use it | any user | **admin users** — others fall back to *Ask Home Assistant* automatically |
 | Resolution | Ring's stored image | whatever the stream is delivering |
 
 If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh may never arrive and *Ask Home Assistant* times out after fifteen seconds. Switch that camera's snapshot mode to one including on-demand or Ding, set **Take snapshot from** to the live view camera, or use the on-screen capture. Snapshot errors from Home Assistant are logged, and a folder missing from `allowlist_external_dirs` says so.
@@ -132,7 +133,7 @@ If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh ma
 ## Notes & limitations
 
 - **`camera.snapshot` can't produce a live Ring frame.** Both Ring paths return a stored still. On-screen capture is the only route to a current image, and only while Live is playing.
-- **On-screen capture saves to `/media` only.**
+- **On-screen capture saves to `/media` only, and only for admin users.** Home Assistant's upload endpoint is admin-only; a non-admin's snapshot is saved by Home Assistant instead, which for Ring is usually a cached still.
 - **A still image can't play Live on the card.** A centre tap set to Live or Recording opens the larger view in still-image mode.
 - **Placement is shared by the card and the fullscreen viewer**; only **Outside the Parameter** is card-specific.
 - **Recording and Live are one toggle** — a single pill with grouped keyboard navigation; the two recordings are separate buttons within it.
