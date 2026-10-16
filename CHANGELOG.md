@@ -1,6 +1,56 @@
 # Changelog
 
-## [2026.09.25.37]
+## v2026.10.16.39
+
+Faster on older tablets, and the live stream starts sooner.
+
+### Added
+
+- **Reduce effects** (Card appearance): Automatic / On / Off. Removes the frosted-glass blur
+  behind the controls that sit over the video, which older GPUs redraw on every video frame.
+  The controls get a slightly darker background instead. Automatic turns it on for Android
+  devices with 4 or fewer CPU cores or 3 GB or less memory, and when reduced motion is requested.
+
+### Changed
+
+- The viewer only redraws when one of its own camera's entities changes. Before, it redrew
+  on every state change in Home Assistant, and re-measured its control layout each time,
+  while the video was starting and playing.
+- The camera player is loaded while the dashboard is idle, so the first live view doesn't
+  wait for it.
+- Dashboard preview images stop refreshing while a full viewer is open, so they don't
+  compete with the live stream.
+- The live player scans for its video once per change instead of twice, and WebRTC sends
+  its queued connection candidates together instead of one after another.
+- Smaller savings: related-entity lookups and the card-picker check are cached.
+
+## v2026.10.04.38
+
+Ports from upstream ring-view 0.12.5 – 0.12.8.
+
+### Added
+
+- **Automatic recording age** (Home Assistant 2026.10+). When the recording source is an
+  official Ring camera and no Last activity entity is set, the card uses that camera's
+  Ring *Last recording* sensor and shows "Recorded 3 min ago". Each recording source
+  resolves its own sensor; an explicitly configured activity entity always wins.
+- The editor explains how to enable the Last recording sensor when it exists but is
+  disabled.
+
+### Changed
+
+- iPhone and iPad now try the direct Ring-MQTT recording first, falling back to the
+  "(Transcoded)" event only if direct playback fails, as other browsers already did.
+- The muted-recording announcement reads "Recording Ready. Sound disabled, use controls
+  to enable."
+
+### Fixed
+
+- A pending or failed preview image no longer shows the browser's broken-image icon in
+  the interactive card or fullscreen viewer. It reappears when a working image loads.
+- Direct recordings always play at normal speed.
+
+## v2026.09.25.37
 
 ### Added
 
@@ -14,7 +64,7 @@
   A browser that never loaded a build between 2026.09.25.33 and .36 starts with no
   remembered mode.
 
-## [2026.09.25.36]
+## v2026.09.25.36
 
 ### Changed
 
@@ -28,7 +78,7 @@
   `layout_<edge>_align` value, and `space-between` maps by order — first item Left,
   last Right, anything between Middle.
 
-## [2026.09.25.35]
+## v2026.09.25.35
 
 ### Removed
 
@@ -36,27 +86,27 @@
   cards use `custom:easy-ring-styler-card`. Keeping `ring-view` registered would
   have collided with the upstream card if both were installed together.
 
-## [2026.09.25.34]
+## v2026.09.25.34
 
 ### Changed
 
 - Card type is `custom:easy-ring-styler-card`, matching the repository name.
 
-## [2026.09.25.33]
+## v2026.09.25.33
 
 ### Changed
 
 - Rename the card, its elements, CSS custom properties, storage keys and default
   snapshot folder from `ring-view` to `easy-ring-styler`.
 
-## [2026.09.25.32]
+## v2026.09.25.32
 
 ### Fixed
 
 - Keep the native recording controls available while a direct recording is paused
   and after playback finishes. Ported from upstream v0.12.4.
 
-## [2026.09.18.x] – [2026.09.17.x]
+## v2026.09.18.x – v2026.09.17.x
 
 ### Added
 

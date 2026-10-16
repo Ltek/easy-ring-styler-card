@@ -1,10 +1,11 @@
+// Version: v2026.10.16.39
 /*!
  * Easy Ring Styler - a Ring camera card with an arrangeable control layout.
- * Build:  2026.09.25.37
+ * Build:  2026.10.16.39
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.09.25.37";
+const RV_BUILD = "2026.10.16.39";
 console.info(
   "%c Easy Ring Styler %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -768,6 +769,11 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.preview_fallback": "Wenn Aufnahmezeiten nicht vergleichbar sind",
   "editor.aspect_ratio": "Bildformat",
   "editor.fit_mode": "Bildanpassung",
+  "editor.reduce_effects": "Effekte reduzieren",
+  "editor.reduce_effects_auto": "Automatisch (ältere Android-Geräte, reduzierte Bewegung)",
+  "editor.reduce_effects_on": "Ein",
+  "editor.reduce_effects_off": "Aus",
+  "editor.helper_reduce_effects": "Schaltet den Milchglas-Weichzeichner hinter den Bedienelementen über dem Video ab. Deutlich flüssigeres Video und schnellerer Start auf älteren Tablets; die Bedienelemente erhalten einen etwas dunkleren Hintergrund.",
   "editor.helper_dashboard_behavior": "Ein sich aktualisierendes Standbild ist sparsam und startet keinen Stream. Die Live-Ansicht bettet echte Wiedergabe in die Karte ein.",
   "editor.helper_recording_entity": "Wähle die offizielle Ring-Kamera „Letzte Aufnahme“ oder Ring-MQTT „Event Select“.",
   "editor.helper_recording_selection": "Automatisch verwendet die von „Letzte Aktivität“ gemeldete Kategorie, um das neueste Klingel-, Bewegungs-, Personen- oder On-Demand-Ereignis auszuwählen. Manuell behält die Event-Select-Auswahl bei.",
@@ -814,6 +820,10 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "card.preview_alt": "Vorschau für {name}",
   "card.preview_unavailable": "Kameravorschau nicht verfügbar",
   "card.description": "Letzte Aufnahme ansehen und einen separaten Live-Kamerastream starten.",
+  "recording_time.relative": "Aufgenommen {time}",
+  "recording_time.accessible": "Aufgenommen {time}",
+  "recording_time.title": "Aufgenommen: {time}",
+  "editor.enable_recording_timestamp": "Aktiviere den Ring-Sensor Letzte Aufnahme unter Einstellungen → Geräte & Dienste → Entitäten, um das Aufnahmealter automatisch anzuzeigen. Verfügbar ab Home Assistant 2026.10.",
   "activity.relative": "Aktivität · {time}",
   "activity.accessible": "Letzte Aktivität, {time}",
   "activity.title": "Letzte Aktivität: {time}",
@@ -894,7 +904,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "snapshot.timeout": "Zeitüberschreitung bei der Schnappschuss-Anfrage.",
   "snapshot.path_not_allowed": "Home Assistant darf nicht in diesen Ordner schreiben. Ergänze ihn unter allowlist_external_dirs in configuration.yaml und starte neu.",
   "snapshot.failed": "Der Schnappschuss konnte nicht gespeichert werden.",
-  "viewer.recording_loaded_muted": "Letzte Aufnahme stummgeladen. Aktiviere den Ton über die Videosteuerung.",
+  "viewer.recording_loaded_muted": "Aufnahme bereit. Ton aus, über die Steuerung einschalten.",
   "viewer.recording_loaded_audio": "Letzte Aufnahme geladen. Audio ist verfügbar.",
   "viewer.live_connected_audio": "Live-Ansicht verbunden. Audio ist verfügbar.",
   "viewer.live_connected_no_audio": "Live-Ansicht verbunden. Keine Audiospur erkannt.",
@@ -1089,6 +1099,11 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.preview_fallback": "If capture times cannot be compared",
   "editor.aspect_ratio": "Image shape",
   "editor.fit_mode": "Image fit",
+  "editor.reduce_effects": "Reduce effects",
+  "editor.reduce_effects_auto": "Automatic (older Android devices, reduced motion)",
+  "editor.reduce_effects_on": "On",
+  "editor.reduce_effects_off": "Off",
+  "editor.helper_reduce_effects": "Turns off the frosted-glass blur behind the controls over the video. Much smoother video and a faster start on older tablets; the controls get a slightly darker background.",
   "editor.helper_dashboard_behavior": "A refreshing still image is light on bandwidth and starts no stream. The live viewer embeds real playback in the card.",
   "editor.helper_recording_entity": "Choose the official Ring Last recording camera or Ring-MQTT Event Select.",
   "editor.helper_recording_selection": "Automatic uses the category reported by Last activity to choose the newest Ding, Motion, Person, or on-demand event. Manual preserves the Event Select choice.",
@@ -1135,6 +1150,10 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "card.preview_alt": "{name} preview",
   "card.preview_unavailable": "Camera preview unavailable",
   "card.description": "View the latest recording and start a separate live camera stream.",
+  "recording_time.relative": "Recorded {time}",
+  "recording_time.accessible": "Recorded {time}",
+  "recording_time.title": "Recorded: {time}",
+  "editor.enable_recording_timestamp": "Enable the Ring Last recording sensor in Settings → Devices & services → Entities to show recording age automatically. Available in Home Assistant 2026.10 and newer.",
   "activity.relative": "Activity · {time}",
   "activity.accessible": "Last activity, {time}",
   "activity.title": "Last activity: {time}",
@@ -1215,7 +1234,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "snapshot.timeout": "The snapshot request timed out.",
   "snapshot.path_not_allowed": "Home Assistant will not write to that folder. Add it to allowlist_external_dirs in configuration.yaml and restart.",
   "snapshot.failed": "The snapshot could not be saved.",
-  "viewer.recording_loaded_muted": "Last recording loaded muted. Use the video controls for sound.",
+  "viewer.recording_loaded_muted": "Recording Ready. Sound disabled, use controls to enable.",
   "viewer.recording_loaded_audio": "Last recording loaded. Audio is available.",
   "viewer.live_connected_audio": "Live view connected. Audio is available.",
   "viewer.live_connected_no_audio": "Live view connected. No audio track was detected.",
@@ -1927,6 +1946,7 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   snapshot_popover_seconds: 4,
   aspect_ratio: "auto",
   fit_mode: "contain",
+  reduce_effects: "auto",
   layout_name_edge: "top",
   layout_name_order: 0,
   layout_name_visible: !0,
@@ -2083,6 +2103,7 @@ function Me(e) {
     ),
     aspect_ratio: e.aspect_ratio ?? w.aspect_ratio,
     fit_mode: e.fit_mode ?? w.fit_mode,
+    reduce_effects: e.reduce_effects ?? w.reduce_effects,
     layout_name_edge: e.layout_name_edge ?? w.layout_name_edge,
     layout_name_order: e.layout_name_order ?? w.layout_name_order,
     layout_name_visible: e.layout_name_visible ?? (e.show_name ?? !1),
@@ -7109,6 +7130,19 @@ function Nn(e, t) {
                   ]
                 }
               }
+            },
+            {
+              name: "reduce_effects",
+              selector: {
+                select: {
+                  mode: "dropdown",
+                  options: [
+                    { value: "auto", label: s(e, "editor.reduce_effects_auto") },
+                    { value: "on", label: s(e, "editor.reduce_effects_on") },
+                    { value: "off", label: s(e, "editor.reduce_effects_off") }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -7381,6 +7415,7 @@ const qn = {
   preview_fallback: "editor.preview_fallback",
   aspect_ratio: "editor.aspect_ratio",
   fit_mode: "editor.fit_mode",
+  reduce_effects: "editor.reduce_effects",
   layout: "editor.layout",
   layout_name_zone: "editor.layout_zone",
   layout_activity_zone: "editor.layout_zone",
@@ -7442,7 +7477,8 @@ const qn = {
   show_action_button_labels: "editor.helper_show_action_button_labels",
   preview_source: "editor.helper_preview_source",
   snapshot_entity: "editor.helper_snapshot_entity",
-  preview_fallback: "editor.helper_preview_fallback"
+  preview_fallback: "editor.helper_preview_fallback",
+  reduce_effects: "editor.helper_reduce_effects"
 };
 let U = class extends M {
   constructor() {
@@ -7516,6 +7552,7 @@ let U = class extends M {
         <span class="rv-build-name">Easy Ring Styler</span>
         <span class="rv-build-version">v${RV_BUILD}</span>
       </div>
+      ${ersRecordingHint(this.hass, this.config)}
       ${e.length ? h`
             <div
               class="warnings"
@@ -8568,6 +8605,12 @@ function rvOrderSel() {
       recording_entity: raw.recording_entity_alt,
       recording_selection: raw.recording_selection_alt || "newest"
     });
+    // An automatically chosen recording age belongs to source 1; re-resolve it for
+    // source 2. An activity entity the user configured explicitly is kept.
+    if (typeof ersAutoActivity === "function" && ersAutoActivity().has(raw)) {
+      el.__rvDerived.last_activity_entity =
+        ersRecordingSensor(el.hass, raw.recording_entity_alt, !1);
+    }
     el.__rvDerivedFrom = raw;
     el.__rvDerivedAlt = !0;
     return el.__rvDerived;
@@ -9779,4 +9822,402 @@ function rvZone(cfg, id) {
   };
 
   D.prototype.__rvTalkModePatched = !0;
+})();
+
+/* ===== Easy Ring Styler: upstream ring-view 0.12.5 - 0.12.8 ===== */
+/* Ports of the fixes and the one feature from ring-view 0.12.5 to 0.12.8 that
+   apply to this card. 0.12.7 (header subtitle) and 0.12.9 (blueprint only) were
+   not ported: our layout engine replaces the header that 0.12.7 changes. */
+
+/* Recording timestamp sensor (ring-view 0.12.5, Home Assistant 2026.10+).
+   The official Ring integration adds a "Last recording" sensor per camera. These
+   are hoisted so every block below - and the editor - can call them. */
+function ersIsRecordingSensor(hass, entityId) {
+  const entry = entityId && hass && hass.entities ? hass.entities[entityId] : undefined;
+  return !!(
+    entityId &&
+    entityId.startsWith("sensor.") &&
+    entry &&
+    entry.platform === "ring" &&
+    (entry.translation_key === "last_recording" ||
+      (typeof entry.unique_id === "string" && entry.unique_id.endsWith("-last_recording")))
+  );
+}
+
+/* The single Last recording sensor on the same device as a Ring camera, or
+   undefined. includeDisabled is used only by the editor hint. */
+function ersRecordingSensor(hass, cameraId, includeDisabled) {
+  const entities = hass && hass.entities;
+  const camera = cameraId && entities ? entities[cameraId] : undefined;
+  if (!camera || camera.platform !== "ring" || !camera.device_id) return undefined;
+  // The device scan is cached per registry snapshot; enabled/state is checked
+  // live, because a sensor's state can arrive after the registry does.
+  const cache = ersRecordingSensor.cache || (ersRecordingSensor.cache = new WeakMap());
+  let byCamera = cache.get(entities);
+  if (!byCamera) cache.set(entities, (byCamera = new Map()));
+  if (!byCamera.has(cameraId)) {
+    byCamera.set(cameraId, Object.values(entities).filter(
+      (entry) => entry.device_id === camera.device_id && ersIsRecordingSensor(hass, entry.entity_id)
+    ));
+  }
+  const found = byCamera.get(cameraId).filter(
+    (entry) => includeDisabled || (entry.disabled_by == null && !!(hass.states && hass.states[entry.entity_id]))
+  );
+  return found.length === 1 ? found[0].entity_id : undefined;
+}
+
+/* Configs whose last_activity_entity was filled in automatically, so the
+   dual-source swap knows it may re-resolve it for the other source. */
+function ersAutoActivity() {
+  return ersAutoActivity.set || (ersAutoActivity.set = new WeakSet());
+}
+
+/* 0.12.5: keep direct recordings at normal speed. Mirrors upstream's
+   enforceNormalRecordingRate on canplay, play and ratechange. */
+function ersNormalRate(video) {
+  if (video.defaultPlaybackRate !== 1) video.defaultPlaybackRate = 1;
+  if (video.playbackRate !== 1) video.playbackRate = 1;
+}
+
+/* 0.12.6: never show a broken preview image. The poster stays hidden until its
+   current src has actually loaded, hides again if it fails, and reappears when a
+   replacement loads. Media controls are unaffected. */
+function ersSyncPoster(img) {
+  const src = img.getAttribute("src") || "";
+  if (img.__ersLoaded !== src && img.complete && img.naturalWidth > 0) img.__ersLoaded = src;
+  img.style.visibility = src && img.__ersLoaded === src ? "visible" : "hidden";
+}
+
+/* Editor hint: the sensor exists but is disabled. */
+function ersRecordingHint(hass, cfg) {
+  if (!hass || !cfg || cfg.last_activity_entity) return l;
+  for (const source of [cfg.recording_entity, cfg.recording_entity_alt]) {
+    const sensor = ersRecordingSensor(hass, source, !0);
+    if (sensor && hass.entities[sensor] && hass.entities[sensor].disabled_by != null) {
+      return h`<ha-alert alert-type="info">${s(hass, "editor.enable_recording_timestamp")}</ha-alert>`;
+    }
+  }
+  return l;
+}
+
+(() => {
+  const Card = customElements.get("easy-ring-styler-card");
+  const Dialog = customElements.get("easy-ring-styler-dialog");
+  const Activity = customElements.get("easy-ring-styler-activity-time");
+
+  /* ---- 0.12.5: try direct Ring-MQTT recordings first on iPhone and iPad ----
+     $t() reported iOS so the card went straight to the "(Transcoded)" event.
+     Every browser now tries the direct recording first; the existing failure
+     handler still falls back to the transcoded option if direct playback fails. */
+  if (typeof $t === "function") $t = function () { return !1; };
+
+  /* ---- 0.12.5: auto activity from the Last recording sensor ----
+     Resolved in willUpdate so the first render and the first showInline() already
+     see it - resolving later would restart the stream with a new config. The
+     derived config is memoised, because showInline() keys off config identity. */
+  if (Card && !Card.prototype.__ersAutoActivityPatched) {
+    const origWillUpdate = Card.prototype.willUpdate;
+    Card.prototype.willUpdate = function (changed) {
+      try {
+        const current = this.config;
+        if (current && this.hass) {
+          // A derived config is ours; anything else came from setConfig and is the raw one.
+          if (!ersAutoActivity().has(current)) this.__ersRawConfig = current;
+          const raw = this.__ersRawConfig;
+          const sensor = raw.last_activity_entity
+            ? undefined
+            : ersRecordingSensor(this.hass, raw.recording_entity, !1);
+          let next = raw;
+          if (sensor) {
+            const memo = this.__ersDerived;
+            if (memo && memo.raw === raw && memo.sensor === sensor) next = memo.config;
+            else {
+              next = Object.assign({}, raw, { last_activity_entity: sensor });
+              ersAutoActivity().add(next);
+              this.__ersDerived = { raw, sensor, config: next };
+            }
+          }
+          if (next !== current) this.config = next;
+        }
+      } catch (err) {
+        console.warn("[easy-ring-styler] recording sensor lookup failed", err);
+      }
+      if (origWillUpdate) return origWillUpdate.call(this, changed);
+    };
+    Card.prototype.__ersAutoActivityPatched = !0;
+  }
+
+  /* ---- 0.12.5: "Recorded … ago" when the activity is a recording sensor ----
+     The label is built inside the time formatter from the activity.* keys, so the
+     localizer remaps them while a recording-sensor label is being rendered. */
+  let recordingLabel = !1;
+  const LABEL_KEYS = {
+    "activity.relative": "recording_time.relative",
+    "activity.accessible": "recording_time.accessible",
+    "activity.title": "recording_time.title"
+  };
+  if (typeof s === "function" && !s.__ersLabelWrapped) {
+    const inner = s;
+    s = function (hass, key, values) {
+      const mapped = recordingLabel && LABEL_KEYS[key] ? LABEL_KEYS[key] : key;
+      return values === undefined ? inner(hass, mapped) : inner(hass, mapped, values);
+    };
+    s.__ersLabelWrapped = !0;
+  }
+  const labelled = (proto, entityOf) => {
+    const render = proto && proto.render;
+    if (typeof render !== "function") return;
+    proto.render = function () {
+      const previous = recordingLabel;
+      recordingLabel = ersIsRecordingSensor(this.hass, entityOf(this));
+      try {
+        return render.call(this);
+      } finally {
+        recordingLabel = previous;
+      }
+    };
+  };
+  if (Activity && !Activity.prototype.__ersLabelPatched) {
+    labelled(Activity.prototype, (el) => el.entityId);
+    Activity.prototype.__ersLabelPatched = !0;
+  }
+  if (Card && !Card.prototype.__ersLabelPatched) {
+    // The card's own accessible name includes the same formatted time.
+    labelled(Card.prototype, (el) => el.config && el.config.last_activity_entity);
+    Card.prototype.__ersLabelPatched = !0;
+  }
+
+  if (!Dialog || Dialog.prototype.__ersUpstreamPatched) return;
+
+  const normalRate = ersNormalRate;
+  const syncPoster = ersSyncPoster;
+
+  const origUpdated = Dialog.prototype.updated;
+  Dialog.prototype.updated = function (changed) {
+    if (origUpdated) origUpdated.call(this, changed);
+    const root = this.renderRoot;
+    if (!root) return;
+
+    const poster = root.querySelector(".media-frame > .poster");
+    if (poster) {
+      if (!poster.__ersBound) {
+        poster.__ersBound = !0;
+        poster.addEventListener("load", () => {
+          poster.__ersLoaded = poster.getAttribute("src") || "";
+          syncPoster(poster);
+        });
+        poster.addEventListener("error", () => {
+          poster.__ersLoaded = undefined;
+          syncPoster(poster);
+        });
+      }
+      syncPoster(poster);
+    }
+
+    const video = root.querySelector(".video-fallback");
+    if (video && !video.__ersRateBound) {
+      video.__ersRateBound = !0;
+      for (const type of ["canplay", "play", "ratechange"]) {
+        video.addEventListener(type, () => normalRate(video));
+      }
+      normalRate(video);
+    }
+  };
+
+  Dialog.prototype.__ersUpstreamPatched = !0;
+})();
+
+/* ===== v39: performance on slow devices (older Android tablets) =====
+   1. The viewer only re-renders when something it shows changed. Home Assistant
+      hands its dialogs every state change in the house; the card already filters
+      those, the viewer did not, and each render also re-ran the control layout
+      (several forced layouts) while the video was starting or playing.
+   2. Related-entity lookups (je) are memoised per entity-registry snapshot.
+   3. isInCardPicker() (a full ancestor walk, ~6x per update) is cached per connection.
+   4. reduce_effects: no frosted-glass blur behind the controls over the video.
+   Live stream start:
+   5. ha-camera-stream is loaded while the dashboard is idle, not on the first tap.
+   6. Dashboard preview images stop refreshing while a full viewer is open, so they
+      don't compete with the stream for Home Assistant / the camera.
+   7. The native player's media scan runs once per mutation batch instead of twice.
+   8. WebRTC: queued local ICE candidates are sent together, not one round trip each. */
+(() => {
+  const Card = customElements.get("easy-ring-styler-card");
+  const Dialog = customElements.get("easy-ring-styler-dialog");
+  const Native = customElements.get("easy-ring-styler-native-camera-adapter");
+  const Rtc = customElements.get("easy-ring-styler-ring-webrtc-player");
+  if (!Card || !Dialog || Dialog.prototype.__ersPerfPatched) return;
+  Dialog.prototype.__ersPerfPatched = !0;
+
+  /* ---- 2. related entities, memoised per registry snapshot ---- */
+  if (typeof je === "function") {
+    const byRegistry = new WeakMap();
+    je = function (hass, entityId) {
+      const reg = hass && hass.entities;
+      const dev = reg && reg[entityId] && reg[entityId].device_id;
+      if (!dev) return [];
+      let byDevice = byRegistry.get(reg);
+      if (!byDevice) byRegistry.set(reg, (byDevice = new Map()));
+      let ids = byDevice.get(dev);
+      if (!ids) {
+        ids = Object.values(reg)
+          .filter((r) => r.device_id === dev && r.disabled_by == null)
+          .map((r) => r.entity_id)
+          .sort();
+        byDevice.set(dev, ids);
+      }
+      // state presence is checked live (a state can arrive after the registry)
+      return ids.filter((id) => !!hass.states[id]);
+    };
+  }
+
+  /* ---- 1. viewer: re-render only for its own entities ---- */
+  const ENTITY_ID = /^[a-z_]+\.[a-z0-9_]+$/;
+  const HASS_KEYS = ["connection", "language", "locale", "entities", "devices", "themes", "user", "selectedLanguage"];
+
+  /** Every entity in the config, plus every entity on the same devices (Ring-MQTT
+      selects, recording sensors, motion/ding sensors). Cached per config + registry. */
+  function watchedEntities(el) {
+    const cfg = el.config, reg = el.hass && el.hass.entities;
+    const memo = el.__ersWatch;
+    if (memo && memo.cfg === cfg && memo.reg === reg) return memo.ids;
+    const ids = new Set();
+    for (const v of Object.values(cfg || {})) {
+      for (const x of Array.isArray(v) ? v : [v]) if (typeof x === "string" && ENTITY_ID.test(x)) ids.add(x);
+    }
+    if (reg) {
+      const devices = new Set([...ids].map((id) => reg[id] && reg[id].device_id).filter(Boolean));
+      if (devices.size) for (const r of Object.values(reg)) if (devices.has(r.device_id)) ids.add(r.entity_id);
+    }
+    el.__ersWatch = { cfg, reg, ids };
+    return ids;
+  }
+
+  function dialogNeedsHass(el, prev) {
+    const hass = el.hass;
+    if (!prev || !hass || !el.config) return !0;
+    for (const k of HASS_KEYS) if (prev[k] !== hass[k]) return !0;
+    // Recovery waits on connection/entity state; let everything through while it does.
+    if (el.mediaStatus === "awaiting-resume" || el.recordingPreparationActive) return !0;
+    const ps = prev.states, hs = hass.states;
+    try {
+      for (const id of [el.activeEntityId(), el.activePosterEntityId()]) if (id && ps[id] !== hs[id]) return !0;
+    } catch {
+      return !0;
+    }
+    for (const id of watchedEntities(el)) if (ps[id] !== hs[id]) return !0;
+    return !1;
+  }
+
+  const origShouldUpdate = Dialog.prototype.shouldUpdate;
+  Dialog.prototype.shouldUpdate = function (changed) {
+    if (origShouldUpdate && !origShouldUpdate.call(this, changed)) return !1;
+    if (changed.size !== 1 || !changed.has("hass")) return !0;
+    if (!this.open) return !1; // closed: renders nothing whatever hass holds
+    return dialogNeedsHass(this, changed.get("hass"));
+  };
+
+  /* ---- 3. card-picker check, once per connection ---- */
+  const origPicker = Card.prototype.isInCardPicker;
+  if (origPicker) {
+    Card.prototype.isInCardPicker = function () {
+      if (!this.isConnected) return origPicker.call(this);
+      if (this.__ersPicker === undefined) this.__ersPicker = origPicker.call(this);
+      return this.__ersPicker;
+    };
+  }
+
+  /* ---- 4. reduce effects ---- */
+  const LITE_CSS = `
+    :host([ers-lite]) {
+      --easy-ring-styler-control-surface: rgba(0, 0, 0, 0.52);
+      --easy-ring-styler-action-surface: rgba(0, 0, 0, 0.62);
+    }
+    :host([ers-lite]) .backdrop,
+    :host([ers-lite]) .mode-switch,
+    :host([ers-lite]) .ring-indicator,
+    :host([ers-lite]) .snapshot-action,
+    :host([ers-lite]) .chrome-action,
+    :host([ers-lite]) .visitor-action,
+    :host([ers-lite]) .viewer-feedback-layer .state-card,
+    :host([ers-lite]) .action-button {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  `;
+  let autoLite;
+  function liteAuto() {
+    if (autoLite === undefined) {
+      const nav = typeof navigator !== "undefined" ? navigator : {};
+      const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const oldAndroid = /Android/i.test(nav.userAgent || "") &&
+        ((nav.deviceMemory || 8) <= 3 || (nav.hardwareConcurrency || 8) <= 4);
+      autoLite = !!(reduced || oldAndroid);
+    }
+    return autoLite;
+  }
+  function wantsLite(cfg) {
+    const v = cfg && cfg.reduce_effects;
+    return v === "on" ? !0 : v === "off" ? !1 : liteAuto();
+  }
+  const origDialogUpdated = Dialog.prototype.updated;
+  Dialog.prototype.updated = function (changed) {
+    const root = this.renderRoot;
+    // Prepended, so it sits before Lit's render marker and survives re-renders.
+    if (root && !root.__ersLiteStyle) {
+      const style = document.createElement("style");
+      style.textContent = LITE_CSS;
+      root.prepend ? root.prepend(style) : root.insertBefore(style, root.firstChild);
+      root.__ersLiteStyle = style;
+    }
+    this.toggleAttribute("ers-lite", wantsLite(this.config));
+    if (origDialogUpdated) return origDialogUpdated.call(this, changed);
+  };
+
+  /* ---- 5. load ha-camera-stream ahead of the first tap ---- */
+  let preloaded = !1;
+  function preloadPlayer() {
+    if (preloaded || typeof ei !== "function") return;
+    preloaded = !0;
+    const run = () => { ei().catch(() => {}); };
+    typeof requestIdleCallback === "function" ? requestIdleCallback(run, { timeout: 4000 }) : setTimeout(run, 1500);
+  }
+  const origConnected = Card.prototype.connectedCallback;
+  Card.prototype.connectedCallback = function () {
+    this.__ersPicker = undefined;
+    const r = origConnected.call(this);
+    this.updateComplete.then(() => { if (this.isConnected && !this.isInCardPicker()) preloadPlayer(); });
+    return r;
+  };
+
+  /* ---- 6. previews pause while a full viewer is open ---- */
+  const origRefresh = Card.prototype.refreshPreview;
+  if (origRefresh) {
+    Card.prototype.refreshPreview = function (force) {
+      if (typeof ne !== "undefined" && ne && ne.open && !ne.inline) return Promise.resolve();
+      return origRefresh.call(this, force);
+    };
+  }
+
+  /* ---- 7. native player: one media scan per mutation batch ---- */
+  if (Native && Native.prototype.observeNativeMedia) {
+    const origScan = Native.prototype.observeNativeMedia;
+    Native.prototype.observeNativeMedia = function (root) {
+      const seen = this.__ersScanned || (this.__ersScanned = new WeakSet());
+      if (root && seen.has(root)) return;
+      if (root) {
+        seen.add(root);
+        queueMicrotask(() => seen.delete(root));
+      }
+      return origScan.call(this, root);
+    };
+  }
+
+  /* ---- 8. WebRTC: send queued ICE candidates together ---- */
+  if (Rtc && Rtc.prototype.flushLocalCandidates) {
+    Rtc.prototype.flushLocalCandidates = async function (token) {
+      const queued = this.pendingLocalCandidates.splice(0);
+      await Promise.all(queued.map((c) => this.sendCandidate(c, token)));
+    };
+  }
 })();

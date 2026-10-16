@@ -1,49 +1,80 @@
 # Easy Ring Styler
 
-A Home Assistant Dashboard **custom card** for Ring cameras and doorbells — recordings, live view, two-way audio, door release, and snapshots in one viewer — with a **fully arrangeable control layout**, two recording sources side by side, real-time frame capture, ding **and** motion alerts, and a complete visual editor.
+A Home Assistant Dashboard **custom card** for **Ring cameras and doorbells**: recordings, live view, two-way audio, door release and snapshots in one viewer, with a **fully arrangeable control layout**, two recording sources side by side, real-time frame capture, ding **and** motion alerts, and a complete visual editor.
 
-> Special Thanks to [thomasgregg/ring-view](https://github.com/thomasgregg/ring-view) for his project which inspired this one.
+Current build: **v2026.10.16.39** · full history in [CHANGELOG.md](CHANGELOG.md)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Ltek&repository=easy-ring-styler-card&category=plugin)
+
+> Requires Ring media in Home Assistant: the official [Ring integration](https://www.home-assistant.io/integrations/ring/), the [Ring-MQTT](https://github.com/tsightler/ring-mqtt) add-on, or both. Based on [thomasgregg/ring-view](https://github.com/thomasgregg/ring-view) — thanks to thomasgregg for the project that started this one.
+
 ---
 
-## Key features at a glance
+## What it does
 
-- **Arrangeable controls** — put every control and readout on any of the four edges, in any order, with per-edge alignment. Hide any of them, or move a whole edge **outside the image** so the buttons sit in their own strip instead of over the video.
-- **Two recording sources at once** — configure the official Ring camera *and* a Ring-MQTT Event Select, each with its own button and icon. One plays at a time; tap the source you want.
-- **Real-time snapshots** — capture the frame your browser is actually decoding, not the cached still Ring hands back, and save it through Home Assistant's media source.
-- **Snapshot popover** — the captured image appears over the card for a duration you set, so you can see what you saved.
+- **Arrangeable controls** — put every control and readout on any of the four edges, in any order, each placed left, middle or right on its edge. Hide any of them, or move a whole edge **outside the image** so the buttons sit in their own strip instead of over the video. Overflow degrades gracefully: labels drop, controls shrink, then the edge wraps.
+- **Two recording sources at once** — the official Ring camera *and* a Ring-MQTT Event Select, each with its own button and icon. One plays at a time; tap the source you want.
+- **Live view and two-way audio** — the Talk button works as hold-to-talk or latching (tap on, tap off — handy on a wall panel).
+- **Real-time snapshots** — capture the frame your browser is actually decoding, not the cached still Ring hands back, and save it through Home Assistant's media source. A **popover** shows what you saved for a duration you set.
 - **Ding and motion alerts** — a temporary alert with its own icon and wording for each, sharing one placement so they never fight for space.
+- **Door access** — unlock or open a door from the card or the viewer, optionally hold-to-activate.
 - **Centre tap** — a large invisible hit area in the middle of the image, clear of the edge controls, with a selectable action and an independent "also open the larger view".
 - **Two render methods** — a light, periodically refreshing still image, or a real live stream embedded in the card.
-- **Text sizing** — independent sizes for the camera name and the last-activity line, which can be a combined block or two separately placed items.
-- **Full visual editor** — every option is point-and-click; no YAML required.
+- **Recording controls stay put** — a paused or finished recording keeps its scrubber, volume and fullscreen controls.
+- **Steady size** — with an automatic aspect ratio the card keeps its shape when Home Assistant rotates the camera token.
+- **Reduce effects** — drops the frosted-glass blur over the video on older tablets (automatic on low-end Android).
+- **Full visual editor** — every option is point-and-click, grouped by what it affects, one panel open at a time; no YAML required.
 
----
+## Screenshots
 
-## New Stuff
+<!-- SCREENSHOTS:START -->
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="screenshots/screen1.jpg" width="100%" alt="screen1">
+    </td>
+    <td align="center" valign="top">
+      <img src="screenshots/screen2.jpg" width="100%" alt="screen2">
+    </td>
+    <td align="center" valign="top">
+      <img src="screenshots/screen3.jpg" width="100%" alt="screen3">
+    </td>
+    <td></td>
+  </tr>
+</table>
+<!-- SCREENSHOTS:END -->
 
-- **Latching Talk button** — as well as hold-to-talk, the Talk button can latch: one tap starts talking, the next stops. Useful on a wallpanel where holding a button is awkward.
+## Installation
 
-- **Recording controls stay available** — a paused or finished recording keeps its scrubber, volume, and fullscreen controls instead of switching them off after 2.5 seconds. Ported from upstream v0.12.4.
+### HACS
 
-- **Button layout** — a per-edge editor: add a control to an edge, order it with arrows, hide it with the eye, or take it off entirely. Each edge has its own alignment (start / centre / end / spread out) and an **Outside the Parameter** toggle that reserves a strip beside the image instead of overlaying it. Overflow degrades gracefully: labels drop, controls shrink, then the edge wraps.
-- **Second recording source** — point one field at the official Ring camera and the other at a Ring-MQTT Event Select, each with a user-selectable MDI icon. The mode switch grows a third button; only one source plays at a time.
-- **Live frame capture** — a **Capture method** choice. *Ask Home Assistant* calls `camera.snapshot` as before; *Grab the frame on screen* reads the frame already decoded in the browser and uploads it via the media source, which is the only route to a genuinely current image from a Ring camera.
-- **Snapshot source** — capture from the device snapshot camera, the live view camera, or automatically. Choosing the live camera skips the Ring-MQTT refresh step, which avoids a refresh timeout on interval-mode snapshot cameras.
-- **Snapshot popover** — shows the captured bytes where possible, the saved file where it is servable, and the camera image otherwise, for a configurable 1–30 seconds.
-- **Motion alerts** — an optional motion entity raises the same temporary alert as a ding, with a walking-person icon and its own wording, in whichever position the alert is placed. A ding always takes precedence.
-- **Card no longer resizes itself** — with an automatic aspect ratio, Home Assistant's five-minute camera token rotation used to look like a new image and reset the measured shape, dropping the card to a 16:9 fallback minutes after load. A token-only change now preserves the ratio, while genuine changes still re-measure.
-- **Better snapshot diagnostics** — the underlying Home Assistant error is logged rather than swallowed, and a folder outside `allowlist_external_dirs` now says so instead of failing generically.
-- **Reorganised editor** — settings grouped by what they affect (Card behavior, Recording playback, Live stream, Snapshots, Events, Door access, Card appearance), an accordion so only one section is open at a time, and a **How snapshots work** explainer inside the Snapshots panel.
-- **Date-stamped builds** — versions are `YYYY.MM.DD.BUILD`, shown in the console on load and at the top of the visual editor.
+1. Click the badge above, or in HACS → **⋮ → Custom repositories** add `https://github.com/Ltek/easy-ring-styler-card`, category **Dashboard**.
+2. Install **Easy Ring Styler** and hard-refresh the browser (Ctrl/Cmd+Shift+R). HACS adds the Dashboard resource for you.
 
----
+### Manual
 
-## Requirements
+Copy `easy-ring-styler-card.js` to `/config/www/`, then add it under **Settings → Dashboards → ⋮ → Resources** as `/local/easy-ring-styler-card.js` (JavaScript module).
+
+To check which build is running: the browser console logs `Easy Ring Styler <version>` on load, and the same version is at the top of the visual editor.
+
+## Setup
+
+Add a card → search **Easy Ring Styler**, and pick your cameras in the editor.
+
+Minimal YAML:
+
+```yaml
+type: custom:easy-ring-styler-card
+recording_entity: camera.front_door_last_recording
+live_entity: camera.front_door_live_view
+```
+
+### Requirements
 
 - **Home Assistant 2026.7 or newer.**
-- **Ring media exposed to Home Assistant** — the official [Ring integration](https://www.home-assistant.io/integrations/ring/), the [Ring-MQTT](https://github.com/tsightler/ring-mqtt) add-on, or both. Recording access needs a suitable Ring subscription. The card itself never talks to Ring; it only uses entities already in Home Assistant.
+- **Ring media in Home Assistant** (see above). Recording access needs a suitable Ring subscription. The card never talks to Ring itself; it only uses entities already in Home Assistant.
 - **Two-way audio** needs the official Ring **live view** camera, an HTTPS connection to Home Assistant, and microphone permission. Ring-MQTT's live stream has no microphone return path.
-- **Snapshots to `/config/www/...`** need that folder in `allowlist_external_dirs`:
+- **Snapshots to `/config/www/...`** need that folder in `allowlist_external_dirs`. `/media` folders work without it.
 
   ```yaml
   homeassistant:
@@ -51,73 +82,33 @@ A Home Assistant Dashboard **custom card** for Ring cameras and doorbells — re
       - /config/www
   ```
 
-  `/media` folders work without this, because Home Assistant already allows its media directories.
-- **Live frame capture** needs Live playing in the card and a `/media` folder — it uploads through the media source, which cannot write to `/config/www`.
-
----
+- **Live frame capture** needs Live playing in the card and a `/media` folder — it uploads through the media source, which can't write to `/config/www`.
 
 ## Concepts
 
-- **Image render method** — what the card *is*. **Still image with periodic refresh** is a plain image, refreshed every ten seconds, that starts no stream. **Live stream in the card** embeds the real viewer with playback. This is not a controls toggle; it selects two different cards.
-- **Button layout** — each control belongs to one edge, at one position in that edge's order. Items on an edge form a single row (top/bottom) or column (left/right). Placement is shared by the card and the fullscreen viewer; **Outside the Parameter** applies to the card only.
-- **Recording sources** — up to two, each with its own button. An official Ring **Last recording** camera follows Ring's history automatically; a Ring-MQTT **Event Select** divides recordings into Ding / Motion / Person / on-demand categories and can be automatic (newest) or manual (a chosen historical event).
+- **Image render method** — what the card *is*. **Still image with periodic refresh** is a plain image refreshed every ten seconds that starts no stream. **Live stream in the card** embeds the real viewer with playback.
+- **Button layout** — each control belongs to one edge, at one position in that edge's order. Items on an edge form a single row (top / bottom) or column (left / right). Placement is shared by the card and the fullscreen viewer; **Outside the Parameter** (the edge strip outside the image) applies to the card only.
+- **Recording sources** — up to two, each with its own button. An official Ring **Last recording** camera follows Ring's history automatically; a Ring-MQTT **Event Select** divides recordings into Ding / Motion / Person / on-demand and can be automatic (newest) or manual (a chosen event).
 - **Capture method** — where a snapshot's pixels come from. *Ask Home Assistant* asks the camera integration, which for Ring is often a cached still. *Grab the frame on screen* reads the decoded live frame in the browser.
-- **Alerts** — a ding or motion event raises one temporary alert for twelve seconds, in the position given to the **Ding & Motion alert** item. Tapping during an alert jumps straight to Live.
-- **Centre tap** — a large invisible button in the middle of the image, inset clear of the edge controls so it can never swallow a button press. Its action and whether it also opens the larger view are independent choices.
+- **Alerts** — a ding or motion event raises one temporary alert for twelve seconds, in the position of the **Ding & Motion alert** item. Tapping during an alert jumps straight to Live.
+- **Centre tap** — a large invisible button in the middle of the image, inset clear of the edge controls so it never swallows a button press.
 
----
+## Options
 
-## Options at a glance
+Everything is in the visual editor (Card behavior · Recording playback · Live stream · Snapshots · Events · Door access · Card appearance · Button layout).
 
-Every option below is point-and-click in the visual editor.
+| Panel | Options |
+|---|---|
+| **Card behavior** | **Image render method** (still image with periodic refresh, or live stream in the card). Still image: **initial image** and its fallback (last recording, live, default, snapshot, newest). Live stream: **Start** (wait for a tap, last recording, live). **Default mode** and **remember last mode**. **Tap centre of image** (nothing, Live, last recording, snapshot) plus **also opens the larger view**. **Image shape** (automatic, 16:9, 4:3, 1:1) and **image fit** (contain, cover). |
+| **Recording playback** | **Recording source** and, for a Ring-MQTT Event Select, its **event selection** (newest or selected). **Second recording source** with its own event selection — adds a second button to the mode switch. **Button icons** per source. **Play recording automatically**; **start recordings muted** (fullscreen and card). |
+| **Live stream** | **Live view camera**. **Start Live muted** (fullscreen and card). **Two-way audio** (adds Talk) and **Talk button behaviour**: hold to talk, or tap on / tap off. |
+| **Snapshots** | **How snapshots work** (explainer). **Capture method**: ask Home Assistant, or grab the frame on screen. **Take snapshot from**: automatic, device snapshot camera, or live view camera (skips the Ring-MQTT refresh). **Save folder**: `/media/ring-view`, `/media/snapshots`, `/config/www/snapshots`, `/config/www/ring-view`, or your own path. **Snapshot popover** and its duration (1–30 s). |
+| **Events** | **Ding / button entity** (a Ring event entity or a Ring-MQTT Ding binary sensor). **Motion entity** (optional; same alert with a walking-person icon). |
+| **Door access** | **Lock entity**, optional **contact sensor**, **unlock** or **open door**, visibility (live only or all views), location (viewer only, or dashboard and viewer), **hold to activate**. |
+| **Card appearance** | **Camera name**, **last activity** entity, activity **under the camera name** or as its own placeable item. **Automatic recording age**: leave Last activity empty and, on Home Assistant 2026.10+, an official Ring recording source uses its *Last recording* sensor ("Recorded 3 min ago"; the editor tells you if that sensor needs enabling). **Text sizes** for the name and activity line. **Show Talk and door button text**. **Reduce effects**: Automatic, On, Off — Automatic turns it on for Android devices with 4 or fewer CPU cores or 3 GB or less memory, and when the device asks for reduced motion. |
+| **Button layout** | One section per edge — **Top**, **Right**, **Bottom**, **Left** — with its **alignment** (start / centre / end / spread out) and **Outside the Parameter**. Per control: move to another edge, reorder (↑ / ↓), hide (eye), or remove from every edge. Placeable items: camera name, last activity (when separate), Recording / Live toggle, **Ding & Motion alert**, Snapshot, Expand / Close, Talk, Door. |
 
-### Card behavior
-- **Image render method** — still image with periodic refresh, or live stream in the card.
-- **Card's initial image** and its fallback (still-image mode) — last recording, live, default, snapshot, or newest.
-- **Start** (live-stream mode) — wait for a tap, last recording, or live.
-- **Default mode** and **remember last mode**.
-- **Tap centre of image** — do nothing, switch to Live, play last recording, or take a snapshot — plus an independent **also opens the larger view**.
-- **Image shape** — automatic, 16:9, 4:3, or 1:1 — and **image fit**, contain or cover.
-
-### Recording playback
-- **Recording source** and, for a Ring-MQTT Event Select, its **event selection** (newest or selected).
-- **Second recording source** with its own event selection — adds a second button to the mode switch.
-- **Button icons** for each source, MDI assumed.
-- **Play recording automatically**, and **start recordings muted** in fullscreen and on the card.
-
-### Live stream
-- **Live view camera**.
-- **Start Live muted** in fullscreen and on the card.
-- **Two-way audio** — adds the Talk button.
-- **Talk button behaviour** — hold to talk, or tap on / tap off (latching).
-
-### Snapshots
-- **How snapshots work** — a collapsible explainer covering both capture methods and their constraints.
-- **Capture method** — ask Home Assistant, or grab the frame on screen.
-- **Take snapshot from** — automatic, device snapshot camera, or live view camera.
-- **Save folder** — `/media/ring-view`, `/media/snapshots`, `/config/www/snapshots`, `/config/www/ring-view`, or any path you type.
-- **Snapshot popover** and its **duration** in seconds.
-
-### Events
-- **Ding / button entity** — a Ring event entity or a Ring-MQTT Ding binary sensor.
-- **Motion entity** — optional; raises the same alert with a walking-person icon.
-
-### Door access
-- **Lock entity**, optional **contact sensor**, **unlock** or **open door**, visibility (live only or all views), location (viewer only or dashboard and viewer), and **hold to activate**.
-
-### Card appearance
-- **Camera name** text, **last activity** entity, and whether activity sits **under the camera name** or is its own placeable item.
-- **Text sizes** for the camera name and the activity line.
-- **Show Talk and door button text**.
-
-### Button layout
-- One section per edge — **Top**, **Right**, **Bottom**, **Left** — each with its **alignment** and an **Outside the Parameter** toggle.
-- Per control: **move to another edge**, **reorder**, **hide**, or **remove from every edge**.
-- Placeable items: camera name, last activity (when separated), Recording / Live toggle, **Ding & Motion alert**, Snapshot, Expand / Close, Talk, and Door.
-
----
-
-## How snapshots differ between the two capture methods
+## Snapshots: the two capture methods
 
 | | Ask Home Assistant | Grab the frame on screen |
 |---|---|---|
@@ -129,72 +120,31 @@ Every option below is point-and-click in the visual editor.
 | Can save to `/config/www` | yes (with `allowlist_external_dirs`) | **no** — uploads go through the media source |
 | Resolution | Ring's stored image | whatever the stream is delivering |
 
-If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh may never land and *Ask Home Assistant* will time out after fifteen seconds. Either switch that camera's snapshot mode to one including on-demand or Ding, set **Take snapshot from** to the live view camera, or use the on-screen capture.
-
----
+If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh may never arrive and *Ask Home Assistant* times out after fifteen seconds. Switch that camera's snapshot mode to one including on-demand or Ding, set **Take snapshot from** to the live view camera, or use the on-screen capture. Snapshot errors from Home Assistant are logged, and a folder missing from `allowlist_external_dirs` says so.
 
 ## How alerts are decided
 
 - A **ding** fires on a Ring event entity whose `event_type` is `ring`, or on a binary sensor turning on. Motion events on a doorbell event entity are ignored.
 - A **motion** event fires on a motion event entity or a binary sensor turning on.
 - Either raises one alert for **twelve seconds**: a coloured pill on the still card, a badge in the viewer, and the tap-opens-Live override.
-- **A ding always wins.** Motion never replaces an active ding alert, and a ding arriving during motion takes over immediately — a ding is nearly always preceded by motion.
-
----
+- **A ding always wins.** Motion never replaces an active ding alert, and a ding arriving during motion takes over immediately.
 
 ## Notes & limitations
 
-- **`camera.snapshot` cannot produce a live Ring frame.** It asks the integration, and both Ring paths return a stored still. On-screen capture is the only route to a current image — and it only works while you are watching Live.
-- **On-screen capture saves to `/media` only.** The media source upload endpoint cannot write to `/config/www`.
-- **A still image cannot play Live on the card.** Choosing Live or Recording for the centre tap in still-image mode opens the larger view, because there is no player on the card to run it in.
-- **Placement is shared between the card and the fullscreen viewer.** Only **Outside the Parameter** is card-specific.
-- **Recording and Live stay one toggle.** The mode switch is a single pill with grouped keyboard navigation; the two recordings are separate buttons within it.
-- **Talk needs the official Ring live camera** over HTTPS. This is a limitation of Ring-MQTT's live stream, not a card setting.
-- **Reserving an edge shifts the video.** With **contain** the image gains margins; with **cover** it is cropped. On a fixed-height card in a Sections dashboard the video shrinks, so allow an extra row or use automatic height.
-- **Some editor polish leans on Home Assistant frontend internals** — the accordion, the panel spacing, and placing the help section inside the Snapshots panel. If a future release changes those elements, the settings all still work; only the arrangement degrades.
-- **Fork, not affiliated.** The original Ring View card was created by [thomasgregg](https://github.com/thomasgregg/ring-view); Easy Ring Styler tracks its own changes from the 0.12.2 base. The card communicates through Home Assistant, never directly with Ring, and contains no telemetry.
+- **`camera.snapshot` can't produce a live Ring frame.** Both Ring paths return a stored still. On-screen capture is the only route to a current image, and only while Live is playing.
+- **On-screen capture saves to `/media` only.**
+- **A still image can't play Live on the card.** A centre tap set to Live or Recording opens the larger view in still-image mode.
+- **Placement is shared by the card and the fullscreen viewer**; only **Outside the Parameter** is card-specific.
+- **Recording and Live are one toggle** — a single pill with grouped keyboard navigation; the two recordings are separate buttons within it.
+- **Talk needs the official Ring live camera** over HTTPS (Ring-MQTT's live stream has no return audio).
+- **Reserving an edge shifts the video.** With *contain* the image gains margins; with *cover* it is cropped. On a fixed-height card in a Sections dashboard, allow an extra row or use automatic height.
+- **Some editor polish uses Home Assistant frontend internals** (the accordion, panel spacing, the help inside the Snapshots panel). If a release changes them, every setting still works; only the arrangement degrades.
 
----
+## Credits
 
-## Installation - HACS
+- **[thomasgregg](https://github.com/thomasgregg)** — [ring-view](https://github.com/thomasgregg/ring-view), the card this one forked from (0.12.2 base), used under the MIT License. The viewer, media handling, Ring and Ring-MQTT paths, talkback, door access and translations originate there; everything else is new. Two upstream fixes are ported and credited: the camera-proxy token fix (v0.12.3) and the recording controls fix (v0.12.4).
+- [tsightler/ring-mqtt](https://github.com/tsightler/ring-mqtt) and the Home Assistant [Ring integration](https://www.home-assistant.io/integrations/ring/).
 
-[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Ltek&repository=easy-ring-styler-card&category=dashboard)
+Not affiliated with, endorsed by, or supported by Ring LLC, Amazon, or the ring-view project. The card communicates only through Home Assistant, never directly with Ring, and contains no telemetry.
 
-1. Click the button above (or in HACS: **⋮ → Custom repositories**, add `https://github.com/Ltek/easy-ring-styler-card` as category **Dashboard**).
-2. Open the repository in HACS and click **Download**.
-3. Hard-refresh the browser (Ctrl/Cmd+Shift+R). HACS adds the Dashboard resource automatically.
-4. Add the card to a dashboard: **Add Card → Custom: Easy Ring Styler** (or `type: custom:easy-ring-styler-card`).
-
-Confirm the build you expect is running: the browser console logs `Easy Ring Styler 2026.09.25.37` on load, and the same version appears at the top of the visual editor.
-
-### Minimum Starting YAML
-
-```yaml
-type: custom:easy-ring-styler-card
-recording_entity: camera.front_door_last_recording
-live_entity: camera.front_door_live_view
-```
-
----
-
-## Credits and licence
-
-Easy Ring Styler is a distant fork of **[ring-view](https://github.com/thomasgregg/ring-view)**
-by [thomasgregg](https://github.com/thomasgregg), used under the MIT License. The viewer,
-media handling, Ring and Ring-MQTT integration paths, talkback, door access and
-translations originate there. All other code is new and not shared with Ring View. Two upstream fixes have been ported and credited: camera-proxy
-token fix (v0.12.3) and recording controls fix (v0.12.4).
-
-Items added since the fork are in [CHANGELOG.md](CHANGELOG.md).
-
-Released under the [MIT License](LICENSE); see [NOTICE](NOTICE) for attribution.
-
-Not affiliated with, endorsed by, or supported by Ring LLC, Amazon, or the ring-view
-project. The card communicates only through Home Assistant, never directly with Ring,
-and contains no telemetry.
-
----
-
-## Screenshots
-<!-- SCREENSHOTS:START -->
-<!-- SCREENSHOTS:END -->
+MIT licensed — see [LICENSE](LICENSE) (Ring View contributors and Ltek).
