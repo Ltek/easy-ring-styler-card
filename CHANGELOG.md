@@ -1,5 +1,9 @@
 # Changelog
 
+## v2026.10.30.41
+
+- **Named "Easy Ring Styler Card (Ltek)" in Home Assistant's *Add card* picker**, matching its HACS name, so searching "Ltek" finds it. The card type is unchanged, so existing dashboards are not affected.
+
 ## v2026.10.16.40
 
 Snapshots work for every user.

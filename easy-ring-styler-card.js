@@ -1,11 +1,11 @@
-// Version: v2026.10.16.40
+// Version: v2026.10.30.41
 /*!
  * Easy Ring Styler - a Ring camera card with an arrangeable control layout.
- * Build:  2026.10.16.40
+ * Build:  2026.10.30.41
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.10.16.40";
+const RV_BUILD = "2026.10.30.41";
 console.info(
   "%c Easy Ring Styler %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -1914,7 +1914,7 @@ function $r(e, t, i = /* @__PURE__ */ new Date()) {
   const r = Ae(t.snapshot_directory), n = Tr(i, e.config?.time_zone);
   return `${r}/${Rr(e, t)}_${n}.jpg`;
 }
-const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "Easy Ring Styler", w = {
+const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "Easy Ring Styler Card (Ltek)", w = {
   default_mode: "last_recording",
   recording_selection: "newest",
   recording_selection_alt: "newest",
