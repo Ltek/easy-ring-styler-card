@@ -1,5 +1,9 @@
 # Changelog
 
+## v2026.11.15.42
+
+- **No more "name has already been used" error.** If the card's file was loaded twice in one page (for example from two dashboard resources, or the same file under two URLs), the second load stopped with `Failed to execute 'define' on 'CustomElementRegistry'`. It now skips anything already registered, so the card keeps working.
+
 ## v2026.10.30.41
 
 - **Named "Easy Ring Styler Card (Ltek)" in Home Assistant's *Add card* picker**, matching its HACS name, so searching "Ltek" finds it. The card type is unchanged, so existing dashboards are not affected.

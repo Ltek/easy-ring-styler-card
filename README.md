@@ -2,7 +2,7 @@
 
 A Home Assistant Dashboard **custom card** for **Ring cameras and doorbells**: recordings, live view, two-way audio, door release and snapshots in one viewer, with a **fully arrangeable control layout**, two recording sources side by side, real-time frame capture, ding **and** motion alerts, and a complete visual editor.
 
-Current build: **v2026.10.30.41** · full history in [CHANGELOG.md](CHANGELOG.md)
+Full history in [CHANGELOG.md](CHANGELOG.md).
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Ltek&repository=easy-ring-styler-card&category=plugin)
 

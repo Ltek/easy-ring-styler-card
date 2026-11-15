@@ -1,11 +1,11 @@
-// Version: v2026.10.30.41
+// Version: v2026.11.15.42
 /*!
  * Easy Ring Styler - a Ring camera card with an arrangeable control layout.
- * Build:  2026.10.30.41
+ * Build:  2026.11.15.42
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.10.30.41";
+const RV_BUILD = "2026.11.15.42";
 console.info(
   "%c Easy Ring Styler %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -555,10 +555,16 @@ const Ft = "important", Li = " !" + Ft, xe = Ke(class extends We {
     return V;
   }
 });
+/* The card's file can end up running twice in one page, for example when the same
+   file is loaded from two different URLs. The second run must not throw on names the
+   first run already registered; the first run's elements stay in use. */
+const ersDefine = (e, t) => {
+  customElements.get(e) || customElements.define(e, t);
+};
 const G = (e) => (t, i) => {
   i !== void 0 ? i.addInitializer(() => {
-    customElements.define(e, t);
-  }) : customElements.define(e, t);
+    ersDefine(e, t);
+  }) : ersDefine(e, t);
 };
 const Pi = { attribute: !0, type: String, converter: pe, reflect: !1, hasChanged: Fe }, Di = (e = Pi, t, i) => {
   const { kind: r, metadata: n } = i;
