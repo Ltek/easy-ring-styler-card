@@ -1,5 +1,9 @@
 # Changelog
 
+## v2026.11.16.43
+
+- **Named to the Ltek standard everywhere.** The editor header, the browser console banner and the README now say **Easy Ring Styler Card**, matching HACS and the *Add card* picker, which show **Easy Ring Styler Card (Ltek)**. The card type `custom:easy-ring-styler-card` is unchanged, so dashboards are not affected.
+
 ## v2026.11.15.42
 
 - **No more "name has already been used" error.** If the card's file was loaded twice in one page (for example from two dashboard resources, or the same file under two URLs), the second load stopped with `Failed to execute 'define' on 'CustomElementRegistry'`. It now skips anything already registered, so the card keeps working.

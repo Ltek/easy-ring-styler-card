@@ -1,4 +1,4 @@
-# Easy Ring Styler
+# Easy Ring Styler Card
 
 A Home Assistant Dashboard **custom card** for **Ring cameras and doorbells**: recordings, live view, two-way audio, door release and snapshots in one viewer, with a **fully arrangeable control layout**, two recording sources side by side, real-time frame capture, ding **and** motion alerts, and a complete visual editor.
 
@@ -49,17 +49,17 @@ Full history in [CHANGELOG.md](CHANGELOG.md).
 ### HACS
 
 1. Click the badge above, or in HACS → **⋮ → Custom repositories** add `https://github.com/Ltek/easy-ring-styler-card`, category **Dashboard**.
-2. Install **Easy Ring Styler** and hard-refresh the browser (Ctrl/Cmd+Shift+R). HACS adds the Dashboard resource for you.
+2. Install **Easy Ring Styler Card (Ltek)** and hard-refresh the browser (Ctrl/Cmd+Shift+R). HACS adds the Dashboard resource for you.
 
 ### Manual
 
 Copy `easy-ring-styler-card.js` to `/config/www/`, then add it under **Settings → Dashboards → ⋮ → Resources** as `/local/easy-ring-styler-card.js` (JavaScript module).
 
-To check which build is running: the browser console logs `Easy Ring Styler <version>` on load, and the same version is at the top of the visual editor.
+To check which build is running: the browser console logs `Easy Ring Styler Card <version>` on load, and the same version is at the top of the visual editor.
 
 ## Setup
 
-Add a card → search **Easy Ring Styler**, and pick your cameras in the editor.
+Add a card → search **Easy Ring Styler Card (Ltek)** (or just "Ltek"), and pick your cameras in the editor.
 
 Minimal YAML:
 

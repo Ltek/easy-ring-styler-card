@@ -1,13 +1,13 @@
-// Version: v2026.11.15.42
+// Version: v2026.11.16.43
 /*!
- * Easy Ring Styler - a Ring camera card with an arrangeable control layout.
- * Build:  2026.11.15.42
+ * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
+ * Build:  2026.11.16.43
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.11.15.42";
+const RV_BUILD = "2026.11.16.43";
 console.info(
-  "%c Easy Ring Styler %c " + RV_BUILD + " ",
+  "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
   "background:#333;color:#fff;border-radius:0 3px 3px 0"
 );
@@ -7557,7 +7557,7 @@ let U = class extends M {
     );
     return h`
       <div class="rv-build-banner" role="note">
-        <span class="rv-build-name">Easy Ring Styler</span>
+        <span class="rv-build-name">Easy Ring Styler Card</span>
         <span class="rv-build-version">v${RV_BUILD}</span>
       </div>
       ${ersRecordingHint(this.hass, this.config)}
