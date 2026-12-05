@@ -1,5 +1,12 @@
 # Changelog
 
+## v2026.12.05.44
+
+- **No more "invalid authentication" warnings for `/api/camera_proxy/` after a restart.** Two causes, both fixed:
+  - While the camera integration was still starting up, the camera had no access token yet and the card requested a bare, token-less image URL. It now waits for the token.
+  - A page left open across the restart (a wall tablet) could re-request with the old token before Home Assistant sent fresh states. Image requests now pause while disconnected and resume once fresh states arrive.
+- These failed requests count toward an IP ban when `login_attempts_threshold` is set, so a kiosk could have locked itself out.
+
 ## v2026.11.16.43
 
 - **Named to the Ltek standard everywhere.** The editor header, the browser console banner and the README now say **Easy Ring Styler Card**, matching HACS and the *Add card* picker, which show **Easy Ring Styler Card (Ltek)**. The card type `custom:easy-ring-styler-card` is unchanged, so dashboards are not affected.

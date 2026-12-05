@@ -1,11 +1,11 @@
-// Version: v2026.11.16.43
+// Version: v2026.12.05.44
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.11.16.43
+ * Build:  2026.12.05.44
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.11.16.43";
+const RV_BUILD = "2026.12.05.44";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -2246,8 +2246,16 @@ function $e(e, t) {
   );
 }
 const jr = 9e3, wt = /* @__PURE__ */ new WeakMap();
+/* Camera image URL from the entity's entity_picture, which carries its access
+   token. With no entity_picture - e.g. right after a restart, while the camera
+   integration is still setting up - return "" rather than a token-less
+   /api/camera_proxy/ URL: that request always fails with 401 and Home Assistant
+   logs it as invalid authentication. An empty src fetches nothing, and the URL is
+   rebuilt on the next render once the token appears. */
 function Yt(e, t, i, r) {
-  const n = t?.attributes.entity_picture, o = typeof n == "string" && n.length > 0 ? e.hassUrl(n) : e.hassUrl(`/api/camera_proxy/${encodeURIComponent(i)}`);
+  const n = t?.attributes.entity_picture;
+  if (typeof n != "string" || n.length === 0) return "";
+  const o = e.hassUrl(n);
   if (!r) return o;
   const a = o.includes("?") ? "&" : "?";
   return `${o}${a}easy_ring_styler_media=${encodeURIComponent(r)}`;
@@ -8521,9 +8529,9 @@ function rvOrderSel() {
     if (!id) return null;
     const st = hass.states && hass.states[id];
     const pic = st && st.attributes && st.attributes.entity_picture;
-    const base = pic
-      ? hass.hassUrl(pic)
-      : hass.hassUrl("/api/camera_proxy/" + encodeURIComponent(id));
+    // No entity_picture means no access token: a bare camera_proxy URL would 401.
+    if (!pic) return null;
+    const base = hass.hassUrl(pic);
     // entity_picture carries its own token, but bust anyway so a re-taken
     // snapshot never shows the previous frame.
     return base + (base.includes("?") ? "&" : "?") + "rv_pop=" + Date.now();
@@ -9165,9 +9173,14 @@ function rvSnapshotRouter(dialog, upstream, capture) {
   C.prototype.willUpdate = function (changed) {
     const ratioBefore = this.autoAspectRatio;
     const posterBefore = this.lastFallbackPoster;
+    const entityBefore = this.activePreviewEntityId;
     origWillUpdate.call(this, changed);
     if (ratioBefore === undefined || this.autoAspectRatio !== undefined) return;
-    if (tokenOnlyChange(posterBefore, this.lastFallbackPoster)) {
+    // The poster URL is "" while a camera has no token (restart, reconnect). Going
+    // to or from "" on the same entity is the same camera, not a new image.
+    const sameCamera = entityBefore === this.activePreviewEntityId &&
+      (posterBefore === "" || this.lastFallbackPoster === "");
+    if (sameCamera || tokenOnlyChange(posterBefore, this.lastFallbackPoster)) {
       this.autoAspectRatio = ratioBefore;
     }
   };
@@ -10260,4 +10273,45 @@ function ersRecordingHint(hass, cfg) {
       await Promise.all(queued.map((c) => this.sendCandidate(c, token)));
     };
   }
+})();
+
+/* ===== Easy Ring Styler: no camera image requests with a stale or missing token ===== */
+/* Camera access tokens are regenerated when Home Assistant restarts. A page that
+   stays open (a wall tablet) still holds the old states until the reconnected
+   websocket delivers fresh ones, so an image requested in that window carries a
+   dead token: a 401, logged as invalid authentication, and one that counts
+   toward an IP ban if login_attempts_threshold is set.
+
+   While disconnected, and after reconnecting until the states object is
+   replaced, the poster URL is "" so nothing is requested. The fresh states
+   rebuild it with the new token on the next render. As a safety valve the gate
+   opens after 30 seconds even if the states object were never replaced. */
+
+(() => {
+  if (typeof Yt !== "function" || Yt.__ersTokenGate) return;
+  const inner = Yt;
+  const VALVE_MS = 30e3;
+  let staleStates = null;
+  let reconnectedAt = 0;
+
+  const gated = function (hass, stateObj, entityId, marker) {
+    const down = !!hass && (hass.connected === !1 ||
+      !!(hass.connection && hass.connection.connected === !1));
+    if (down) {
+      if (hass.states) staleStates = hass.states;
+      reconnectedAt = 0;
+      return "";
+    }
+    if (staleStates && hass) {
+      if (hass.states === staleStates) {
+        if (!reconnectedAt) reconnectedAt = Date.now();
+        if (Date.now() - reconnectedAt < VALVE_MS) return "";
+      }
+      staleStates = null;
+      reconnectedAt = 0;
+    }
+    return inner(hass, stateObj, entityId, marker);
+  };
+  gated.__ersTokenGate = !0;
+  Yt = gated;
 })();
