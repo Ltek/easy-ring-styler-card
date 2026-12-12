@@ -1,10 +1,18 @@
-# Easy Ring Styler Card
+<h1 align="center">Easy Ring Styler Card (Ltek)</h1>
 
-A Home Assistant Dashboard **custom card** for **Ring cameras and doorbells**: recordings, live view, two-way audio, door release and snapshots in one viewer, with a **fully arrangeable control layout**, two recording sources side by side, real-time frame capture, ding **and** motion alerts, and a complete visual editor.
+<p align="center">
+  <img src="brand/icon.png" alt="Easy Ring Styler Card" width="128">
+</p>
 
-Full history in [CHANGELOG.md](CHANGELOG.md).
+<p align="center">
+  <strong>Ring cameras and doorbells: recordings, live view, two-way audio and door release in one viewer</strong><br>
+  A fully arrangeable control layout, two recording sources side by side, real-time frame capture, ding <b>and</b> motion alerts, and a complete visual editor.<br>
+  <a href="CHANGELOG.md">Version history</a>
+</p>
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Ltek&repository=easy-ring-styler-card&category=plugin)
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Ltek&repository=easy-ring-styler-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open this repository in HACS."></a>
+</p>
 
 > Requires Ring media in Home Assistant: the official [Ring integration](https://www.home-assistant.io/integrations/ring/), the [Ring-MQTT](https://github.com/tsightler/ring-mqtt) add-on, or both. Based on [thomasgregg/ring-view](https://github.com/thomasgregg/ring-view) — thanks to thomasgregg for the project that started this one.
 
