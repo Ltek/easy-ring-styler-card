@@ -23,9 +23,9 @@
 - **Arrangeable controls** — put every control and readout on any of the four edges, in any order, each placed left, middle or right on its edge. Hide any of them, or move a whole edge **outside the image** so the buttons sit in their own strip instead of over the video. Overflow degrades gracefully: labels drop, controls shrink, then the edge wraps.
 - **Two recording sources at once** — the official Ring camera *and* a Ring-MQTT Event Select, each with its own button and icon. One plays at a time; tap the source you want.
 - **Live view and two-way audio** — the Talk button works as hold-to-talk or latching (tap on, tap off — handy on a wall panel). It uses Home Assistant's own two-way audio where the camera supports it (official Ring on Home Assistant 2026.12 with **Settings → System → Labs → Two-way audio** on), and otherwise the card's own player.
-- **Picture-in-picture** — pop Live or a recording into a floating window and keep using Home Assistant; **Return to viewer** brings it back. Talk and the door button are released while it floats.
+- **Picture-in-picture** — pop Live or a recording into a floating window and keep using Home Assistant; **Return to viewer** brings it back. Talk and the door button are released while it floats. On iPhone and iPad it also works for recordings that Home Assistant plays as an MJPEG stream; if iOS needs a second tap, the card says so.
 - **English, German and French**, following your Home Assistant language.
-- **Real-time snapshots** — capture the frame your browser is actually decoding, not the cached still Ring hands back, and save it through Home Assistant's media source. A **popover** shows what you saved for a duration you set.
+- **Real-time snapshots** — capture the frame your browser is actually decoding, not the cached still Ring hands back, and save it through Home Assistant's media source. A **popover** shows what you saved for a duration you set. Choose whether the button saves to Home Assistant, downloads a JPEG to the device you're using, or both, and optionally show it while a recording plays to capture that frame.
 - **Ding and motion alerts** — a temporary alert with its own icon and wording for each, sharing one placement so they never fight for space.
 - **Door access** — unlock or open a door from the card or the viewer, optionally hold-to-activate.
 - **Centre tap** — a large invisible hit area in the middle of the image, clear of the edge controls, with a selectable action and an independent "also open the larger view".
@@ -131,6 +131,16 @@ Everything is in the visual editor (Card behavior · Recording playback · Live 
 | Who can use it | any user | **admin users** — others fall back to *Ask Home Assistant* automatically |
 | Resolution | Ring's stored image | whatever the stream is delivering |
 
+### Where the snapshot goes
+
+**When the button is pressed** (Snapshots panel) picks the destination:
+
+- **Save to Home Assistant** (default) — the file is written to the snapshot folder, as described above.
+- **Download to this device** — the browser saves a JPEG to the phone, tablet or computer you're using. Nothing is written on the server, and any user can do it. With *Grab the frame on screen* it is the frame on screen; otherwise it is the camera's current still.
+- **Save to Home Assistant and download** — both.
+
+**Also during Last recording** shows the button while a recording plays and captures the frame on screen, named with its time in the recording (`…_frame_1500ms.jpg`). Downloading works for any user. Saving it to Home Assistant needs an administrator and a `/media` folder, because the frame only exists in the browser. Some signed Ring recordings play but can't be read by the browser; the card then says it can't capture frames from that recording.
+
 If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh may never arrive and *Ask Home Assistant* times out after fifteen seconds. Switch that camera's snapshot mode to one including on-demand or Ding, set **Take snapshot from** to the live view camera, or use the on-screen capture. Snapshot errors from Home Assistant are logged, and a folder missing from `allowlist_external_dirs` says so.
 
 ## How alerts are decided
@@ -149,6 +159,7 @@ If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh ma
 - **Recording and Live are one toggle** — a single pill with grouped keyboard navigation; the two recordings are separate buttons within it.
 - **Talk needs a camera with return audio** over HTTPS: native Home Assistant two-way audio, or the official Ring live camera (Ring-MQTT's live stream has none).
 - **Picture-in-picture ends when you leave the dashboard.** The floating window plays the card's own video, so switching to another dashboard closes it. It needs a browser with picture-in-picture support; the button doesn't show otherwise.
+- **A failed recording start is retried once.** For the official Ring recording camera, if the video fails before it plays and its link is still valid, the card tries that same link again before switching to Home Assistant's player (which loses the timeline).
 - **Reserving an edge shifts the video.** With *contain* the image gains margins; with *cover* it is cropped. On a fixed-height card in a Sections dashboard, allow an extra row or use automatic height.
 - **Some editor polish uses Home Assistant frontend internals** (the accordion, panel spacing, the help inside the Snapshots panel). If a release changes them, every setting still works; only the arrangement degrades.
 

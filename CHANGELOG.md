@@ -1,5 +1,17 @@
 # Changelog
 
+## v2026.12.14.46
+
+Ports from ring-view 0.16.0 beta.16 and beta.18.
+
+### Added
+- **Download snapshots to this device.** A new **When the button is pressed** setting (Snapshots panel) chooses *Save to Home Assistant* (default, unchanged), *Download to this device* or *both*. Downloading needs no admin rights and writes nothing on the server.
+- **Snapshots from a recording.** **Also during Last recording** shows the snapshot button while a recording plays and captures the frame on screen. Downloading works for anyone; saving to Home Assistant needs an administrator and a `/media` folder. Off by default.
+
+### Fixed
+- **Picture-in-picture for recordings on iPhone and iPad**, when Home Assistant plays the recording as an MJPEG stream (often in the Companion app). If iOS refuses the first tap, the card asks for one more.
+- **A failed official-Ring recording start is retried once** with the same link while it is still valid, before falling back to Home Assistant's player. Recordings already playing, and Live, are never restarted.
+
 ## v2026.12.14.45
 
 Ports ring-view 0.12.10 to 0.15.0.

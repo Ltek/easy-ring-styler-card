@@ -1,11 +1,11 @@
-// Version: v2026.12.14.45
+// Version: v2026.12.14.46
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.14.45
+ * Build:  2026.12.14.46
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.14.45";
+const RV_BUILD = "2026.12.14.46";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -250,7 +250,23 @@ const ersFr = {
   "editor.enable_recording_timestamp": "Activez le capteur Ring « Dernier enregistrement » dans Paramètres → Appareils et services → Entités pour afficher automatiquement le temps écoulé depuis l’enregistrement. Disponible à partir de Home Assistant 2026.10.",
   "editor.talkback_provider_ha": "Home Assistant",
   "editor.talkback_provider_card": "Lecteur de la carte (Ring View)",
-  "editor.layout_pip": "Image dans l’image"
+  "editor.layout_pip": "Image dans l’image",
+  "viewer.pip_tap_again": "Touchez à nouveau le bouton pour ouvrir l’enregistrement en image dans l’image.",
+  "snapshot.frame_unavailable": "Lancez la lecture et attendez la première image.",
+  "snapshot.frame_blocked": "Le navigateur ne peut pas extraire d’image de cet enregistrement.",
+  "snapshot.admin_required": "Seul un administrateur Home Assistant peut enregistrer une image de la vidéo.",
+  "snapshot.media_required": "Activez Media Source et choisissez un dossier sous /media.",
+  "snapshot.download_unavailable": "Téléchargement indisponible ici.",
+  "snapshot.frame_failed": "Impossible d’enregistrer cette image de la vidéo.",
+  "snapshot.download_failed": "Impossible de télécharger l’image actuelle de la caméra.",
+  "snapshot.save_ha": "Enregistrer dans Home Assistant",
+  "snapshot.download": "Télécharger un instantané",
+  "editor.snapshot_destination": "À l’appui du bouton",
+  "editor.snapshot_dest_ha": "Enregistrer dans Home Assistant",
+  "editor.snapshot_dest_download": "Télécharger sur cet appareil",
+  "editor.snapshot_dest_both": "Enregistrer dans Home Assistant et télécharger",
+  "editor.snapshot_in_recording": "Aussi pendant le dernier enregistrement",
+  "snapshot.downloaded": "Instantané téléchargé"
 };
 let It = class {
   constructor(t, i, r) {
@@ -1214,7 +1230,25 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.talkback_provider_ha": "Home Assistant",
   "editor.talkback_provider_card": "Eigener Player der Karte (Ring View)",
   "editor.helper_talkback_provider": "Automatisch nutzt das native Zwei-Wege-Audio von Home Assistant, wenn die Live-Kamera es unterstützt (offizielles Ring: Home Assistant 2026.12 und Einstellungen → System → Labs → Zwei-Wege-Audio), sonst den eigenen Player der Karte.",
-  "editor.layout_pip": "Bild-in-Bild"
+  "editor.layout_pip": "Bild-in-Bild",
+  "viewer.pip_tap_again": "Zum Öffnen der Aufnahme erneut auf Bild-in-Bild tippen.",
+  "snapshot.frame_unavailable": "Wiedergabe starten und auf ein Bild warten.",
+  "snapshot.frame_blocked": "Der Browser kann aus dieser Aufnahme keine Einzelbilder speichern.",
+  "snapshot.admin_required": "Nur Home Assistant-Administratoren können Aufnahmebilder speichern.",
+  "snapshot.media_required": "Zum Speichern Media Source aktivieren und einen Ordner unter /media wählen.",
+  "snapshot.download_unavailable": "Herunterladen ist hier nicht möglich.",
+  "snapshot.frame_failed": "Das Bild aus der Aufnahme konnte nicht gespeichert werden.",
+  "snapshot.download_failed": "Das aktuelle Kamerabild konnte nicht heruntergeladen werden.",
+  "snapshot.save_ha": "In Home Assistant speichern",
+  "snapshot.download": "Schnappschuss herunterladen",
+  "editor.snapshot_destination": "Beim Drücken der Taste",
+  "editor.snapshot_dest_ha": "In Home Assistant speichern",
+  "editor.snapshot_dest_download": "Auf dieses Gerät herunterladen",
+  "editor.snapshot_dest_both": "In Home Assistant speichern und herunterladen",
+  "editor.helper_snapshot_destination": "Herunterladen speichert ein JPEG über den Browser auf dem verwendeten Gerät. In Home Assistant speichern schreibt es in den Schnappschuss-Ordner.",
+  "editor.snapshot_in_recording": "Auch bei der letzten Aufnahme",
+  "editor.helper_snapshot_in_recording": "Zeigt die Taste während einer Aufnahme und nimmt das angezeigte Bild auf. Speichern in Home Assistant erfordert einen Administrator und einen Ordner unter /media; manche Ring-Aufnahmen kann der Browser nicht aufnehmen.",
+  "snapshot.downloaded": "Schnappschuss heruntergeladen"
 }, Ui = {
   "common.camera": "Camera",
   "common.close": "Close",
@@ -1563,7 +1597,25 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.talkback_provider_ha": "Home Assistant",
   "editor.talkback_provider_card": "Card's own player (Ring View)",
   "editor.helper_talkback_provider": "Automatic uses Home Assistant's own two-way audio when the Live camera supports it (official Ring needs Home Assistant 2026.12 and Settings → System → Labs → Two-way audio), and otherwise the card's own player.",
-  "editor.layout_pip": "Picture-in-picture"
+  "editor.layout_pip": "Picture-in-picture",
+  "viewer.pip_tap_again": "Tap PiP again to open the recording.",
+  "snapshot.frame_unavailable": "Play the recording and wait for a frame.",
+  "snapshot.frame_blocked": "This browser can’t capture frames from this recording.",
+  "snapshot.admin_required": "Saving recording frames requires a Home Assistant administrator.",
+  "snapshot.media_required": "To save a recording frame, enable Media Source and use a folder under /media.",
+  "snapshot.download_unavailable": "Downloads are unavailable here.",
+  "snapshot.frame_failed": "Could not save this recording image.",
+  "snapshot.download_failed": "Could not download the current camera image.",
+  "snapshot.save_ha": "Save to Home Assistant",
+  "snapshot.download": "Download snapshot",
+  "editor.snapshot_destination": "When the button is pressed",
+  "editor.snapshot_dest_ha": "Save to Home Assistant",
+  "editor.snapshot_dest_download": "Download to this device",
+  "editor.snapshot_dest_both": "Save to Home Assistant and download",
+  "editor.helper_snapshot_destination": "Download saves a JPEG through the browser on the device you are using. Saving to Home Assistant writes it to the snapshot folder.",
+  "editor.snapshot_in_recording": "Also during Last recording",
+  "editor.helper_snapshot_in_recording": "Shows the button while a recording plays and captures the frame on screen. Saving it to Home Assistant needs an administrator and a /media folder; some Ring recordings can't be captured by the browser.",
+  "snapshot.downloaded": "Snapshot downloaded"
 }, vt = {
   de: Vi,
   en: Ui,
@@ -2245,6 +2297,8 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   show_snapshot_button: !1,
   snapshot_source: "auto",
   snapshot_capture: "server",
+  snapshot_destination: "home_assistant",
+  snapshot_in_recording: !1,
   snapshot_directory: _r,
   snapshot_popover: !1,
   snapshot_popover_seconds: 4,
@@ -2349,6 +2403,8 @@ function Nr(e) {
     throw new Error(s(void 0, "config.doorbell_entity"));
   if (e.door_entity !== void 0 && e.door_entity !== "" && (typeof e.door_entity != "string" || !e.door_entity.startsWith("lock.")))
     throw new Error(s(void 0, "config.door_entity"));
+  if (e.snapshot_destination !== void 0 && !["home_assistant", "download", "both"].includes(e.snapshot_destination))
+    throw new Error("snapshot_destination must be home_assistant, download or both.");
   if (e.talkback_provider !== void 0 && !["auto", "home_assistant", "ring_view"].includes(e.talkback_provider))
     throw new Error(s(void 0, "config.talkback_provider"));
   if (e.door_contact_entity !== void 0 && e.door_contact_entity !== "" && (typeof e.door_contact_entity != "string" || !e.door_contact_entity.startsWith("binary_sensor.")))
@@ -2408,6 +2464,8 @@ function Me(e) {
     show_snapshot_button: !0,
     snapshot_source: e.snapshot_source ?? w.snapshot_source,
     snapshot_capture: e.snapshot_capture ?? w.snapshot_capture,
+    snapshot_destination: e.snapshot_destination ?? w.snapshot_destination,
+    snapshot_in_recording: e.snapshot_in_recording ?? w.snapshot_in_recording,
     snapshot_popover: e.snapshot_popover ?? w.snapshot_popover,
     snapshot_popover_seconds: e.snapshot_popover_seconds ?? w.snapshot_popover_seconds,
     snapshot_directory: Ae(
@@ -5716,6 +5774,13 @@ let f = class extends M {
       this.mode !== "live" || typeof e.detail?.hasAudio != "boolean" || this.liveMuted && e.detail.hasAudio === !1 || (this.liveHasAudio = this.liveHasAudio === !0 || e.detail.hasAudio, this.mediaStatus === "ready" && this.liveHasAudio ? this.statusAnnouncement = s(this.hass, "viewer.live_connected_audio") : this.mediaStatus === "ready" && this.liveHasAudio === !1 && (this.statusAnnouncement = s(this.hass, "viewer.live_connected_no_audio")));
     }, this.handleRecordingVideoError = (e) => {
       if (!(this.mode !== "last_recording" || !this.acceptsMediaEvent(e))) {
+        // ring-view 0.16 beta.18: a transient startup failure would otherwise drop to
+        // Home Assistant's player and lose the timeline. Never restart a playing recording.
+        const ersVideo = e?.currentTarget, ersMarker = Y(this.activeEntity());
+        if (this.hass?.entities?.[this.activeEntityId()]?.platform === "ring" && this.activeEntityId().startsWith("camera.") && this.mediaStatus === "pending" && ersVideo instanceof HTMLVideoElement && !this.recordingPlayback.has(ersVideo) && ersVideo.error?.code !== 1 && ersVideo.error?.code !== 3 && ersMarker !== void 0 && B(this.activeEntity()) && this.recordingPlaybackRetriedSource !== ersMarker) {
+          this.recordingPlaybackRetriedSource = ersMarker, this.lifecycle.dispose(), this.recordingVideoFailed = !1, this.statusAnnouncement = s(this.hass, "viewer.loading_recording"), this.startMedia();
+          return;
+        }
         if (this.hass && X(this.hass, this.activeEntityId())) {
           const t = Y(this.activeEntity());
           if (t !== void 0 && B(this.activeEntity()) && this.recordingPlaybackRetriedSource !== t) {
@@ -7836,7 +7901,20 @@ function Nn(e, t) {
               ]
             }
           }
-        }],
+        }, {
+          name: "snapshot_destination",
+          required: !0,
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "home_assistant", label: s(e, "editor.snapshot_dest_ha") },
+                { value: "download", label: s(e, "editor.snapshot_dest_download") },
+                { value: "both", label: s(e, "editor.snapshot_dest_both") }
+              ]
+            }
+          }
+        }, { name: "snapshot_in_recording", selector: { boolean: {} } }],
         ...[{
           name: "snapshot_source",
           required: !0,
@@ -7981,6 +8059,8 @@ const qn = {
   two_way_audio: "editor.two_way_audio",
   talk_mode: "editor.talk_mode",
   talkback_provider: "editor.talkback_provider",
+  snapshot_destination: "editor.snapshot_destination",
+  snapshot_in_recording: "editor.snapshot_in_recording",
   doorbell_entity: "editor.doorbell_entity",
   motion_entity: "editor.motion_entity",
   door_access: "editor.door_access",
@@ -8058,6 +8138,8 @@ const qn = {
   live_muted: "editor.helper_live_muted",
   two_way_audio: "editor.helper_two_way_audio",
   talkback_provider: "editor.helper_talkback_provider",
+  snapshot_destination: "editor.helper_snapshot_destination",
+  snapshot_in_recording: "editor.helper_snapshot_in_recording",
   doorbell_entity: "editor.helper_doorbell_entity",
   door_entity: "editor.helper_door_entity",
   door_contact_entity: "editor.helper_door_contact_entity",
@@ -10948,6 +11030,80 @@ function ersOwnsPip(e) {
 async function ersClosePip(e) {
   ersOwnsPip(e) && await document.exitPictureInPicture();
 }
+// Some renderers report metadata before the first real frame and send no resize.
+const ersPipEvents = ["loadedmetadata", "loadeddata", "canplay", "playing", "resize", "emptied", "error"];
+/* iPhone / iPad (ring-view 0.16 beta.18). Home Assistant plays some recordings as an
+   MJPEG stream, and its player awaits play() before asking for PiP, which iOS
+   rejects because the tap is no longer "active". Copy the frames on screen into a
+   small canvas video of our own and ask for PiP on that, inside the tap. HA's own
+   hidden video and stream are left alone. */
+class ErsTapForPicture extends Error {}
+class ErsMjpegPicture {
+  static imageFor(e) {
+    if (!(/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || typeof HTMLCanvasElement > "u" || typeof HTMLCanvasElement.prototype.captureStream != "function") return;
+    const t = e.getRootNode?.();
+    if (!(t instanceof ShadowRoot) || t.host.localName !== "ha-mjpeg-player") return;
+    const i = t.querySelector("img");
+    return i?.naturalWidth && i.naturalHeight ? i : void 0;
+  }
+  constructor(e, t) {
+    this.image = e, this.prompted = !1;
+    const i = this.video = document.createElement("video");
+    i.muted = i.defaultMuted = i.playsInline = !0, i.disableRemotePlayback = !0, i.setAttribute("aria-hidden", "true"), i.style.cssText = "position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none", i.addEventListener("leavepictureinpicture", () => this.stop()), t.append(i);
+  }
+  start() {
+    if (this.stream) return this.stream;
+    const e = this.image, t = document.createElement("canvas"), i = Math.min(1, 1280 / Math.max(e.naturalWidth, e.naturalHeight));
+    t.width = Math.max(1, Math.round(e.naturalWidth * i)), t.height = Math.max(1, Math.round(e.naturalHeight * i));
+    const r = t.getContext("2d");
+    if (!r) throw new Error("Canvas unavailable");
+    const n = () => r.drawImage(e, 0, 0, t.width, t.height);
+    n();
+    const o = this.stream = t.captureStream(15);
+    return this.video.srcObject = o, this.drawTimer = setInterval(() => {
+      if (!e.isConnected || !this.video.isConnected) return this.stop();
+      try {
+        n();
+      } catch {
+        // Skip an incomplete MJPEG frame.
+      }
+    }, 1e3 / 15), this.expire(), o;
+  }
+  expire() {
+    clearTimeout(this.expiry), this.expiry = setTimeout(() => this.stop(), 1e4);
+  }
+  // A touch may only count as activation at touchend: start early, retry on click.
+  prepare() {
+    if (!this.stream) try {
+      this.start(), this.video.play().catch(() => {
+      });
+    } catch {
+      this.stop();
+    }
+  }
+  async request() {
+    const e = this.video;
+    try {
+      const t = this.start(), i = e.readyState >= 1 && e.videoWidth > 0 && !e.paused;
+      if (!i && (await e.play(), this.stream !== t || !e.isConnected)) return;
+      if (!i && !this.prompted && navigator.userActivation?.isActive === !1) throw new ErsTapForPicture();
+      try {
+        await e.requestPictureInPicture();
+      } catch (r) {
+        throw !i && !this.prompted && r?.name === "NotAllowedError" ? new ErsTapForPicture() : r;
+      }
+      clearTimeout(this.expiry);
+    } catch (t) {
+      throw t instanceof ErsTapForPicture && this.stream ? (this.prompted = !0, this.expire()) : this.stop(), t;
+    }
+  }
+  stop() {
+    clearInterval(this.drawTimer), clearTimeout(this.expiry), this.stream?.getTracks().forEach((e) => e.stop()), this.stream = void 0, this.prompted = !1, this.video.srcObject && (this.video.srcObject = null);
+  }
+  dispose() {
+    this.stop(), this.video.remove();
+  }
+}
 class ErsPip {
   constructor(e, t, i, r) {
     this.changed = e, this.onEnter = t, this.onLeave = i, this.onFailure = r, this.source = void 0, this.operation = void 0, this.entered = !1, this.available = !1, this.waiting = !1;
@@ -10972,11 +11128,21 @@ class ErsPip {
   get busy() {
     return this.operation !== void 0;
   }
-  bind(e) {
+  prepareRecording() {
+    !this.busy && !this.active && this.visible && this.recordingPicture?.prepare();
+  }
+  bind(e, ersRoot) {
+    const ersImage = e?.mjpeg && ersRoot && !e.video.disablePictureInPicture ? ErsMjpegPicture.imageFor(e.video) : void 0;
+    if (ersImage && ersImage === this.recordingPicture?.image) {
+      this.refresh();
+      return;
+    }
+    const ersPic = ersImage ? new ErsMjpegPicture(ersImage, ersRoot) : void 0;
+    ersPic && (e = { video: ersPic.video, mjpeg: !0, request: () => ersPic.request() });
     const t = this.source?.video, i = e?.video;
     if (t !== i) {
-      this.reset(!!i);
-      for (const r of ["loadedmetadata", "resize", "emptied", "error"]) i?.addEventListener(r, this.refresh);
+      this.reset(!!i), this.recordingPicture = ersPic;
+      for (const r of ersPipEvents) i?.addEventListener(r, this.refresh);
       i?.addEventListener("enterpictureinpicture", this.enter), i?.addEventListener("leavepictureinpicture", this.leave);
     }
     this.source = e, this.refresh(), i && !this.entered && ersOwnsPip(i) && this.enter();
@@ -10997,8 +11163,8 @@ class ErsPip {
         // No await before the request: the browser needs the click's user activation.
         e.request ? await e.request() : await t.requestPictureInPicture(), this.operation !== i ? this.source?.video !== t && await ersClosePip(t) : ersOwnsPip(t) && this.enter();
       }
-    } catch {
-      this.operation === i && this.onFailure();
+    } catch (ersErr) {
+      this.operation === i && this.onFailure(ersErr);
     } finally {
       this.operation === i && (this.operation = void 0, this.changed());
     }
@@ -11007,9 +11173,9 @@ class ErsPip {
     const t = this.source?.video;
     if (t) {
       this.source = void 0, this.operation = void 0, this.available = !1, this.waiting = !1;
-      for (const i of ["loadedmetadata", "resize", "emptied", "error"]) t.removeEventListener(i, this.refresh);
+      for (const i of ersPipEvents) t.removeEventListener(i, this.refresh);
       t.removeEventListener("enterpictureinpicture", this.enter), t.removeEventListener("leavepictureinpicture", this.leave), ersClosePip(t).catch(() => {
-      }), this.end(!e), this.changed();
+      }), this.recordingPicture?.dispose(), this.recordingPicture = void 0, this.end(!e), this.changed();
     }
   }
 }
@@ -11142,8 +11308,9 @@ class ErsPip {
           this.cancelDoorHold(), this.cancelTalkPress(), this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.releaseMicrophone?.(), this.clearViewerFeedback("pip"), this.minimizeForPicture();
         },
         (e) => this.leavePicture(e),
-        () => {
-          this.setViewerFeedback("pip", s(this.hass, "viewer.pip_failed"), "error"), clearTimeout(this.pipFeedbackTimer), this.pipFeedbackTimer = setTimeout(() => this.clearViewerFeedback("pip"), 3e3);
+        (e) => {
+          const t = e instanceof ErsTapForPicture;
+          this.setViewerFeedback("pip", s(this.hass, t ? "viewer.pip_tap_again" : "viewer.pip_failed"), t ? "status" : "error"), clearTimeout(this.pipFeedbackTimer), this.pipFeedbackTimer = setTimeout(() => this.clearViewerFeedback("pip"), 3e3);
         }
       ));
     }
@@ -11193,7 +11360,7 @@ class ErsPip {
       return;
     }
     const e = this.renderRoot.querySelector("easy-ring-styler-native-camera-adapter"), t = this.renderRoot.querySelector(".video-fallback") ?? this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.videoElement;
-    this.pip.bind(e?.pictureSource ?? (t ? { video: t } : void 0));
+    this.pip.bind(e?.pictureSource ?? (t ? { video: t } : void 0), this.mode === "last_recording" && this.config?.show_pip_button ? this.renderRoot : void 0);
   };
   V.shouldShowPictureAction = function () {
     if (!this.config?.show_pip_button) return !1;
@@ -11213,6 +11380,9 @@ class ErsPip {
         aria-pressed=${String(this.pip.active)}
         ?disabled=${e}
         aria-disabled=${String(e || this.pip.busy)}
+        @pointerdown=${(ev) => {
+      ev.button === 0 && !e && this.pip.prepareRecording();
+    }}
         @click=${() => {
       this.syncPictureSource(), this.pip.toggle();
     }}
@@ -11223,4 +11393,186 @@ class ErsPip {
   };
 
   V.__ersUpstream15 = !0;
+})();
+
+/* ===== Easy Ring Styler: snapshot download and recording frames (ring-view 0.16 beta.16) ===== */
+/* snapshot_destination picks what the Snapshot button does:
+     home_assistant - save it on the server (unchanged)
+     download       - save a JPEG through the browser on this device
+     both           - save on the server and download
+   snapshot_in_recording also shows the button while a recording plays. A recording
+   snapshot is the frame on screen: downloaded as is, or uploaded to the /media
+   snapshot folder (admin only; there is no server-side way to get that frame).
+
+   Upstream turns the button into a menu with both choices. This card keeps one tap
+   and makes the choice a setting, which suits wall panels and the layout engine. */
+
+(() => {
+  const D = customElements.get("easy-ring-styler-dialog");
+  if (!D || D.prototype.__ersSnapshotDestPatched) return;
+
+  function findVideo(root, depth) {
+    if (!root || depth > 6) return null;
+    const direct = root.querySelector?.("video");
+    if (direct && direct.videoWidth > 0) return direct;
+    for (const node of root.querySelectorAll ? root.querySelectorAll("*") : []) {
+      const found = node.shadowRoot && findVideo(node.shadowRoot, depth + 1);
+      if (found) return found;
+    }
+    return null;
+  }
+  function recordingVideo(dialog) {
+    const v = dialog.renderRoot.querySelector("video.video-fallback") ?? dialog.renderRoot.querySelector("easy-ring-styler-native-camera-adapter")?.pictureSource?.video;
+    return v && v.readyState >= 2 && v.videoWidth && v.videoHeight && !v.seeking ? v : void 0;
+  }
+  // Never touch crossOrigin on the playing video: a signed Ring recording can play
+  // while the browser forbids reading its pixels, which surfaces as SecurityError.
+  function frameBlob(video) {
+    const c = document.createElement("canvas");
+    c.width = video.videoWidth, c.height = video.videoHeight;
+    c.getContext("2d").drawImage(video, 0, 0);
+    return new Promise((res, rej) => {
+      try {
+        c.toBlob((b) => b && b.size ? res(b) : rej(new Error("Frame encoding failed")), "image/jpeg", 0.95);
+      } catch (e) {
+        rej(e);
+      }
+    });
+  }
+  async function authFetch(hass, url, init = {}) {
+    if (typeof hass.fetchWithAuth == "function") return hass.fetchWithAuth(url, init);
+    const token = hass.auth?.data?.access_token;
+    return fetch(url, { ...init, headers: { ...init.headers || {}, ...token ? { Authorization: "Bearer " + token } : {} } });
+  }
+  async function cameraBlob(hass, entityId) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15e3);
+    try {
+      const r = await authFetch(hass, "/api/camera_proxy/" + encodeURIComponent(entityId), { signal: ctl.signal, cache: "no-store" });
+      if (!r.ok) throw new Error("Snapshot unavailable");
+      const b = await r.blob();
+      if (!b.size || !/^image\/(jpeg|png|webp)$/i.test(b.type)) throw new Error("Invalid snapshot response");
+      return b;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function saveToDevice(blob, filename) {
+    const a = document.createElement("a"), url = URL.createObjectURL(blob);
+    try {
+      a.download = filename, a.href = url, document.body.append(a), a.click();
+    } finally {
+      a.remove(), setTimeout(() => URL.revokeObjectURL(url), 1e3);
+    }
+  }
+  function mediaFolder(dir) {
+    const d = typeof dir == "string" ? dir.replace(/\/+$/, "") : "";
+    if (!/^\/media(\/|$)/.test(d) || /[?#%\\]|\/\//.test(d)) return;
+    return "media-source://media_source/local" + d.slice(6) + "/";
+  }
+  async function uploadFrame(hass, folder, blob, filename) {
+    const form = new FormData();
+    form.append("media_content_id", folder), form.append("file", blob, filename);
+    const r = await authFetch(hass, "/api/media_source/local_source/upload", { method: "POST", body: form });
+    if (r.status === 401 || r.status === 403) throw new Error("Permission denied");
+    if (!r.ok) throw new Error("Cannot write image to file");
+  }
+  const baseName = (dialog) => {
+    const full = $r(dialog.hass, dialog.config);
+    return full.slice(full.lastIndexOf("/") + 1);
+  };
+  function done(dialog, key, blob) {
+    if (blob) try {
+      globalThis.__rvLastBlobUrl && URL.revokeObjectURL(globalThis.__rvLastBlobUrl), globalThis.__rvLastBlobUrl = URL.createObjectURL(blob), globalThis.__rvLastSnapshotPath = void 0;
+    } catch {
+      // The popover preview is optional.
+    }
+    const msg = s(dialog.hass, key);
+    dialog.snapshotActionStatus = "success", dialog.snapshotFeedbackMessage = msg, dialog.statusAnnouncement = msg, setTimeout(() => {
+      dialog.snapshotActionStatus === "success" && (dialog.snapshotFeedbackMessage = void 0, dialog.snapshotActionStatus = "idle");
+    }, 2e3);
+  }
+  function failed(dialog, key) {
+    const msg = s(dialog.hass, key);
+    dialog.snapshotActionStatus = "error", dialog.snapshotFeedbackMessage = msg, dialog.setViewerFeedback("snapshot", msg, "error"), dialog.statusAnnouncement = msg, setTimeout(() => {
+      dialog.snapshotActionStatus === "error" && (dialog.snapshotFeedbackMessage = void 0, dialog.snapshotActionStatus = "idle", dialog.clearViewerFeedback("snapshot"));
+    }, 4e3);
+  }
+
+  async function liveDownload(dialog) {
+    const hass = dialog.hass, cfg = dialog.config;
+    let blob, name = baseName(dialog);
+    const video = cfg.snapshot_capture === "live_frame" ? findVideo(dialog.renderRoot, 0) : null;
+    if (video) try {
+      blob = await frameBlob(video);
+    } catch {
+      blob = void 0;
+    }
+    if (!blob) {
+      const id = dialog.snapshotEntityId();
+      if (!id) throw new Error("no camera");
+      blob = await cameraBlob(hass, id);
+      blob.type !== "image/jpeg" && (name = name.replace(/jpg$/, blob.type.slice(6)));
+    }
+    return saveToDevice(blob, name), blob;
+  }
+
+  async function recordingSnapshot(dialog) {
+    const hass = dialog.hass, cfg = dialog.config, dest = cfg.snapshot_destination, save = dest !== "download";
+    const video = recordingVideo(dialog);
+    if (!video) return failed(dialog, "snapshot.frame_unavailable");
+    const folder = mediaFolder(cfg.snapshot_directory);
+    if (save && hass.user?.is_admin !== !0) return failed(dialog, "snapshot.admin_required");
+    if (save && !folder) return failed(dialog, "snapshot.media_required");
+    dialog.clearSnapshotFeedback(), dialog.snapshotActionStatus = "working";
+    const session = dialog.session, src = video.currentSrc;
+    let blob;
+    try {
+      blob = await frameBlob(video);
+    } catch (e) {
+      return failed(dialog, e?.name === "SecurityError" ? "snapshot.frame_blocked" : "snapshot.frame_failed");
+    }
+    if (!dialog.open || session !== dialog.session || src !== video.currentSrc) return void (dialog.snapshotActionStatus = "idle");
+    const name = baseName(dialog).replace(/\.jpg$/i, "_frame_" + Math.round(video.currentTime * 1e3) + "ms.jpg");
+    try {
+      dest !== "home_assistant" && saveToDevice(blob, name), save && await uploadFrame(hass, folder, blob, name), done(dialog, save ? "snapshot.saved" : "snapshot.downloaded", blob);
+    } catch (e) {
+      failed(dialog, Ln(e) === "snapshot.failed" ? "snapshot.frame_failed" : Ln(e));
+    }
+  }
+
+  function route(dialog, inner) {
+    return async () => {
+      const cfg = dialog.config;
+      if (!cfg || !dialog.hass || dialog.snapshotActionStatus === "working") return;
+      if (dialog.mode === "last_recording") return recordingSnapshot(dialog);
+      const dest = cfg.snapshot_destination;
+      if (dest !== "download") await inner();
+      if (dest === "home_assistant" || dest !== "download" && dialog.snapshotActionStatus === "error") return;
+      try {
+        dest === "download" && (dialog.clearSnapshotFeedback(), dialog.snapshotActionStatus = "working");
+        const blob = await liveDownload(dialog);
+        dest === "download" && done(dialog, "snapshot.downloaded", blob);
+      } catch {
+        failed(dialog, "snapshot.download_failed");
+      }
+    };
+  }
+
+  // Shown during a recording too, when asked for.
+  const origShow = D.prototype.shouldShowSnapshotAction;
+  D.prototype.shouldShowSnapshotAction = function () {
+    const live = origShow.call(this);
+    return live || !!(this.config?.show_snapshot_button && this.config.snapshot_in_recording && this.mode === "last_recording" && (!this.inline || this.inlineStarted));
+  };
+
+  const origUpdated = D.prototype.updated;
+  D.prototype.updated = function (changed) {
+    if (origUpdated) origUpdated.call(this, changed);
+    if (this.__ersDestWrapped || !this.__rvCaptureWrapped) return;
+    this.__ersDestWrapped = !0;
+    this.takeSnapshot = route(this, this.takeSnapshot);
+  };
+
+  D.prototype.__ersSnapshotRoute = route;
+  D.prototype.__ersSnapshotDestPatched = !0;
 })();
