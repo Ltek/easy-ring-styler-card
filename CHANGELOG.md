@@ -1,5 +1,27 @@
 # Changelog
 
+## v2026.12.14.45
+
+Ports ring-view 0.12.10 to 0.15.0.
+
+### Added
+- **Native Home Assistant two-way audio.** Talk can use Home Assistant's own microphone path on cameras that support it. For official Ring that needs Home Assistant 2026.12 and **Settings → System → Labs → Two-way audio**. A new **Talkback provider** setting (under the Live camera, shown when two-way audio is on) chooses *Automatic*, *Home Assistant* or the *card's own player*. Automatic tries Home Assistant first and falls back to the card's player. Existing cards use Automatic. Tap on / tap off works with both.
+- **Picture-in-picture.** A new button pops Live or a recording into a floating window, from the card or the larger view; **Return to viewer** brings it back. Entering it releases the microphone and cancels a door hold. It is a new item in **Button layout**, placed beside Expand / Close on existing cards; hide it there (or set `show_pip_button: false`).
+- **French**, following the Home Assistant language. Text this card added is still English in French.
+
+### Changed
+- Talk and the door button show short names (**Talk**, **Unlock**, **Open**) and keep the full instruction in the tooltip. They size to their text instead of fixed widths.
+- Active Talk and the door confirmation use the theme's primary colour.
+
+### Fixed
+- The card keeps its height when switching between Live and Recording, and the larger view keeps its size; a different video shape fits inside it.
+- The card scrolls under Home Assistant's dashboard tabs instead of over them, and a focused control scrolls clear of the header.
+- Hold to talk stops when keyboard focus leaves the button, and with Space and Enter both pressed, the key that started the hold ends it.
+- During a WebRTC reconnect in Chrome, only Home Assistant's spinner shows over the last frame.
+
+### Not ported
+- Upstream's handoff that keeps a floating window playing across dashboard changes. Here, leaving the dashboard closes it.
+
 ## v2026.12.05.44
 
 - **No more "invalid authentication" warnings for `/api/camera_proxy/` after a restart.** Two causes, both fixed:

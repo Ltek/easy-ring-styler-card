@@ -1,11 +1,11 @@
-// Version: v2026.12.05.44
+// Version: v2026.12.14.45
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.05.44
+ * Build:  2026.12.14.45
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.05.44";
+const RV_BUILD = "2026.12.14.45";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -13,6 +13,245 @@ console.info(
 );
 var Re = "M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z", Et = "M10,21H14A2,2 0 0,1 12,23A2,2 0 0,1 10,21M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M17,11A5,5 0 0,0 12,6A5,5 0 0,0 7,11V18H17V11M19.75,3.19L18.33,4.61C20.04,6.3 21,8.6 21,11H23C23,8.07 21.84,5.25 19.75,3.19M1,11H3C3,8.6 3.96,6.3 5.67,4.61L4.25,3.19C2.16,5.25 1,8.07 1,11Z", ii = "M9,12C9,11.19 9.3,10.5 9.89,9.89C10.5,9.3 11.19,9 12,9C12.81,9 13.5,9.3 14.11,9.89C14.7,10.5 15,11.19 15,12C15,12.81 14.7,13.5 14.11,14.11C13.5,14.7 12.81,15 12,15C11.19,15 10.5,14.7 9.89,14.11C9.3,13.5 9,12.81 9,12M5.53,8.44L7.31,10.22L5.53,12L7.31,13.78L5.53,15.56L2,12L5.53,8.44M8.44,18.47L10.22,16.69L12,18.47L13.78,16.69L15.56,18.47L12,22L8.44,18.47M18.47,15.56L16.69,13.78L18.47,12L16.69,10.22L18.47,8.44L22,12L18.47,15.56M15.56,5.53L13.78,7.31L12,5.53L10.22,7.31L8.44,5.53L12,2L15.56,5.53Z", Ct = "M20,4H16.83L15,2H9L7.17,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,18H4V6H8.05L9.88,4H14.12L15.95,6H20V18M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15Z", et = "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20M16.59 7.58L10 14.17L7.41 11.59L6 13L10 17L18 9L16.59 7.58Z", ri = "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z", ni = "M16,11H18V13H16V11M12,3H19C20.11,3 21,3.89 21,5V19H22V21H2V19H10V5C10,3.89 10.89,3 12,3M12,5V19H19V5H12Z", tt = "M12,3C10.89,3 10,3.89 10,5H3V19H2V21H22V19H21V5C21,3.89 20.11,3 19,3H12M12,5H19V19H12V5M5,11H7V13H5V11Z", oi = "M14 15C14 16.11 13.11 17 12 17S10 16.11 10 15 10.9 13 12 13 14 13.9 14 15M18 4V20C18 21.1 17.11 22 16 22H8C6.9 22 6 21.11 6 20V4C6 2.9 6.9 2 8 2H16C17.11 2 18 2.9 18 4M10.5 7C10.5 7.83 11.17 8.5 12 8.5S13.5 7.83 13.5 7 12.83 5.5 12 5.5 10.5 6.17 10.5 7M16 10H8V20H16V10Z", si = "M5,5H10V7H7V10H5V5M14,5H19V10H17V7H14V5M17,14H19V19H14V17H17V14M10,17V19H5V14H7V17H10Z", ai = "M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3", it = "M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z", Mt = "M10 13C11.1 13 12 13.89 12 15C12 16.11 11.11 17 10 17S8 16.11 8 15 8.9 13 10 13M18 1C15.24 1 13 3.24 13 6V8H4C2.9 8 2 8.9 2 10V20C2 21.1 2.9 22 4 22H16C17.1 22 18 21.1 18 20V10C18 8.9 17.1 8 16 8H15V6C15 4.34 16.34 3 18 3S21 4.34 21 6V8H23V6C23 3.24 20.76 1 18 1M16 10V20H4V10H16Z", Lt = "M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z", Pt = "M19,11C19,12.19 18.66,13.3 18.1,14.28L16.87,13.05C17.14,12.43 17.3,11.74 17.3,11H19M15,11.16L9,5.18V5A3,3 0 0,1 12,2A3,3 0 0,1 15,5V11L15,11.16M4.27,3L21,19.73L19.73,21L15.54,16.81C14.77,17.27 13.91,17.58 13,17.72V21H11V17.72C7.72,17.23 5,14.41 5,11H6.7C6.7,14 9.24,16.1 12,16.1C12.81,16.1 13.6,15.91 14.31,15.58L12.65,13.92L12,14A3,3 0 0,1 9,11V10.28L3,4.27L4.27,3Z", di = "M12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2C17.5,2 22,6 22,11A6,6 0 0,1 16,17H14.2C13.9,17 13.7,17.2 13.7,17.5C13.7,17.6 13.8,17.7 13.8,17.8C14.2,18.3 14.4,18.9 14.4,19.5C14.5,20.9 13.4,22 12,22M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C12.3,20 12.5,19.8 12.5,19.5C12.5,19.3 12.4,19.2 12.4,19.1C12,18.6 11.8,18.1 11.8,17.5C11.8,16.1 12.9,15 14.3,15H16A4,4 0 0,0 20,11C20,7.1 16.4,4 12,4M6.5,10C7.3,10 8,10.7 8,11.5C8,12.3 7.3,13 6.5,13C5.7,13 5,12.3 5,11.5C5,10.7 5.7,10 6.5,10M9.5,6C10.3,6 11,6.7 11,7.5C11,8.3 10.3,9 9.5,9C8.7,9 8,8.3 8,7.5C8,6.7 8.7,6 9.5,6M14.5,6C15.3,6 16,6.7 16,7.5C16,8.3 15.3,9 14.5,9C13.7,9 13,8.3 13,7.5C13,6.7 13.7,6 14.5,6M17.5,10C18.3,10 19,10.7 19,11.5C19,12.3 18.3,13 17.5,13C16.7,13 16,12.3 16,11.5C16,10.7 16.7,10 17.5,10Z", Dt = "M8,5.14V19.14L19,12.14L8,5.14Z", ci = "M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,16.5L16,12L10,7.5V16.5Z";
 const ce = globalThis, Oe = ce.ShadowRoot && (ce.ShadyCSS === void 0 || ce.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ze = /* @__PURE__ */ Symbol(), rt = /* @__PURE__ */ new WeakMap();
+/* Picture-in-picture names used before the classes below are defined. */
+const ersPipEvent = "easy-ring-styler-picture-changed", ersPipIcon = "M19,11H11V17H19V11M23,19V5C23,3.88 22.1,3 21,3H3A2,2 0 0,0 1,5V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19M21,19H3V4.97H21V19Z", ersPipIconOutline = "M19,11H11V17H19V11M17,15H13V13H17V15M21,3H3A2,2 0 0,0 1,5V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19V5C23,3.88 22.1,3 21,3M21,19H3V4.97H21V19Z";
+/* The expanded viewer for this card while its video plays in a floating window. */
+function ersMinimizedViewer(e) {
+  const t = typeof ne > "u" ? void 0 : ne;
+  return t?.minimizedFor?.(e) ? t : void 0;
+}
+/* French (ring-view 0.14.0). Keys this card added fall back to English. */
+const ersFr = {
+  "viewer.pip_waiting": "Image dans l’image disponible dès que la vidéo est prête",
+  "viewer.pip_return": "Revenir à la caméra",
+  "viewer.pip_enter": "Activer le mode image dans l’image",
+  "viewer.pip_exit": "Quitter le mode image dans l’image",
+  "viewer.pip_failed": "Impossible de changer le mode image dans l’image. Réessayez.",
+  "talkback.webrtc_required": "Pour parler, un flux WebRTC actif est nécessaire.",
+  "talkback.native_unavailable": "L’audio bidirectionnel natif est indisponible. Vérifiez la caméra en direct et l’option « Audio bidirectionnel » dans les fonctionnalités expérimentales de Home Assistant.",
+  "config.talkback_provider": "Pour talkback_provider, choisissez auto, home_assistant ou ring_view.",
+  "editor.talkback_provider": "Fournisseur de l’audio bidirectionnel",
+  "editor.talkback_auto": "Automatique",
+  "common.camera": "Caméra",
+  "common.close": "Fermer",
+  "common.last_recording": "Dernier enregistrement",
+  "common.live": "Direct",
+  "common.optional": "facultatif",
+  "common.retry": "Réessayer",
+  "editor.recording_entity": "Source des enregistrements",
+  "editor.recording_selection": "Enregistrement Ring-MQTT",
+  "editor.recording_selection_newest": "Événement le plus récent (automatique)",
+  "editor.recording_selection_selected": "Événement sélectionné (manuel)",
+  "editor.live_entity": "Caméra en direct",
+  "editor.snapshot_entity": "Caméra fournissant les instantanés de l’appareil",
+  "editor.snapshots": "Instantanés",
+  "editor.show_snapshot_button": "Afficher le bouton de capture",
+  "editor.snapshot_directory": "Dossier de destination",
+  "editor.helper_snapshot_directory_public": "Les fichiers du dossier www peuvent être accessibles au public.",
+  "editor.helper_snapshot_directory_custom": "Vous devrez peut-être d’abord autoriser ce dossier personnalisé dans Home Assistant.",
+  "editor.dashboard_start": "Démarrer la lecture automatiquement",
+  "editor.dashboard_start_on_demand": "Non, attendre un appui",
+  "editor.viewer_behavior": "Vue plein écran",
+  "editor.default_mode": "Vue à l’ouverture",
+  "editor.remember_last_mode": "Mémoriser la dernière vue sélectionnée",
+  "editor.autoplay_recording": "Lire automatiquement l’enregistrement",
+  "editor.two_way_audio": "Activer l’audio bidirectionnel",
+  "editor.door_access": "Accès à la porte",
+  "editor.door_entity": "Serrure de la porte",
+  "editor.door_contact_entity": "Capteur d’ouverture de la porte",
+  "editor.door_action": "Action lors de l’appui",
+  "editor.door_action_unlock": "Déverrouiller",
+  "editor.door_action_open": "Ouvrir la porte",
+  "editor.door_control_visibility": "Afficher la commande dans",
+  "editor.door_visibility_live": "Direct uniquement (recommandé)",
+  "editor.door_visibility_all": "Direct et enregistrements",
+  "editor.door_hold_to_activate": "Exiger un appui prolongé",
+  "editor.door_control_location": "Emplacement de la commande de porte",
+  "editor.door_location_viewer": "En plein écran uniquement",
+  "editor.door_location_dashboard": "Sur le tableau de bord et en plein écran",
+  "editor.card_appearance": "Apparence de la carte",
+  "editor.name": "Nom de la caméra",
+  "editor.show_name": "Afficher le nom de la caméra",
+  "editor.last_activity_entity": "Horodatage de la dernière activité",
+  "editor.show_action_button_labels": "Afficher le texte des boutons du micro et de la porte",
+  "editor.show_pip_button": "Afficher le bouton d’image dans l’image",
+  "editor.preview_fallback": "Si les heures de capture ne sont pas comparables",
+  "editor.aspect_ratio": "Format de l’image",
+  "editor.fit_mode": "Ajustement de l’image",
+  "editor.helper_recording_entity": "Choisissez la caméra « Dernier enregistrement » de l’intégration officielle Ring ou le sélecteur d’événement Ring-MQTT (Event Select).",
+  "editor.helper_recording_selection": "En mode automatique, la catégorie de la dernière activité permet de choisir l’événement le plus récent (sonnerie, mouvement, personne ou demande manuelle). Le mode manuel conserve le choix du sélecteur d’événement.",
+  "editor.helper_live_entity": "Choisissez la caméra « Vue en direct » de l’intégration officielle Ring ou une caméra Home Assistant configurée avec l’adresse RTSP du direct Ring-MQTT.",
+  "editor.helper_dashboard_start": "À la demande, la vue sélectionnée reste fixe jusqu’à ce que vous appuyiez sur l’image ou sur une commande de vue.",
+  "editor.helper_dashboard_recording_muted": "Recommandé pour le démarrage automatique sur les téléphones et les tablettes murales. Vous pouvez activer le son dans les commandes de lecture.",
+  "editor.helper_dashboard_live_muted": "Recommandé pour le démarrage automatique sur les téléphones et les tablettes murales. Vous pouvez activer le son dans les commandes de lecture.",
+  "editor.helper_default_mode": "Ouvrir directement la vue en direct démarre une session Ring.",
+  "editor.helper_remember_last_mode": "Utilise la dernière vue sélectionnée à la place de la vue d’ouverture.",
+  "editor.helper_autoplay_recording": "Désactivez cette option pour attendre un appui sur l’image de la caméra avant de charger l’enregistrement.",
+  "editor.helper_recording_muted": "Laissez cette option désactivée pour démarrer avec le son. Le navigateur peut tout de même exiger un appui pour lancer la lecture.",
+  "editor.helper_live_muted": "Laissez cette option désactivée pour démarrer avec le son. Le navigateur peut tout de même exiger un appui pour lancer la lecture.",
+  "editor.helper_two_way_audio": "En mode automatique, Home Assistant gère l’audio bidirectionnel si la caméra en direct le prend en charge nativement. Sur les anciennes installations, Ring View permet de parler par appui prolongé avec les caméras en direct de l’intégration officielle Ring.",
+  "editor.helper_doorbell_entity": "Choisissez un événement de sonnette de l’intégration officielle Ring ou un capteur binaire de sonnerie Ring-MQTT (Ding). Une alerte s’affiche lorsque quelqu’un sonne, sans démarrer ni remplacer le flux vidéo.",
+  "editor.helper_door_entity": "Choisissez une serrure Home Assistant pour ajouter une commande de porte. Laissez ce champ vide pour désactiver l’accès à la porte.",
+  "editor.helper_door_contact_entity": "Indique si la porte est fermée, ouverte ou dans un état inconnu. Si elle est ouverte, la mention « Porte ouverte » remplace la commande.",
+  "editor.helper_door_action": "Sur les serrures compatibles, « Ouvrir la porte » actionne le pêne demi-tour. « Déverrouiller » déverrouille uniquement la serrure.",
+  "editor.helper_door_control_visibility": "« Direct uniquement » est le réglage par défaut le plus sûr. Avec « Direct et enregistrements », la commande reste active pendant la lecture de vidéos enregistrées.",
+  "editor.helper_door_hold_to_activate": "Relâchez avant 1,6 seconde pour annuler. Si vous désactivez cette option, un seul appui suffit pour actionner la porte.",
+  "editor.helper_door_control_location": "Choisissez où afficher la commande de porte. Sur un tableau de bord partagé, il est plus sûr de la réserver au plein écran.",
+  "editor.helper_show_name": "S’affiche en haut à gauche de la carte et de la vue plein écran.",
+  "editor.helper_show_action_button_labels": "Désactivez cette option pour afficher uniquement les icônes du micro et de la porte sur la carte et en plein écran. Les lecteurs d’écran ont toujours accès aux libellés et à l’état des commandes.",
+  "editor.helper_show_pip_button": "Sur les navigateurs compatibles, ouvrez le direct ou les enregistrements dans une fenêtre flottante depuis la carte ou en plein écran.",
+  "editor.helper_preview_source": "Affiche toujours une image fixe sans lancer de flux en direct sur le tableau de bord.",
+  "editor.helper_snapshot_entity": "Choisissez la caméra qui fournit les instantanés via Ring-MQTT ou une autre intégration.",
+  "editor.helper_preview_fallback": "Ce choix s’applique si les deux images sont disponibles et que leurs heures de capture ne peuvent pas être comparées de manière fiable.",
+  "editor.preview_recording": "Image du dernier enregistrement",
+  "editor.preview_live": "Instantané de la caméra en direct",
+  "editor.preview_default": "Suivre la vue d’ouverture",
+  "editor.preview_snapshot": "Instantané de l’appareil",
+  "editor.preview_newest": "Instantané ou enregistrement le plus récent",
+  "editor.fallback_recording": "Dernier enregistrement",
+  "editor.fallback_snapshot": "Instantané de l’appareil",
+  "editor.aspect_widescreen": "Écran large (16:9)",
+  "editor.aspect_standard": "Standard (4:3)",
+  "editor.aspect_square": "Carré (1:1)",
+  "editor.aspect_auto": "Automatique",
+  "editor.fit_cover": "Recadrer pour remplir",
+  "editor.fit_contain": "Afficher l’image entière",
+  "editor.warnings": "Avertissements de configuration",
+  "card.open_viewer": "Ouvrir la caméra « {name} » — {mode}",
+  "card.open_live": "Ouvrir la vue en direct",
+  "card.open_recording": "Ouvrir le dernier enregistrement",
+  "card.preview_alt": "Aperçu de la caméra « {name} »",
+  "card.preview_unavailable": "Aperçu de la caméra indisponible",
+  "card.description": "Consultez le dernier enregistrement et lancez un flux vidéo en direct distinct.",
+  "activity.relative": "Activité · {time}",
+  "activity.accessible": "Dernière activité, {time}",
+  "activity.title": "Dernière activité : {time}",
+  "warning.unavailable": "{name} est indisponible.",
+  "warning.recording_media": "La source d’enregistrement ne fournit ni URL de lecture valide ni image de caméra exploitable.",
+  "warning.live_stream": "La caméra en direct ne signale pas de prise en charge de la diffusion vidéo.",
+  "warning.talkback_unsupported": "L’audio bidirectionnel nécessite la caméra « Vue en direct » de l’intégration officielle Ring. La vidéo reste disponible et la réception du son n’est pas affectée.",
+  "warning.doorbell_event": "L’entité d’événement de sonnette sélectionnée ne propose pas le type d’événement ring.",
+  "warning.door_open_unsupported": "La serrure sélectionnée ne signale pas de prise en charge de l’ouverture du pêne. Choisissez « Déverrouiller » ou une serrure compatible.",
+  "warning.snapshot_required": "Sélectionnez une caméra fournissant les instantanés de l’appareil pour utiliser cet aperçu.",
+  "warning.activity_timestamp": "L’entité de dernière activité sélectionnée ne fournit actuellement aucun horodatage valide.",
+  "warning.compatibility": "Le composant caméra natif de Home Assistant n’est pas encore chargé. La carte tentera de le charger à l’ouverture.",
+  "config.invalid": "Configuration de la carte invalide.",
+  "config.entity_required": "Le champ « {label} » doit désigner une entité de type camera.",
+  "config.recording_source_required": "La source des enregistrements doit être une entité de type camera ou select.",
+  "config.recording_entity": "Entité du dernier enregistrement",
+  "config.recording_selection": "recording_selection doit valoir newest ou selected.",
+  "config.live_entity": "Entité de la caméra en direct",
+  "config.snapshot_entity": "Entité d’instantané de l’appareil",
+  "config.snapshot_directory_required": "Le paramètre snapshot_directory est obligatoire.",
+  "config.snapshot_directory_absolute": "snapshot_directory doit être un chemin absolu commençant par /.",
+  "config.snapshot_directory_root": "snapshot_directory ne peut pas désigner la racine du système de fichiers.",
+  "config.snapshot_directory_unsafe": "snapshot_directory contient un élément de chemin dangereux ou non pris en charge.",
+  "config.last_activity_entity": "last_activity_entity doit être un identifiant d’entité valide.",
+  "config.default_mode": "default_mode doit valoir last_recording ou live.",
+  "config.preview_source": "La valeur de preview_source est invalide.",
+  "config.preview_fallback": "preview_fallback doit valoir last_recording ou snapshot.",
+  "config.aspect_ratio": "Le paramètre aspect_ratio est invalide.",
+  "config.fit_mode": "La valeur de fit_mode est invalide.",
+  "config.doorbell_entity": "doorbell_entity doit désigner une entité de type event ou binary_sensor.",
+  "config.door_entity": "door_entity doit désigner une entité de type lock.",
+  "config.door_contact_entity": "door_contact_entity doit désigner une entité de type binary_sensor.",
+  "config.door_action": "door_action doit valoir unlock ou open.",
+  "config.door_control_visibility": "door_control_visibility doit valoir live_only ou all_views.",
+  "config.door_control_location": "door_control_location doit valoir viewer_only ou dashboard_and_viewer.",
+  "config.dashboard_behavior": "dashboard_behavior doit valoir open_viewer ou interactive.",
+  "config.dashboard_start": "dashboard_start doit valoir on_demand, last_recording ou live.",
+  "ring.alert": "Quelqu’un est à la porte",
+  "ring.open_live": "Ouvrir la vue en direct",
+  "viewer.close_aria": "Fermer la vue de la caméra",
+  "viewer.expand_aria": "Afficher la caméra en plein écran",
+  "viewer.camera_view": "Vue de la caméra",
+  "viewer.entity_unavailable": "L’entité de la caméra est indisponible.",
+  "viewer.suspended": "Lecture en pause tant que cet onglet est masqué.",
+  "viewer.connecting_live": "Connexion au direct…",
+  "viewer.loading_recording": "Chargement du dernier enregistrement…",
+  "viewer.play_recording": "Lire le dernier enregistrement",
+  "viewer.start_live": "Démarrer le direct",
+  "viewer.resume_live": "Reprendre le direct",
+  "viewer.native_unavailable_title": "La lecture native de la caméra est indisponible.",
+  "viewer.native_unavailable_detail": "Cette version de Home Assistant ne fournit pas le composant caméra attendu.",
+  "viewer.open_ha_camera": "Ouvrir la caméra dans Home Assistant",
+  "viewer.live_failed": "Impossible de démarrer le direct.",
+  "viewer.recording_unavailable": "Aucun enregistrement Ring n’est disponible pour le moment.",
+  "viewer.recording_unavailable_short": "Enregistrement indisponible",
+  "viewer.recording_refresh_timeout": "Ring-MQTT n’a pas fourni de nouvelle URL d’enregistrement dans le délai imparti.",
+  "viewer.recording_refresh_failed": "Home Assistant n’a pas pu actualiser l’URL de l’enregistrement Ring-MQTT.",
+  "viewer.recording_selection_missing": "Choisissez d’abord un événement dans le sélecteur d’événement Ring-MQTT (Event Select).",
+  "viewer.recording_playback_failed": "Impossible de lire l’enregistrement Ring-MQTT sélectionné.",
+  "viewer.recording_source_unsupported": "Cette entité de type select ne fournit ni URL de lecture valide ni sélecteur d’événement Ring-MQTT reconnu.",
+  "viewer.ring_protect": "Un abonnement Ring Protect peut être nécessaire.",
+  "viewer.switch_live": "Passer au direct",
+  "viewer.switch_recording": "Passer au dernier enregistrement",
+  "viewer.mode_selected_live": "Vue en direct sélectionnée.",
+  "viewer.mode_selected_recording": "Dernier enregistrement sélectionné.",
+  "snapshot.take": "Prendre un instantané",
+  "snapshot.saving": "Capture en cours",
+  "snapshot.saved": "Instantané enregistré",
+  "snapshot.unavailable": "Caméra d’instantanés indisponible.",
+  "snapshot.write_failed": "Home Assistant ne peut pas écrire dans le dossier des instantanés.",
+  "snapshot.camera_failed": "La caméra n’a pas pu fournir d’instantané.",
+  "snapshot.refresh_unavailable": "La commande d’actualisation des instantanés Ring-MQTT est indisponible.",
+  "snapshot.connection_failed": "Home Assistant est indisponible. Réessayez une fois la connexion rétablie.",
+  "snapshot.permission_failed": "Vous n’avez pas l’autorisation de prendre cet instantané.",
+  "snapshot.timeout": "Le délai de capture de l’instantané est dépassé.",
+  "snapshot.failed": "Impossible d’enregistrer l’instantané.",
+  "viewer.recording_loaded_audio": "Dernier enregistrement chargé. Le son est disponible.",
+  "viewer.live_connected_audio": "Connexion au direct établie. Le son est disponible.",
+  "viewer.live_connected_no_audio": "Connexion au direct établie. Aucune piste audio détectée.",
+  "viewer.live_connected_muted": "Connexion au direct établie. Le son est coupé.",
+  "viewer.live_detecting_audio": "Connexion au direct établie. Détection du son en cours.",
+  "viewer.trying_ha": "Tentative de lecture via la caméra Home Assistant.",
+  "viewer.refreshing_recording": "Actualisation de l’URL de l’enregistrement Ring-MQTT…",
+  "viewer.preparing_latest_recording": "Préparation du dernier enregistrement Ring-MQTT…",
+  "viewer.preparing_compatible_recording": "Préparation d’un enregistrement Ring-MQTT compatible…",
+  "viewer.recording_audio_blocked": "Le navigateur a bloqué la lecture automatique avec le son. Appuyez sur Lecture pour lancer l’enregistrement.",
+  "viewer.recording_manual_playback": "L’enregistrement est prêt. Utilisez les commandes vidéo pour lancer la lecture.",
+  "viewer.retrying_live": "Reconnexion au direct…",
+  "talkback.connecting": "Connexion à la vidéo et au flux audio entrant.",
+  "talkback.connecting_short": "Parler – Connexion…",
+  "talkback.requesting_microphone": "Demande d’accès au micro",
+  "talkback.talk_short": "Parler",
+  "talkback.hold_to_talk": "Maintenir pour parler",
+  "talkback.release_to_stop": "Relâcher pour arrêter",
+  "talkback.permission_denied": "Accès au micro refusé.",
+  "talkback.no_microphone": "Aucun micro détecté.",
+  "talkback.microphone_busy": "Micro indisponible.",
+  "talkback.microphone_ended": "Le micro s’est arrêté.",
+  "talkback.https_required": "L’accès au micro nécessite HTTPS.",
+  "talkback.playback_muted": "Le navigateur a démarré le direct sans le son. Activez le son dans les commandes vidéo.",
+  "talkback.temporarily_disconnected": "Connexion interrompue. En attente du rétablissement de la session en cours.",
+  "talkback.webrtc_unavailable": "Ce navigateur ou cette connexion à Home Assistant ne permet pas de démarrer l’audio bidirectionnel.",
+  "door.actions": "Commandes d’accueil des visiteurs",
+  "door.hold_to_unlock": "Maintenir pour déverrouiller",
+  "door.hold_to_open": "Maintenir pour ouvrir",
+  "door.unlock": "Déverrouiller",
+  "door.open_short": "Ouvrir",
+  "door.open": "Ouvrir la porte",
+  "door.unlocking": "Déverrouillage…",
+  "door.opening": "Ouverture…",
+  "door.unlocked": "Porte déverrouillée",
+  "door.opened": "Porte ouverte",
+  "door.unavailable": "Porte indisponible",
+  "door.jammed": "Serrure bloquée",
+  "door.open_unsupported": "Ouverture non prise en charge",
+  "door.contact_open": "Porte ouverte",
+  "door.contact_unknown": "État inconnu",
+  "door.open_when_ready": "Ouverture de la porte disponible dès que la vidéo en direct est connectée",
+  "door.unlock_when_ready": "Déverrouillage disponible dès que la vidéo en direct est connectée",
+  "door.unlock_failed": "Impossible de déverrouiller la porte.",
+  "door.open_failed": "Impossible d’ouvrir la porte.",
+  "recording_time.relative": "Enregistré {time}",
+  "recording_time.accessible": "Enregistrement effectué {time}",
+  "recording_time.title": "Date de l’enregistrement : {time}",
+  "editor.enable_recording_timestamp": "Activez le capteur Ring « Dernier enregistrement » dans Paramètres → Appareils et services → Entités pour afficher automatiquement le temps écoulé depuis l’enregistrement. Disponible à partir de Home Assistant 2026.10.",
+  "editor.talkback_provider_ha": "Home Assistant",
+  "editor.talkback_provider_card": "Lecteur de la carte (Ring View)",
+  "editor.layout_pip": "Image dans l’image"
+};
 let It = class {
   constructor(t, i, r) {
     if (this._$cssResult$ = !0, r !== ze) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -792,7 +1031,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.helper_autoplay_recording": "Deaktivieren, um vor dem Laden der Aufnahme auf ein Tippen auf das Kamerabild zu warten.",
   "editor.helper_recording_muted": "Deaktiviert lassen, um mit Ton zu starten. Die Autoplay-Regeln des Browsers können trotzdem ein Tippen erfordern.",
   "editor.helper_live_muted": "Deaktiviert lassen, um mit Ton zu starten. Die Autoplay-Regeln des Browsers können trotzdem ein Tippen erfordern.",
-  "editor.helper_two_way_audio": "Erfordert die offizielle Ring-Live-Ansicht-Kamera und verwendet eine WebRTC-Sitzung für Video, Zuhören und Push-to-Talk.",
+  "editor.helper_two_way_audio": "Fügt in Live eine Sprechtaste hinzu. Automatisch nutzt das native Zwei-Wege-Audio von Home Assistant, wenn die Live-Kamera es unterstützt, sonst den eigenen Player der Karte für offizielle Ring-Live-Kameras.",
   "editor.helper_doorbell_entity": "Wähle ein offizielles Ring-Türklingelereignis oder einen binären Ring-MQTT-Klingelsensor. Zeigt einen Klingelhinweis, ohne den Kamerastream zu starten oder zu ersetzen.",
   "editor.helper_door_entity": "Wähle ein Home-Assistant-Schloss für eine Türaktion. Leer lassen, um den Türzugang zu deaktivieren.",
   "editor.helper_door_contact_entity": "Zeigt den physischen Türzustand: geschlossen, offen oder unbekannt. Eine offene Tür ändert die Aktion zum nicht bedienbaren Status „Tür offen“.",
@@ -925,7 +1164,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "viewer.recording_manual_playback": "Die Aufnahme ist bereit. Starte sie über die Videosteuerung.",
   "viewer.retrying_live": "Live-Ansicht wird erneut verbunden…",
   "talkback.connecting": "Video und eingehendes Audio werden verbunden.",
-  "talkback.connecting_short": "Verbindung wird hergestellt…",
+  "talkback.connecting_short": "Sprechen – Verbindung wird hergestellt…",
   "talkback.requesting_microphone": "Mikrofon wird angefordert",
   "talkback.hold_to_talk": "Zum Sprechen halten",
   "talkback.release_to_stop": "Zum Beenden loslassen",
@@ -952,12 +1191,30 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "door.open_unsupported": "Öffnen nicht unterstützt",
   "door.contact_open": "Tür offen",
   "door.contact_unknown": "Status unbekannt",
-  "door.open_when_ready": "Öffnen, wenn bereit",
-  "door.unlock_when_ready": "Entriegeln, wenn bereit",
+  "door.open_when_ready": "Tür kann geöffnet werden, sobald das Live-Video verbunden ist",
+  "door.unlock_when_ready": "Tür kann entriegelt werden, sobald das Live-Video verbunden ist",
   "door.open_when_ready_aria": "Tür kann geöffnet werden, sobald das Live-Video verbunden ist",
   "door.unlock_when_ready_aria": "Tür kann entriegelt werden, sobald das Live-Video verbunden ist",
   "door.unlock_failed": "Die Tür konnte nicht entriegelt werden.",
-  "door.open_failed": "Die Tür konnte nicht geöffnet werden."
+  "door.open_failed": "Die Tür konnte nicht geöffnet werden.",
+  "viewer.pip_waiting": "Bild-in-Bild verfügbar, sobald das Video bereit ist",
+  "viewer.pip_return": "Zurück zur Kamera",
+  "viewer.pip_enter": "Bild-in-Bild starten",
+  "viewer.pip_exit": "Bild-in-Bild beenden",
+  "viewer.pip_failed": "Bild-in-Bild konnte nicht umgeschaltet werden. Bitte erneut versuchen.",
+  "talkback.webrtc_required": "Gegensprechen erfordert einen aktiven WebRTC-Stream.",
+  "talkback.native_unavailable": "Natives Gegensprechen nicht verfügbar. Prüfe die Live-Kamera und die Labs-Einstellung für Zwei-Wege-Audio.",
+  "config.talkback_provider": "Wähle für talkback_provider auto, home_assistant oder ring_view.",
+  "editor.talkback_provider": "Anbieter für Gegensprechen",
+  "editor.talkback_auto": "Automatisch",
+  "editor.show_pip_button": "Bild-in-Bild-Schaltfläche anzeigen",
+  "editor.helper_show_pip_button": "In unterstützten Browsern lassen sich Livebilder und Aufnahmen direkt auf der Karte oder im Vollbild in einem schwebenden Fenster öffnen.",
+  "talkback.talk_short": "Sprechen",
+  "door.open_short": "Öffnen",
+  "editor.talkback_provider_ha": "Home Assistant",
+  "editor.talkback_provider_card": "Eigener Player der Karte (Ring View)",
+  "editor.helper_talkback_provider": "Automatisch nutzt das native Zwei-Wege-Audio von Home Assistant, wenn die Live-Kamera es unterstützt (offizielles Ring: Home Assistant 2026.12 und Einstellungen → System → Labs → Zwei-Wege-Audio), sonst den eigenen Player der Karte.",
+  "editor.layout_pip": "Bild-in-Bild"
 }, Ui = {
   "common.camera": "Camera",
   "common.close": "Close",
@@ -1123,7 +1380,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.helper_autoplay_recording": "Turn off to wait for a tap on the camera image before loading the recording.",
   "editor.helper_recording_muted": "Leave off to start with sound. Browser autoplay rules may still require a tap.",
   "editor.helper_live_muted": "Leave off to start with sound. Browser autoplay rules may still require a tap.",
-  "editor.helper_two_way_audio": "Requires the official Ring Live view camera and uses one WebRTC session for video, listening, and push-to-talk.",
+  "editor.helper_two_way_audio": "Adds a Talk button in Live. Automatic uses Home Assistant's native two-way audio when the Live camera supports it, otherwise the card's own player for official Ring Live cameras.",
   "editor.helper_doorbell_entity": "Choose an official Ring doorbell event or a Ring-MQTT binary Ding sensor. Shows an incoming-ring alert without starting or replacing the camera stream.",
   "editor.helper_door_entity": "Choose a Home Assistant lock to add a door action. Leave empty to disable door access.",
   "editor.helper_door_contact_entity": "Shows the physical door state: closed, open, or unknown. An open door changes the action to a non-interactive Door open status.",
@@ -1256,7 +1513,7 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "viewer.recording_manual_playback": "The recording is ready. Use the video controls to play it.",
   "viewer.retrying_live": "Reconnecting live view…",
   "talkback.connecting": "Connecting video and incoming audio.",
-  "talkback.connecting_short": "Connecting…",
+  "talkback.connecting_short": "Talk – Connecting…",
   "talkback.requesting_microphone": "Requesting microphone",
   "talkback.hold_to_talk": "Hold to talk",
   "talkback.release_to_stop": "Release to stop",
@@ -1283,22 +1540,59 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "door.open_unsupported": "Open unsupported",
   "door.contact_open": "Door open",
   "door.contact_unknown": "Status unknown",
-  "door.open_when_ready": "Open when ready",
-  "door.unlock_when_ready": "Unlock when ready",
+  "door.open_when_ready": "Open door available after live video connects",
+  "door.unlock_when_ready": "Unlock available after live video connects",
   "door.open_when_ready_aria": "Open door available after live video connects",
   "door.unlock_when_ready_aria": "Unlock available after live video connects",
   "door.unlock_failed": "Couldn’t unlock the door.",
-  "door.open_failed": "Couldn’t open the door."
+  "door.open_failed": "Couldn’t open the door.",
+  "viewer.pip_waiting": "Picture-in-picture available when video is ready",
+  "viewer.pip_return": "Return to viewer",
+  "viewer.pip_enter": "Enter picture-in-picture",
+  "viewer.pip_exit": "Exit picture-in-picture",
+  "viewer.pip_failed": "Could not switch picture-in-picture mode. Try again.",
+  "talkback.webrtc_required": "Talk requires an active WebRTC stream.",
+  "talkback.native_unavailable": "Native talkback unavailable. Check the Live camera and the Two-way audio Labs setting.",
+  "config.talkback_provider": "Select auto, home_assistant or ring_view for talkback_provider.",
+  "editor.talkback_provider": "Talkback provider",
+  "editor.talkback_auto": "Automatic",
+  "editor.show_pip_button": "Show picture-in-picture button",
+  "editor.helper_show_pip_button": "Open live video or recordings in a floating window from the card or fullscreen viewer on supported browsers.",
+  "talkback.talk_short": "Talk",
+  "door.open_short": "Open",
+  "editor.talkback_provider_ha": "Home Assistant",
+  "editor.talkback_provider_card": "Card's own player (Ring View)",
+  "editor.helper_talkback_provider": "Automatic uses Home Assistant's own two-way audio when the Live camera supports it (official Ring needs Home Assistant 2026.12 and Settings → System → Labs → Two-way audio), and otherwise the card's own player.",
+  "editor.layout_pip": "Picture-in-picture"
 }, vt = {
   de: Vi,
-  en: Ui
+  en: Ui,
+  fr: ersFr
 };
 function Hi(e) {
   const t = typeof document > "u" ? void 0 : document.documentElement.lang, i = typeof navigator > "u" ? void 0 : navigator.language;
   return e?.language || e?.locale?.language || t || i || "en";
 }
 function Nt(e) {
-  return Hi(e).trim().toLowerCase().split(/[-_]/)[0] === "de" ? "de" : "en";
+  const t = Hi(e).trim().toLowerCase().split(/[-_]/)[0];
+  return Object.prototype.hasOwnProperty.call(vt, t) ? t : "en";
+}
+/* Short visible names for the action buttons (ring-view 0.14.1). The full wording
+   stays in the tooltip and accessible name. */
+const ersShortActions = {
+  "talkback.connecting_short": "talkback.talk_short",
+  "talkback.hold_to_talk": "talkback.talk_short",
+  "talkback.requesting_microphone": "talkback.talk_short",
+  "talkback.release_to_stop": "talkback.talk_short",
+  "door.open_when_ready": "door.open_short",
+  "door.unlock_when_ready": "door.unlock",
+  "door.hold_to_open": "door.open_short",
+  "door.open": "door.open_short",
+  "door.hold_to_unlock": "door.unlock"
+};
+function ersActionLabels(e, t) {
+  const i = ersShortActions[t];
+  return { full: s(e, t), visible: i ? s(e, i) : s(e, t) };
 }
 function s(e, t, i = {}) {
   return (vt[Nt(e)][t] ?? vt.en[t]).replace(
@@ -1697,7 +1991,7 @@ function ur(e, t) {
     message: s(e, "warning.unavailable", {
       name: x(r, t.live_entity)
     })
-  }) : jt(r) ? t.two_way_audio && !Ee(e, t.live_entity) && n.push({
+  }) : jt(r) ? t.two_way_audio && t.talkback_provider === "ring_view" && !Ee(e, t.live_entity) && n.push({
     kind: "talkback",
     message: s(e, "warning.talkback_unsupported")
   }) : n.push({
@@ -1930,6 +2224,7 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   live_muted: !1,
   two_way_audio: !1,
   talk_mode: "hold",
+  talkback_provider: "auto",
   door_action: "unlock",
   door_control_visibility: "live_only",
   door_control_location: "viewer_only",
@@ -1944,6 +2239,7 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   recording_icon: "mdi:history",
   recording_icon_alt: "mdi:filmstrip",
   show_action_button_labels: !0,
+  show_pip_button: !0,
   preview_source: "last_recording",
   preview_fallback: "last_recording",
   show_snapshot_button: !1,
@@ -1977,6 +2273,9 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   layout_chrome_edge: "top",
   layout_chrome_order: 4,
   layout_chrome_visible: !0,
+  layout_pip_edge: "top",
+  layout_pip_order: 3.5,
+  layout_pip_visible: !0,
   layout_talk_edge: "bottom",
   layout_talk_order: 0,
   layout_talk_visible: !0,
@@ -1992,6 +2291,7 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   layout_ring_indicator_zone: "start",
   layout_snapshot_zone: "start",
   layout_chrome_zone: "start",
+  layout_pip_zone: "start",
   layout_talk_zone: "start",
   layout_door_zone: "start",
   layout_doorbell_alert_zone: "start",
@@ -2049,6 +2349,8 @@ function Nr(e) {
     throw new Error(s(void 0, "config.doorbell_entity"));
   if (e.door_entity !== void 0 && e.door_entity !== "" && (typeof e.door_entity != "string" || !e.door_entity.startsWith("lock.")))
     throw new Error(s(void 0, "config.door_entity"));
+  if (e.talkback_provider !== void 0 && !["auto", "home_assistant", "ring_view"].includes(e.talkback_provider))
+    throw new Error(s(void 0, "config.talkback_provider"));
   if (e.door_contact_entity !== void 0 && e.door_contact_entity !== "" && (typeof e.door_contact_entity != "string" || !e.door_contact_entity.startsWith("binary_sensor.")))
     throw new Error(s(void 0, "config.door_contact_entity"));
   if (e.door_action && !Ir.has(e.door_action))
@@ -2080,6 +2382,7 @@ function Me(e) {
     live_muted: e.live_muted ?? w.live_muted,
     two_way_audio: e.two_way_audio ?? w.two_way_audio,
     talk_mode: e.talk_mode ?? w.talk_mode,
+    talkback_provider: e.talkback_provider ?? w.talkback_provider,
     doorbell_entity: e.doorbell_entity || void 0,
     motion_entity: e.motion_entity || void 0,
     door_entity: e.door_entity || void 0,
@@ -2099,6 +2402,7 @@ function Me(e) {
     recording_icon: e.recording_icon ?? w.recording_icon,
     recording_icon_alt: e.recording_icon_alt ?? w.recording_icon_alt,
     show_action_button_labels: e.show_action_button_labels ?? w.show_action_button_labels,
+    show_pip_button: e.layout_pip_visible ?? e.show_pip_button ?? w.show_pip_button,
     preview_source: e.preview_source ?? w.preview_source,
     preview_fallback: e.preview_fallback ?? w.preview_fallback,
     show_snapshot_button: !0,
@@ -2134,6 +2438,9 @@ function Me(e) {
     layout_chrome_edge: e.layout_chrome_edge ?? w.layout_chrome_edge,
     layout_chrome_order: e.layout_chrome_order ?? w.layout_chrome_order,
     layout_chrome_visible: e.layout_chrome_visible ?? w.layout_chrome_visible,
+    layout_pip_edge: e.layout_pip_edge ?? e.layout_chrome_edge ?? w.layout_pip_edge,
+    layout_pip_order: e.layout_pip_order ?? (e.layout_pip_edge === void 0 ? (Number(e.layout_chrome_order ?? w.layout_chrome_order) || 0) - 0.5 : w.layout_pip_order),
+    layout_pip_visible: e.layout_pip_visible ?? e.show_pip_button ?? w.layout_pip_visible,
     layout_talk_edge: e.layout_talk_edge ?? w.layout_talk_edge,
     layout_talk_order: e.layout_talk_order ?? w.layout_talk_order,
     layout_talk_visible: e.layout_talk_visible ?? w.layout_talk_visible,
@@ -2149,6 +2456,7 @@ function Me(e) {
     layout_ring_indicator_zone: rvZone(e, "ring_indicator"),
     layout_snapshot_zone: rvZone(e, "snapshot"),
     layout_chrome_zone: rvZone(e, "chrome"),
+    layout_pip_zone: e.layout_pip_edge === void 0 && e.layout_pip_zone === void 0 ? rvZone(e, "chrome") : rvZone(e, "pip"),
     layout_talk_zone: rvZone(e, "talk"),
     layout_door_zone: rvZone(e, "door"),
     layout_doorbell_alert_zone: rvZone(e, "doorbell_alert"),
@@ -2337,8 +2645,52 @@ const Yr = Z`
     cursor: default;
   }
 
+
+  /* ----- Picture-in-picture (ring-view 0.15.0) ----- */
+  .picture-return, .picture-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.48);
+  }
+
+  .picture-return {
+    inset: 0;
+    z-index: 9;
+    width: 100%;
+    border: 0;
+    gap: 8px;
+    padding: 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .picture-return:focus-visible {
+    outline: 3px solid var(--easy-ring-styler-focus-color, rgba(255, 255, 255, 0.92));
+    outline-offset: -4px;
+  }
+
+  .picture-badge {
+    inset: 10px 10px auto auto;
+    z-index: 8;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+  }
+
+  .picture-return svg, .picture-badge svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+
   .inline-shell {
     position: relative;
+    isolation: isolate;
     width: 100%;
     height: 100%;
     min-height: 120px;
@@ -2762,6 +3114,7 @@ const Yr = Z`
   }
 
   .snapshot-action,
+  .pip-action,
   .chrome-action {
     background: var(--easy-ring-styler-control-surface);
   }
@@ -3040,11 +3393,11 @@ const Yr = Z`
     height: var(--easy-ring-styler-primary-size);
     min-height: var(--easy-ring-styler-primary-size);
     display: inline-flex;
-    min-width: 112px;
+    min-width: var(--easy-ring-styler-primary-size);
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 0 15px;
+    padding: 0 16px;
     overflow: hidden;
     border: 0;
     border-radius: 999px;
@@ -3121,28 +3474,6 @@ const Yr = Z`
     flex: 0 0 auto;
   }
 
-  .talk-action.active::before {
-    background: rgba(255, 59, 48, 0.82);
-  }
-
-  .talk-action.active:hover::before {
-    background: rgba(255, 59, 48, 0.9);
-  }
-
-  .talk-action {
-    width: 142px;
-    max-width: 142px;
-  }
-
-  .door-action svg {
-    color: #fff;
-  }
-
-  .door-action {
-    width: 168px;
-    min-width: 168px;
-    max-width: 168px;
-  }
 
   .visitor-action-dock.icon-only .visitor-action {
     width: var(--easy-ring-styler-primary-size);
@@ -3196,7 +3527,7 @@ const Yr = Z`
     z-index: 1;
     width: auto;
     border-radius: calc((var(--easy-ring-styler-primary-size) - 8px) / 2);
-    background: rgba(255, 176, 32, 0.58);
+    background: var(--primary-color, #03a9f4);
     clip-path: inset(0 100% 0 0);
     pointer-events: none;
   }
@@ -3206,7 +3537,7 @@ const Yr = Z`
   }
 
   .door-action.working {
-    color: #ffe0a4;
+    color: var(--text-primary-color, #fff);
   }
 
   .door-action.working svg {
@@ -3368,6 +3699,7 @@ const Yr = Z`
   .mode-switch,
   .ring-indicator,
   .snapshot-action,
+  .pip-action,
   .chrome-action,
   .visitor-action,
   .viewer-feedback-layer .state-card,
@@ -3672,6 +4004,7 @@ const Yr = Z`
     .mode-switch,
     .ring-indicator,
     .snapshot-action,
+    .pip-action,
     .chrome-action,
     .visitor-action,
     .viewer-feedback-layer .state-card,
@@ -3701,7 +4034,7 @@ const Yr = Z`
     }
 
     .mode-button[aria-selected="true"]::before,
-    .talk-action.active::before,
+    .visitor-action.talk-action.active::before,
     .door-action.holding::after {
       background: Highlight;
       forced-color-adjust: none;
@@ -3916,6 +4249,7 @@ const Yr = Z`
   .mode-switch,
   .ring-indicator,
   .snapshot-action,
+  .pip-action,
   .chrome-action,
   .talk-action,
   .door-action {
@@ -3955,6 +4289,11 @@ const Yr = Z`
   .chrome-action {
     pointer-events: auto !important;
     transform: translate(var(--rv-chrome-x, 0px), var(--rv-chrome-y, 12px)) !important;
+  }
+
+  .pip-action {
+    pointer-events: auto !important;
+    transform: translate(var(--rv-pip-x, 0px), var(--rv-pip-y, 12px)) !important;
   }
 
   .talk-action {
@@ -4135,6 +4474,138 @@ const Yr = Z`
     font-size: var(--ha-font-size-l, 16px) !important;
     line-height: 20px !important;
   }
+  /* ----- Picture-in-picture (ring-view 0.15.0) ----- */
+  .picture-return, .picture-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.48);
+  }
+
+  .picture-return {
+    inset: 0;
+    z-index: 9;
+    width: 100%;
+    border: 0;
+    gap: 8px;
+    padding: 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .picture-return:focus-visible {
+    outline: 3px solid var(--easy-ring-styler-focus-color, rgba(255, 255, 255, 0.92));
+    outline-offset: -4px;
+  }
+
+  .picture-badge {
+    inset: 10px 10px auto auto;
+    z-index: 8;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+  }
+
+  .picture-return svg, .picture-badge svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+
+  :host([inline]) .dialog[inert] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :host([inline]) .picture-return {
+    background: #000;
+  }
+
+  /* A minimized viewer keeps its video connected for the floating window. */
+  :host([minimized]) {
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(100%);
+    pointer-events: none;
+  }
+
+  .dialog:focus {
+    outline: none;
+  }
+
+  .icon-button:disabled:hover:not(.chrome-action):not(.pip-action) {
+    background: transparent;
+  }
+
+  .icon-button.pip-action[aria-pressed="true"]::before {
+    background: rgba(255, 255, 255, 0.17);
+  }
+
+  .icon-button.pip-action[aria-pressed="true"]:hover::before {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .pip-action svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* 0.12.10: a focused control scrolls clear of Home Assistant's sticky header. */
+  :host([inline]) button {
+    scroll-margin-block-start: calc(var(--header-height, 0px) + var(--safe-area-inset-top, 0px));
+  }
+
+  /* 0.14.2: active Talk and the door confirmation use the theme colour. */
+  .visitor-action.talk-action.active {
+    color: var(--text-primary-color, #fff);
+  }
+
+  .visitor-action.talk-action.active::before,
+  .visitor-action.talk-action.active:hover::before,
+  .visitor-action.door-action.working::before {
+    background: var(--primary-color, #03a9f4);
+  }
+
+  .door-action::after {
+    background: var(--primary-color, #03a9f4);
+  }
+
+  .door-action.holding {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  }
+
+  .door-action.working {
+    color: var(--text-primary-color, #fff);
+  }
+
+  .visitor-action:disabled svg,
+  .visitor-action:disabled > span,
+  .visitor-action:disabled .door-action-copy {
+    opacity: 0.6;
+  }
+
+  @media (forced-colors: active) {
+    .visitor-action.talk-action.active,
+    .visitor-action.door-action.working {
+      color: HighlightText;
+    }
+
+    .visitor-action.talk-action.active::before,
+    .visitor-action.door-action.working::before {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .pip-action[aria-pressed="true"] {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
 `, Xr = Z`
   :host {
     display: block;
@@ -4238,9 +4709,9 @@ function q(e) {
 function Se(e, t) {
   return e === void 0 || t === void 0 ? e === t : Math.abs(e - t) <= sn * Math.max(e, t);
 }
-function _e(e) {
+function _e(e, t) {
   return new CustomEvent(on, {
-    detail: { aspectRatio: e },
+    detail: { aspectRatio: e, mediaKind: t },
     bubbles: !0,
     composed: !0
   });
@@ -4302,19 +4773,24 @@ let E = class extends M {
     }, this.handleObservedMediaDimensions = (e) => {
       (e.currentTarget instanceof HTMLImageElement || e.currentTarget instanceof HTMLVideoElement) && this.observedMedia.has(e.currentTarget) && this.detectReadyMedia(this.eventRoot);
     }, this.handleReady = () => {
-      this.ready || (this.ready = !0, this.dispatchEvent(
+      this.ready || (this.ready = !0, this.nativeTalkback && this.reportTalkback(), this.dispatchEvent(
         new CustomEvent("native-media-ready", { bubbles: !0, composed: !0 })
       ));
+    }, this.streamGeneration = 0, this.nativeTalkback = !1, this.holding = !1, this.nativeCapability = !0, this.releaseGeneration = 0, this.notifyVideoChange = () => {
+      const e = this.pictureSource?.video;
+      e !== this.lastVideo && (this.lastVideo = e, this.dispatchEvent(new CustomEvent("native-video-changed")));
+    }, this.handleDisconnect = () => {
+      this.stopTalking(), this.dispatchEvent(new Event("native-live-resume"));
     };
   }
   connectedCallback() {
     super.connectedCallback(), this.loadNativeComponent();
   }
   disconnectedCallback() {
-    this.detachEventListeners(), this.replaceChildren(), super.disconnectedCallback();
+    this.stopTalking(), this.unwatchConnection(), this.detachEventListeners(), this.replaceChildren(), super.disconnectedCallback();
   }
   render() {
-    return !this.nativeAvailable || !this.stateObj ? l : h`
+    return !this.nativeAvailable || !this.stateObj ? l : kt(this.streamGeneration ?? 0, h`
       <ha-camera-stream
         .stateObj=${this.stateObj}
         .controls=${this.controls}
@@ -4322,10 +4798,20 @@ let E = class extends M {
         .allowExoPlayer=${this.allowExoPlayer}
         .aspectRatio=${this.aspectRatio}
         .fitMode=${this.fitMode}
+        .mjpegVideo=${!!(document.pictureInPictureEnabled && typeof customElements.get(be)?.prototype.requestPictureInPicture == "function")}
+        @camera-stream-status-changed=${this.notifyVideoChange}
+        @camera-capabilities-changed=${this.handleCameraCapabilities}
+        @stream-type-changed=${this.handleStreamType}
+        @microphone-changed=${this.handleMicrophone}
       ></ha-camera-stream>
-    `;
+    `);
   }
   updated() {
+    if (!this.isConnected) return;
+    if (this.nativeTalkback && this.connection !== this.watchedConnection) {
+      const e = !!this.watchedConnection;
+      this.unwatchConnection(), this.watchedConnection = this.connection, this.connection?.addEventListener?.("disconnected", this.handleDisconnect), (e || this.connection?.connected === !1) && this.handleDisconnect();
+    }
     if (!this.nativeAvailable) return;
     const e = this.renderRoot.querySelector(be);
     e && this.attachEventListeners(e);
@@ -4354,7 +4840,7 @@ let E = class extends M {
     const t = [e], i = /* @__PURE__ */ new Set();
     for (; t.length > 0; ) {
       const r = t.pop();
-      i.has(r) || (i.add(r), this.mediaObserver?.observe(r, { childList: !0, subtree: !0 }), r.querySelectorAll("*").forEach((n) => {
+      i.has(r) || (i.add(r), r.host?.localName === "ha-web-rtc-player" && this.prepareReconnectIndicator(r), this.mediaObserver?.observe(r, { childList: !0, subtree: !0 }), r.querySelectorAll("*").forEach((n) => {
         (n instanceof HTMLImageElement || n instanceof HTMLVideoElement) && !this.observedMedia.has(n) && (this.observedMedia.add(n), n.addEventListener("load", this.handleObservedMediaDimensions), n.addEventListener("loadedmetadata", this.handleObservedMediaDimensions), n.addEventListener("resize", this.handleObservedMediaDimensions), n.addEventListener("error", this.handleObservedMediaDimensions)), n.shadowRoot && t.push(n.shadowRoot);
       }));
     }
@@ -4373,6 +4859,7 @@ let E = class extends M {
       }
 
       img,
+      ha-mjpeg-player,
       ha-hls-player,
       ha-web-rtc-player {
         display: block;
@@ -4391,7 +4878,7 @@ let E = class extends M {
   detachEventListeners() {
     this.mediaObserver?.disconnect(), this.mediaObserver = void 0, this.observedMedia.forEach((e) => {
       e.removeEventListener("load", this.handleObservedMediaDimensions), e.removeEventListener("loadedmetadata", this.handleObservedMediaDimensions), e.removeEventListener("resize", this.handleObservedMediaDimensions), e.removeEventListener("error", this.handleObservedMediaDimensions);
-    }), this.observedMedia.clear(), this.lastAspectRatio = void 0, this.eventHost?.removeEventListener("click", this.handleSurfaceClick, !0), this.eventHost?.removeEventListener("load", this.handleNativeLoad, !0), this.eventHost?.removeEventListener(
+    }), this.observedMedia.clear(), this.lastAspectRatio = void 0, this.lastVideo = void 0, this.eventHost?.removeEventListener("click", this.handleSurfaceClick, !0), this.eventHost?.removeEventListener("load", this.handleNativeLoad, !0), this.eventHost?.removeEventListener(
       "streams",
       this.handleStreams,
       !0
@@ -4413,11 +4900,11 @@ let E = class extends M {
       n instanceof HTMLImageElement && n.complete && n.naturalWidth > 0 && this.handleReady(), q(n) !== void 0 && (n instanceof HTMLVideoElement ? n.error || i.push(n) : t.push(n));
     });
     const r = i[i.length - 1] ?? t[t.length - 1];
-    r && this.reportMediaAspectRatio(r);
+    this.notifyVideoChange(), r && this.reportMediaAspectRatio(r);
   }
   reportMediaAspectRatio(e) {
-    const t = q(e);
-    t === void 0 || Se(this.lastAspectRatio, t) || (this.lastAspectRatio = t, this.dispatchEvent(_e(t)));
+    const t = q(e), i = e instanceof HTMLVideoElement ? "video" : "image";
+    t === void 0 || this.lastAspectRatio?.kind === i && Se(this.lastAspectRatio.ratio, t) || (this.lastAspectRatio = { ratio: t, kind: i }, this.dispatchEvent(_e(t, i)));
   }
   dispatchFailure(e) {
     this.dispatchEvent(
@@ -4468,6 +4955,15 @@ D([
   _({ type: Boolean, attribute: "passive-surface" })
 ], E.prototype, "passiveSurface", 2);
 D([
+  _({ type: Boolean })
+], E.prototype, "nativeTalkback", 2);
+D([
+  _({ attribute: !1 })
+], E.prototype, "connection", 2);
+D([
+  g()
+], E.prototype, "streamGeneration", 2);
+D([
   g()
 ], E.prototype, "nativeAvailable", 2);
 E = D([
@@ -4510,7 +5006,7 @@ let A = class extends M {
         return this.microphoneRequest;
       if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)
         return this.microphoneState = "unsupported", this.showStatusMessage(s(this.hass, "talkback.https_required"), "error"), !1;
-      const e = this.connectionToken;
+      const e = this.connectionToken, ersGen = this.microphoneGeneration ?? 0, ersStale = () => e !== this.connectionToken || ersGen !== (this.microphoneGeneration ?? 0);
       this.microphoneState = "requesting", this.showStatusMessage("");
       const t = (async () => {
         let i;
@@ -4523,15 +5019,15 @@ let A = class extends M {
               autoGainControl: !0
             },
             video: !1
-          }), e !== this.connectionToken || !this.audioSender)
+          }), ersStale() || !this.audioSender)
             return i.getTracks().forEach((n) => n.stop()), !1;
           const r = i.getAudioTracks()[0];
           if (!r) throw new Error(s(this.hass, "talkback.no_microphone"));
           return r.enabled = !1, r.addEventListener("ended", () => {
-            e !== this.connectionToken || this.localStream !== i || (this.cancelActivePress(), this.localStream = void 0, this.microphoneState = "failed", this.showStatusMessage(s(this.hass, "talkback.microphone_ended"), "error"));
-          }), await this.audioSender.replaceTrack(r), e !== this.connectionToken ? (i.getTracks().forEach((n) => n.stop()), !1) : (this.localStream?.getTracks().forEach((n) => n.stop()), this.localStream = i, this.microphoneState = "ready", this.showStatusMessage(""), !0);
+            ersStale() || this.localStream !== i || (this.cancelActivePress(), this.localStream = void 0, this.microphoneState = "failed", this.showStatusMessage(s(this.hass, "talkback.microphone_ended"), "error"));
+          }), await this.audioSender.replaceTrack(r), ersStale() ? (i.getTracks().forEach((n) => n.stop()), !1) : (this.localStream?.getTracks().forEach((n) => n.stop()), this.localStream = i, this.microphoneState = "ready", this.showStatusMessage(""), !0);
         } catch (r) {
-          return i?.getTracks().forEach((n) => n.stop()), e !== this.connectionToken || (this.microphoneState = "failed", this.showStatusMessage(gn(this.hass, r), "error")), !1;
+          return i?.getTracks().forEach((n) => n.stop()), ersStale() || (this.microphoneState = "failed", this.showStatusMessage(gn(this.hass, r), "error")), !1;
         }
       })();
       this.microphoneRequest = t;
@@ -4939,9 +5435,9 @@ A.styles = Z`
     }
 
     button.talk-button.active {
-      border-color: var(--error-color, #db4437);
-      background: var(--error-color, #db4437);
-      transform: scale(0.98);
+      color: var(--text-primary-color, #fff);
+      border-color: var(--primary-color, #03a9f4);
+      background: var(--primary-color, #03a9f4);
     }
 
     svg {
@@ -5132,7 +5628,7 @@ function Ln(e) {
 }
 let f = class extends M {
   constructor() {
-    super(...arguments), this.open = !1, this.inline = !1, this.ringing = !1, this.mode = "last_recording", this.mediaStatus = "idle", this.session = 0, this.suspended = !1, this.recordingMuted = !1, this.recordingStarted = !0, this.recordingControlsVisible = !0, this.recordingEnded = !1, this.liveMuted = !0, this.recordingVideoFailed = !1, this.recordingPreparationActive = !1, this.retryCount = 0, this.statusAnnouncement = "", this.talkbackReady = !1, this.talkbackRequesting = !1, this.talkbackTalking = !1, this.doorActionStatus = "idle", this.snapshotActionStatus = "idle", this.inlineStarted = !0, this.lifecycle = new _n(), this.recordingPlayback = /* @__PURE__ */ new WeakSet(), this.recordingPaused = !1, this.automaticLiveRetry = !0, this.pageUnloading = !1, this.talkKeyboardPressed = !1, this.doorKeyboardPressed = !1, this.doorActionToken = 0, this.snapshotActionToken = 0, this.recordingRefreshAttempted = !1, this.recordingTranscodeFallbackAttempted = !1, this.recordingRefreshToken = 0, this.inlineVisible = !1, this.inlineActive = !1, this.takeSnapshot = async () => {
+    super(...arguments), this.open = !1, this.inline = !1, this.ringing = !1, this.mode = "last_recording", this.mediaStatus = "idle", this.session = 0, this.suspended = !1, this.recordingMuted = !1, this.recordingStarted = !0, this.recordingControlsVisible = !0, this.recordingEnded = !1, this.liveMuted = !0, this.recordingVideoFailed = !1, this.recordingPreparationActive = !1, this.retryCount = 0, this.statusAnnouncement = "", this.minimized = !1, this.activeTalkback = "none", this.talkbackReady = !1, this.talkbackRequesting = !1, this.talkbackTalking = !1, this.doorActionStatus = "idle", this.snapshotActionStatus = "idle", this.inlineStarted = !0, this.lifecycle = new _n(), this.recordingPlayback = /* @__PURE__ */ new WeakSet(), this.recordingPaused = !1, this.automaticLiveRetry = !0, this.pageUnloading = !1, this.talkKeyboardPressed = !1, this.doorKeyboardPressed = !1, this.doorActionToken = 0, this.snapshotActionToken = 0, this.recordingRefreshAttempted = !1, this.recordingTranscodeFallbackAttempted = !1, this.recordingRefreshToken = 0, this.inlineVisible = !1, this.inlineActive = !1, this.takeSnapshot = async () => {
       const e = this.hass, t = this.config, i = this.snapshotEntityId();
       if (!e || !t || !i || !this.shouldShowSnapshotAction() || this.snapshotActionStatus === "working")
         return;
@@ -5183,15 +5679,17 @@ let f = class extends M {
         }, xn);
       }
     }, this.handleTalkbackState = (e) => {
-      e.currentTarget === this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player") && (e.detail.ready || this.cancelTalkPress(e.currentTarget), this.talkbackReady = e.detail.ready, this.talkbackRequesting = e.detail.requesting, this.talkbackTalking = e.detail.talking);
+      e.currentTarget === this.talkbackPlayer() && (e.detail.ready || this.cancelTalkPress(), this.talkbackReason = e.detail.reason, this.talkbackReady = e.detail.ready, this.talkbackRequesting = e.detail.requesting, this.talkbackTalking = e.detail.talking);
     }, this.handleTalkPointerDown = (e) => {
-      e.button !== 0 || !e.isPrimary || this.talkPointerId !== void 0 || !this.talkbackReady || (e.preventDefault(), e.currentTarget?.setPointerCapture?.(e.pointerId), this.talkPointerId = e.pointerId, this.talkbackPlayer()?.startTalking());
+      e.button !== 0 || !e.isPrimary || this.talkPointerId !== void 0 || this.talkKey !== void 0 || !this.talkbackReady || (e.preventDefault(), e.currentTarget?.setPointerCapture?.(e.pointerId), this.talkPointerId = e.pointerId, this.talkbackPlayer()?.startTalking());
     }, this.handleTalkPointerEnd = (e) => {
       this.talkPointerId === e.pointerId && (this.talkPointerId = void 0, this.talkbackPlayer()?.stopTalking());
     }, this.handleTalkKeyDown = (e) => {
-      ![" ", "Enter"].includes(e.key) || e.repeat || this.talkKeyboardPressed || !this.talkbackReady || (e.preventDefault(), this.talkKeyboardPressed = !0, this.talkbackPlayer()?.startTalking());
+      ![" ", "Enter"].includes(e.key) || e.repeat || this.talkKey !== void 0 || this.talkPointerId !== void 0 || !this.talkbackReady || (e.preventDefault(), this.talkKey = e.code || e.key, this.talkbackPlayer()?.startTalking());
     }, this.handleTalkKeyUp = (e) => {
-      ![" ", "Enter"].includes(e.key) || !this.talkKeyboardPressed || (e.preventDefault(), this.talkKeyboardPressed = !1, this.talkbackPlayer()?.stopTalking());
+      this.talkKey === (e.code || e.key) && (e.preventDefault(), this.cancelTalkPress());
+    }, this.handleTalkButtonBlur = () => {
+      this.talkKey !== void 0 && this.cancelTalkPress();
     }, this.handleDoorPointerDown = (e) => {
       !this.config?.door_hold_to_activate || e.button !== 0 || !e.isPrimary || this.doorPointerId !== void 0 || this.doorActionDisabled() || (e.preventDefault(), e.currentTarget?.setPointerCapture?.(e.pointerId), this.doorPointerId = e.pointerId, this.beginDoorHold());
     }, this.handleDoorPointerEnd = (e) => {
@@ -5204,16 +5702,16 @@ let f = class extends M {
       this.config?.door_hold_to_activate || this.doorActionDisabled() || this.executeDoorAction();
     }, this.handlePosterLoad = (e) => {
       !(e.currentTarget instanceof HTMLImageElement) || e.currentTarget !== this.renderRoot.querySelector(".media-frame > .poster") || e.currentTarget.dataset.entityId !== this.activePosterEntityId() || this.applyAutoAspectRatio(q(e.currentTarget), "poster");
-    }, this.handleRecordingDimensions = (e) => {
-      !(e.currentTarget instanceof HTMLVideoElement) || this.mode !== "last_recording" || e.currentTarget !== this.renderRoot.querySelector(".video-fallback") || this.applyAutoAspectRatio(q(e.currentTarget), "media");
-    }, this.handlePlayerAspectRatio = (e) => {
-      e.stopPropagation();
+    }, this.handleRecordingDimensions = (e, ersSession = this.session) => {
+      !(e.currentTarget instanceof HTMLVideoElement) || ersSession !== this.lifecycle.current() || this.mode !== "last_recording" || e.currentTarget !== this.renderRoot.querySelector(".video-fallback") || this.applyAutoAspectRatio(q(e.currentTarget), "media");
+    }, this.handlePlayerAspectRatio = (e, ersSession = this.session) => {
+      if (e.stopPropagation(), ersSession !== this.lifecycle.current()) return;
       const t = e.composedPath()[0], i = this.renderRoot.querySelector(
         "easy-ring-styler-native-camera-adapter, easy-ring-styler-ring-webrtc-player"
       );
-      !(t instanceof HTMLElement) || t !== i || t.localName === "easy-ring-styler-native-camera-adapter" && t.stateObj?.entity_id !== this.activeEntityId() || t.localName === "easy-ring-styler-ring-webrtc-player" && t.entityId !== this.activeEntityId() || this.applyAutoAspectRatio(e.detail.aspectRatio, "media");
+      !(t instanceof HTMLElement) || t !== i || t.localName === "easy-ring-styler-native-camera-adapter" && t.stateObj?.entity_id !== this.activeEntityId() || t.localName === "easy-ring-styler-ring-webrtc-player" && t.entityId !== this.activeEntityId() || this.applyAutoAspectRatio(e.detail.aspectRatio, this.inline && e.detail.mediaKind === "image" ? "poster" : "media");
     }, this.handleMediaReady = (e) => {
-      this.acceptsMediaEvent(e) && (this.clearAutomaticLiveRecovery(), this.lifecycle.clearTimeout(), this.mediaStatus = "ready", this.statusAnnouncement = this.mode === "live" ? this.liveAudioStatus() : this.recordingMuted ? s(this.hass, "viewer.recording_loaded_muted") : s(this.hass, "viewer.recording_loaded_audio"));
+      this.acceptsMediaEvent(e) && (this.clearAutomaticLiveRecovery(), this.lifecycle.clearTimeout(), this.mediaStatus = "ready", this.syncPictureSource(), this.statusAnnouncement = this.mode === "live" ? this.liveAudioStatus() : this.recordingMuted ? s(this.hass, "viewer.recording_loaded_muted") : s(this.hass, "viewer.recording_loaded_audio"));
     }, this.handleMediaCapabilities = (e) => {
       this.mode !== "live" || typeof e.detail?.hasAudio != "boolean" || this.liveMuted && e.detail.hasAudio === !1 || (this.liveHasAudio = this.liveHasAudio === !0 || e.detail.hasAudio, this.mediaStatus === "ready" && this.liveHasAudio ? this.statusAnnouncement = s(this.hass, "viewer.live_connected_audio") : this.mediaStatus === "ready" && this.liveHasAudio === !1 && (this.statusAnnouncement = s(this.hass, "viewer.live_connected_no_audio")));
     }, this.handleRecordingVideoError = (e) => {
@@ -5330,7 +5828,7 @@ let f = class extends M {
       const i = t[0], r = t[t.length - 1];
       let n = this.shadowRoot?.activeElement;
       for (; n?.shadowRoot?.activeElement; ) n = n.shadowRoot.activeElement;
-      e.shiftKey && n === i ? (e.preventDefault(), r.focus()) : !e.shiftKey && n === r && (e.preventDefault(), i.focus());
+      e.shiftKey && (n === i || n?.classList?.contains("dialog")) ? (e.preventDefault(), r.focus()) : !e.shiftKey && n === r && (e.preventDefault(), i.focus());
     }, this.handleTabKeyDown = (e) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
       e.preventDefault();
@@ -5342,11 +5840,11 @@ let f = class extends M {
     }, this.handleWindowBlur = () => {
       this.cancelDoorHold(), this.cancelTalkPress();
     }, this.handlePageHide = () => {
-      if (this.pageUnloading = !0, this.cancelRecordingPreparation(!0), this.resetVisitorActions(), this.resetSnapshotAction(), this.inline) {
+      if (this.pageUnloading = !0, this.pip.reset(), this.cancelRecordingPreparation(!0), this.resetVisitorActions(), this.resetSnapshotAction(), this.inline) {
         this.suspendInline();
         return;
       }
-      !this.open || this.mode !== "live" || (this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.stopTalking(), this.waitForLiveResume());
+      !this.open || this.mode !== "live" || (this.talkbackPlayer()?.stopTalking(), this.waitForLiveResume());
     }, this.handlePageShow = (e) => {
       const t = this.pageUnloading;
       if (this.pageUnloading = !1, this.inline) {
@@ -5360,7 +5858,8 @@ let f = class extends M {
           this.updateInlineActivity();
           return;
         }
-        if (document.hidden && this.cancelDoorHold(), this.automaticLiveRecovery === "waiting") {
+        if (document.hidden && (this.cancelDoorHold(), this.cancelTalkPress()), this.pip?.active) return;
+        if (this.automaticLiveRecovery === "waiting") {
           this.tryAutomaticLiveResume();
           return;
         }
@@ -5369,10 +5868,7 @@ let f = class extends M {
           return;
         }
         if (this.mediaStatus !== "awaiting-resume") {
-          if (this.mode === "live" && this.config?.two_way_audio) {
-            document.hidden && this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.stopTalking();
-            return;
-          }
+          if (!this.suspended && this.mode === "live" && this.activeTalkback === "ring_view") return;
           document.hidden ? (this.cancelRecordingPreparation(!0), this.lifecycle.dispose(), this.session = this.lifecycle.current(), this.suspended = !0, this.mediaStatus = "idle") : this.suspended && (this.suspended = !1, this.startMedia());
         }
       }
@@ -5380,6 +5876,10 @@ let f = class extends M {
   }
   showDialog(e) {
     if (this.hass) {
+      if (e.resumePicture && this.minimizedFor(e.config)) {
+        this.setMinimized(!1), this.returnUrl = e.returnUrl, this.syncUrl(), this.updateComplete.then(() => this.focusInitialControl());
+        return;
+      }
       if (e.restored && this.isOpenFor(e)) {
         this.adoptRestoredDialog(e), this.syncUrl();
         return;
@@ -5393,7 +5893,7 @@ let f = class extends M {
         this.setRingingUntil(e.ringingUntil);
         return;
       }
-      this.open && this.finishClose(!1, !1), this.inline = !0, this.config = e.config, this.resetAutoAspectRatio(!0), this.mode = e.start === "live" ? "live" : e.start === "last_recording" ? "last_recording" : e.mode, this.liveMuted = this.config.dashboard_live_muted, this.inlineStarted = e.start !== "on_demand", this.recordingStarted = this.mode === "live" || this.inlineStarted, this.resetMediaAttempt(), this.automaticLiveRetry = !0, this.pageUnloading = !1, this.suspended = !this.inlineActive, this.statusAnnouncement = "", this.resetVisitorActions(), this.resetSnapshotAction(), this.lastDoorbellEntity = this.config.doorbell_entity ? this.hass.states[this.config.doorbell_entity] : void 0, this.setRingingUntil(e.ringingUntil), this.open = !0, this.attachGlobalListeners(), this.inlineStarted && this.inlineActive && this.startMedia();
+      this.open && this.finishClose(!1, !1), this.inline = !0, this.config = e.config, this.resetAutoAspectRatio(e.aspectRatio), this.mode = e.start === "live" ? "live" : e.start === "last_recording" ? "last_recording" : e.mode, this.liveMuted = this.config.dashboard_live_muted, this.inlineStarted = e.start !== "on_demand", this.recordingStarted = this.mode === "live" || this.inlineStarted, this.resetMediaAttempt(), this.automaticLiveRetry = !0, this.pageUnloading = !1, this.suspended = !this.inlineActive, this.statusAnnouncement = "", this.resetVisitorActions(), this.resetSnapshotAction(), this.lastDoorbellEntity = this.config.doorbell_entity ? this.hass.states[this.config.doorbell_entity] : void 0, this.setRingingUntil(e.ringingUntil), this.open = !0, this.attachGlobalListeners(), this.inlineStarted && this.inlineActive && this.startMedia();
     }
   }
   setInlineVisible(e) {
@@ -5409,19 +5909,19 @@ let f = class extends M {
     e.opener && (this.opener = e.opener), e.ringingUntil !== void 0 && e.ringingUntil > Date.now() && (this.ringingUntil === void 0 || e.ringingUntil > this.ringingUntil) && this.setRingingUntil(e.ringingUntil);
   }
   closeDialog() {
-    return this.finishClose(), !0;
+    return this.minimized && this.pip.active || this.finishClose(), !0;
   }
   close() {
-    this.closeDialog();
+    this.finishClose();
   }
   disconnectedCallback() {
     this.finishClose(!1, !1), super.disconnectedCallback();
   }
   willUpdate(e) {
-    if (!this.open || !this.config || e.has("hass") && (this.observePendingSnapshotUpdate(), this.observePendingRecordingUpdate(), this.detectDoorbellEvent(e.get("hass")), this.prepareNewestRingMqttRecording()) || !e.has("hass")) return;
+    if (this.mediaStatus !== "ready" ? this.pip.reset() : this.syncPictureSource(), !this.open || !this.config || e.has("hass") && (this.observePendingSnapshotUpdate(), this.observePendingRecordingUpdate(), this.detectDoorbellEvent(e.get("hass")), this.prepareNewestRingMqttRecording()) || !e.has("hass")) return;
     this.config.door_entity && this.doorActionDisabled() && this.cancelDoorHold();
     const t = this.activeEntity();
-    y(t) && this.mediaStatus !== "error" && (this.clearAutomaticLiveRecovery(), this.lifecycle.dispose(), this.releaseInlineLive(), this.session = this.lifecycle.current(), this.mediaStatus = "error", this.statusAnnouncement = s(this.hass, "viewer.entity_unavailable")), this.tryAutomaticLiveResume();
+    y(t) && this.mediaStatus !== "error" && (this.clearAutomaticLiveRecovery(), this.pip.reset(), this.lifecycle.dispose(), this.releaseInlineLive(), this.session = this.lifecycle.current(), this.mediaStatus = "error", this.statusAnnouncement = s(this.hass, "viewer.entity_unavailable")), this.tryAutomaticLiveResume();
   }
   render() {
     if (!this.open || !this.hass || !this.config) return l;
@@ -5432,14 +5932,17 @@ let f = class extends M {
       ),
       "--easy-ring-styler-dialog-height-limited-width": `calc((100dvh - 32px) * ${r})`,
       "--easy-ring-styler-fit-mode": this.config.fit_mode
-    }, o = Number(this.ringing) + Number(this.shouldShowSnapshotAction());
+    }, ersShowPip = this.shouldShowPictureAction(), ersInlinePic = this.inline && this.pip.active, ersHidden = this.minimized || ersInlinePic, o = Number(this.ringing) + Number(this.shouldShowSnapshotAction()) + Number(ersShowPip);
     return h`
-      ${this.inline ? l : h`<div class="backdrop" @pointerdown=${this.handleBackdrop}></div>`}
+      ${this.inline || this.minimized ? l : h`<div class="backdrop" @pointerdown=${this.handleBackdrop}></div>`}
       <section
         class="dialog"
+        tabindex=${this.inline ? l : "-1"}
+        ?inert=${ersHidden}
+        aria-hidden=${ersHidden ? "true" : l}
         style=${xe(n)}
         role=${this.inline ? "region" : "dialog"}
-        aria-modal=${this.inline ? l : "true"}
+        aria-modal=${this.inline || this.minimized ? l : "true"}
         aria-labelledby=${t ? "easy-ring-styler-dialog-title" : l}
         aria-label=${t ? l : s(this.hass, "viewer.camera_view")}
         @keydown=${this.handleKeyDown}
@@ -5468,6 +5971,7 @@ let f = class extends M {
               ${o > 0 ? h`
                     <div class="camera-actions">
                       ${this.renderRingIndicator()} ${this.renderSnapshotAction()}
+                      ${ersShowPip ? this.renderPictureAction() : l}
                     </div>
                   ` : l}
               <button
@@ -5484,7 +5988,7 @@ let f = class extends M {
     )}
                 @click=${this.inline ? this.expand : this.close}
               >
-                ${this.icon(this.inline ? si : ri)}
+                ${this.inline ? this.icon(si) : h`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>`}
               </button>
             </div>
             ${this.renderModeSwitch()}
@@ -5495,6 +5999,11 @@ let f = class extends M {
           ${this.statusAnnouncement}
         </div>
       </section>
+      ${ersInlinePic ? h`
+        <button type="button" class="picture-return" @click=${this.returnPicture}>
+          ${this.icon(ersPipIconOutline)}
+          <span>${s(this.hass, "viewer.pip_return")}</span>
+        </button>` : l}
     `;
   }
   renderRingIndicator() {
@@ -5608,7 +6117,7 @@ let f = class extends M {
   renderVisitorActions() {
     const e = this.shouldShowDoorControl(), t = this.shouldShowTalkControl();
     if (!e && !t) return l;
-    const i = e ? this.doorActionDisabled() : !0, r = this.doorActionLabel(), n = this.doorActionAriaLabel(r), o = this.doorActionIcon(), a = e ? this.doorContactState() : void 0, d = a === "open", c = a === "unknown", p = s(this.hass, "door.contact_unknown"), u = this.config?.show_action_button_labels ?? !0, v = this.talkbackRequesting ? s(this.hass, "talkback.requesting_microphone") : this.talkbackTalking ? s(this.hass, "talkback.release_to_stop") : this.talkbackReady ? s(this.hass, "talkback.hold_to_talk") : s(this.hass, "talkback.connecting_short"), b = this.talkbackTalking ? s(this.hass, "talkback.release_short") : v, k = c ? `${n}. ${p}` : n;
+    const i = e ? this.doorActionDisabled() : !0, ersDoor = this.doorActionLabels(), r = ersDoor.visible, n = ersDoor.full, o = this.doorActionIcon(), a = e ? this.doorContactState() : void 0, d = a === "open", c = a === "unknown", p = s(this.hass, "door.contact_unknown"), u = this.config?.show_action_button_labels ?? !0, ersTalk = ersActionLabels(this.hass, this.talkbackReason ?? (this.talkbackRequesting ? "talkback.requesting_microphone" : this.talkbackTalking ? "talkback.release_to_stop" : this.talkbackReady ? "talkback.hold_to_talk" : "talkback.connecting_short")), v = ersTalk.full, b = ersTalk.visible, k = c ? `${n}. ${p}` : n;
     return h`
       <div class="visitor-controls">
         <div
@@ -5640,6 +6149,7 @@ let f = class extends M {
                   @lostpointercapture=${this.handleTalkPointerEnd}
                   @keydown=${this.handleTalkKeyDown}
                   @keyup=${this.handleTalkKeyUp}
+                  @blur=${this.handleTalkButtonBlur}
                 >
                   ${this.icon(this.talkbackTalking ? Lt : Pt)}
                   ${u ? h`<span>${b}</span>` : l}
@@ -5693,7 +6203,7 @@ let f = class extends M {
     )) && (this.mode === "live" || this.config.door_control_visibility === "all_views"));
   }
   shouldShowTalkControl() {
-    return !!(this.mode === "live" && this.config?.two_way_audio && this.hass && Ee(this.hass, this.config.live_entity) && ["pending", "ready", "playback-blocked"].includes(this.mediaStatus));
+    return !!(this.mode === "live" && this.config?.two_way_audio && ["pending", "ready", "playback-blocked"].includes(this.mediaStatus) && (this.activeTalkback === "ring_view" || this.activeTalkback === "home_assistant" || this.activeTalkback === "detecting" && this.hass && ersHasCardTalkback(this.hass, this.config.live_entity, this.config.talkback_provider)));
   }
   doorEntity() {
     const e = this.config?.door_entity;
@@ -5728,6 +6238,14 @@ let f = class extends M {
       this.config?.door_action === "open" ? "door.open" : "door.unlock"
     );
   }
+  doorActionLabels() {
+    const e = this.doorActionLabel(), t = this.doorActionAriaLabel(e), i = this.doorActionLabelKey(), r = i && ersShortActions[i];
+    return { full: t, visible: r ? s(this.hass, r) : e };
+  }
+  doorActionLabelKey() {
+    const e = this.doorEntity(), t = this.config?.door_action === "open";
+    return this.doorContactState() === "open" || y(e) || e?.state === "jammed" || t && !he(e) ? void 0 : this.doorWaitingForLiveVideo() ? t ? "door.open_when_ready" : "door.unlock_when_ready" : this.doorActionStatus === "working" || this.doorActionStatus === "success" || !t && ["unlocking", "unlocked", "open"].includes(e?.state ?? "") || t && ["opening", "open"].includes(e?.state ?? "") ? void 0 : this.config?.door_hold_to_activate ? t ? "door.hold_to_open" : "door.hold_to_unlock" : t ? "door.open" : "door.unlock";
+  }
   doorActionAriaLabel(e) {
     return this.doorWaitingForLiveVideo() ? s(
       this.hass,
@@ -5742,10 +6260,10 @@ let f = class extends M {
     return t === "open" ? tt : t === "closed" ? ni : t === "unknown" || y(e) || e?.state === "jammed" || this.config?.door_action === "open" && !he(e) || this.doorActionStatus === "error" ? Re : this.doorActionStatus === "working" ? it : this.doorActionStatus === "success" ? et : this.config?.door_action === "open" ? tt : Mt;
   }
   talkbackPlayer() {
-    return this.shadowRoot?.querySelector("easy-ring-styler-ring-webrtc-player") ?? null;
+    return this.activeTalkback === "home_assistant" ? this.shadowRoot?.querySelector("easy-ring-styler-native-camera-adapter") ?? null : this.shadowRoot?.querySelector("easy-ring-styler-ring-webrtc-player") ?? null;
   }
-  cancelTalkPress(e = this.talkbackPlayer()) {
-    this.talkPointerId = void 0, this.talkKeyboardPressed = !1, e?.stopTalking();
+  cancelTalkPress() {
+    this.talkPointerId = void 0, this.talkKey = void 0, this.talkKeyboardPressed = !1, this.talkbackPlayer()?.stopTalking();
   }
   beginDoorHold() {
     this.doorHoldTimer !== void 0 || this.doorActionDisabled() || (this.clearDoorFeedback(), this.doorActionStatus = "holding", this.doorHoldTimer = window.setTimeout(() => {
@@ -5788,7 +6306,7 @@ let f = class extends M {
     this.doorFeedbackTimer !== void 0 && (window.clearTimeout(this.doorFeedbackTimer), this.doorFeedbackTimer = void 0), this.clearViewerFeedback("door"), ["success", "error"].includes(this.doorActionStatus) && (this.doorActionStatus = "idle");
   }
   resetVisitorActions() {
-    this.cancelTalkPress(), this.cancelDoorHold(), this.clearDoorFeedback(), this.doorActionToken += 1, this.doorActionStatus = "idle", this.talkbackReady = !1, this.talkbackRequesting = !1, this.talkbackTalking = !1, this.clearViewerFeedback("session");
+    this.cancelTalkPress(), this.cancelDoorHold(), this.clearDoorFeedback(), this.doorActionToken += 1, this.doorActionStatus = "idle", this.talkbackReason = void 0, this.talkbackReady = !1, this.talkbackRequesting = !1, this.talkbackTalking = !1, this.clearViewerFeedback("session"), this.clearViewerFeedback("pip"), window.clearTimeout(this.pipFeedbackTimer);
   }
   setViewerFeedback(e, t, i) {
     this.viewerFeedback = { source: e, message: t, kind: i };
@@ -5797,17 +6315,17 @@ let f = class extends M {
     this.viewerFeedback?.source === e && (this.viewerFeedback = void 0);
   }
   renderMedia() {
-    const e = this.activeEntity(), t = this.activeEntityId(), i = y(e), r = !i && !this.suspended && (this.mode === "live" || this.recordingStarted), n = Le(this.config.aspect_ratio), o = this.activePosterEntityId(), a = this.mode === "last_recording" ? rr(e) : void 0, d = Yt(
+    const ersSession = this.session, e = this.activeEntity(), t = this.activeEntityId(), i = y(e), r = !i && !this.suspended && (this.mode === "live" || this.recordingStarted), n = Le(this.config.aspect_ratio), o = this.activePosterEntityId(), a = this.mode === "last_recording" ? rr(e) : void 0, d = Yt(
       this.hass,
       this.hass.states[o],
       o,
       a
-    ), c = this.mode === "last_recording" ? ke(e) : void 0, p = this.mode === "last_recording" && t.startsWith("select."), u = r && ["pending", "ready", "playback-blocked"].includes(this.mediaStatus), v = !!(u && c && !this.recordingVideoFailed && !this.recordingPreparationActive), b = u && !v && !p, k = !!(r && this.mode === "live" && this.config.two_way_audio && Ee(this.hass, t)), R = !!(this.inline && !this.inlineStarted || this.mode === "last_recording" && !this.recordingStarted);
+    ), c = this.mode === "last_recording" ? ke(e) : void 0, p = this.mode === "last_recording" && t.startsWith("select."), u = r && ["pending", "ready", "playback-blocked"].includes(this.mediaStatus), v = !!(u && c && !this.recordingVideoFailed && !this.recordingPreparationActive), b = u && !v && !p && this.activeTalkback !== "detecting", k = !!(r && this.mode === "live" && this.activeTalkback === "ring_view"), R = !!(this.inline && !this.inlineStarted || this.mode === "last_recording" && !this.recordingStarted);
     return h`
       <div
         class="media-frame"
         role="tabpanel"
-        @easy-ring-styler-media-aspect-ratio=${this.handlePlayerAspectRatio}
+        @easy-ring-styler-media-aspect-ratio=${(ev) => this.handlePlayerAspectRatio(ev, ersSession)}
         aria-labelledby=${this.mode === "live" ? "easy-ring-styler-tab-live" : "easy-ring-styler-tab-recording"}
       >
         <img
@@ -5857,6 +6375,11 @@ let f = class extends M {
                       <easy-ring-styler-native-camera-adapter
                         class=${this.mediaStatus === "pending" ? "pending" : ""}
                         .stateObj=${e}
+                        .connection=${this.hass?.connection}
+                        .nativeTalkback=${this.mode === "live" && this.activeTalkback === "home_assistant"}
+                        @native-live-resume=${this.handleLiveResumeRequired}
+                        @ring-talkback-state=${this.handleTalkbackState}
+                        @native-video-changed=${this.syncPictureSource}
                         .controls=${!0}
                         .muted=${this.mode === "live" ? this.liveMuted : this.recordingMuted}
                         .allowExoPlayer=${!0}
@@ -5890,8 +6413,8 @@ let f = class extends M {
                 tabindex="0"
                 aria-label=${this.recordingControlsVisible ? l : s(this.hass, "viewer.play_recording")}
                 @canplay=${this.handleRecordingCanPlay}
-                @loadedmetadata=${this.handleRecordingDimensions}
-                @resize=${this.handleRecordingDimensions}
+                @loadedmetadata=${(ev) => this.handleRecordingDimensions(ev, ersSession)}
+                @resize=${(ev) => this.handleRecordingDimensions(ev, ersSession)}
                 @error=${this.handleRecordingVideoError}
                 @play=${this.handleRecordingPlay}
                 @volumechange=${this.handleRecordingVolumeChange}
@@ -6081,7 +6604,7 @@ let f = class extends M {
         this.inline && !this.inlineStarted && (this.inlineStarted = !0, this.recordingStarted = !0, this.resetMediaAttempt(), this.startMedia());
         return;
       }
-      this.resetVisitorActions(), this.resetSnapshotAction(), this.clearAutomaticLiveRecovery(), this.lifecycle.dispose(), this.releaseInlineLive(), this.automaticLiveRetry = !0, this.resetAutoAspectRatio(!0), this.mode = e, tn(this.config, e), this.liveMuted = this.inline ? this.config.dashboard_live_muted : this.config.live_muted, this.inlineStarted = !0, this.recordingStarted = this.inline ? !0 : e === "live" || this.config.autoplay_recording, this.resetMediaAttempt(), this.statusAnnouncement = s(
+      this.resetVisitorActions(), this.resetSnapshotAction(), this.clearAutomaticLiveRecovery(), this.lifecycle.dispose(), this.releaseInlineLive(), this.automaticLiveRetry = !0, this.resetAutoAspectRatio(this.autoAspectRatio ?? (this.inline ? void 0 : 16 / 9)), this.mode = e, tn(this.config, e), this.liveMuted = this.inline ? this.config.dashboard_live_muted : this.config.live_muted, this.inlineStarted = !0, this.recordingStarted = this.inline ? !0 : e === "live" || this.config.autoplay_recording, this.resetMediaAttempt(), this.statusAnnouncement = s(
         this.hass,
         e === "live" ? "viewer.mode_selected_live" : "viewer.mode_selected_recording"
       ), this.syncUrl(), this.startMedia();
@@ -6127,10 +6650,14 @@ let f = class extends M {
       this.waitForLiveResume();
       return;
     }
-    this.mode === "last_recording" && this.resetRecordingControls(), this.recordingPreparationActive = !1, this.recordingFailureDetail = void 0, this.mediaStatus = "pending", this.session = this.lifecycle.next(), this.lifecycle.scheduleTimeout(
+    this.mode === "last_recording" && this.resetRecordingControls(), this.recordingPreparationActive = !1, this.recordingFailureDetail = void 0, this.mediaStatus = "pending", this.session = this.lifecycle.next(), this.talkbackReason = void 0, this.talkbackReady = !1, this.talkbackTalking = !1, this.talkbackRequesting = !1, this.mode === "live" && this.config?.two_way_audio && this.hass ? (this.activeTalkback = "detecting", this.selectTalkback(this.session, this.config, this.hass)) : this.activeTalkback = "none", this.lifecycle.scheduleTimeout(
       () => this.failMedia(),
       yn * 1e3
     );
+  }
+  async selectTalkback(e, t, i) {
+    const r = await ersResolveTalkback(i, t.live_entity, t.talkback_provider);
+    !this.open || this.lifecycle.current() !== e || this.config !== t || this.mode !== "live" || this.suspended || (this.activeTalkback = r, r === "none" && t.talkback_provider !== "auto" && this.setViewerFeedback("session", s(this.hass, t.talkback_provider === "home_assistant" ? "talkback.native_unavailable" : "warning.talkback_unsupported"), "status"));
   }
   resetMediaAttempt() {
     this.cancelRecordingPreparation(!0), this.newestRecordingMarker = void 0, this.cancelTalkPress(), this.resetRecordingControls(), this.retryCount = 0, this.recordingMuted = this.mode === "last_recording" && !!this.config && (this.inline ? this.config.dashboard_recording_muted : this.config.recording_muted), this.liveHasAudio = void 0, this.recordingVideoFailed = !1, this.recordingPlaybackRetriedSource = void 0, this.talkbackReady = !1, this.talkbackRequesting = !1, this.talkbackTalking = !1;
@@ -6150,10 +6677,12 @@ let f = class extends M {
     }), !0);
   }
   applyAutoAspectRatio(e, t) {
-    this.config?.aspect_ratio !== "auto" || e === void 0 || t === "poster" && this.autoAspectRatioSource === "media" || (this.autoAspectRatioSource = t, !Se(this.autoAspectRatio, e) && (this.autoAspectRatio = e, this.inline && this.dispatchEvent(_e(e))));
+    this.config?.aspect_ratio !== "auto" || e === void 0 || !this.inline && this.autoAspectRatioSource === "held" || t === "poster" && this.autoAspectRatioSource !== void 0 && this.autoAspectRatioSource !== "poster" || (this.autoAspectRatioSource = t, !Se(this.autoAspectRatio, e) && (this.autoAspectRatio = e, this.inline && this.dispatchEvent(_e(e))));
   }
-  resetAutoAspectRatio(e = !1) {
-    this.autoAspectRatio = void 0, this.autoAspectRatioSource = void 0, e && this.inline && this.dispatchEvent(_e());
+  /* Keep the current shape while switching modes (ring-view 0.12.11 / 0.15.0): the
+     new video fits inside it with the fit mode instead of the card jumping. */
+  resetAutoAspectRatio(e) {
+    this.autoAspectRatio = e, this.autoAspectRatioSource = e === void 0 ? void 0 : "held";
   }
   async refreshRingMqttRecording(e, t = {}) {
     const i = this.hass, r = this.activeEntityId(), n = this.activeEntity(), o = e ?? n?.state.trim();
@@ -6320,7 +6849,7 @@ let f = class extends M {
     ).filter((t) => t.offsetParent !== null);
   }
   focusInitialControl() {
-    this.inline || this.renderRoot.querySelector(".close")?.focus();
+    this.inline || this.minimized || this.renderRoot.querySelector(".dialog")?.focus({ preventScroll: !0 });
   }
   attachGlobalListeners() {
     document.addEventListener("visibilitychange", this.handleVisibilityChange), window.addEventListener("pagehide", this.handlePageHide), window.addEventListener("pageshow", this.handlePageShow), window.addEventListener("blur", this.handleWindowBlur);
@@ -6329,7 +6858,9 @@ let f = class extends M {
     document.removeEventListener("visibilitychange", this.handleVisibilityChange), window.removeEventListener("pagehide", this.handlePageHide), window.removeEventListener("pageshow", this.handlePageShow), window.removeEventListener("blur", this.handleWindowBlur);
   }
   updateInlineActivity() {
-    const e = !!(this.inlineVisible && document.visibilityState !== "hidden" && !this.pageUnloading);
+    const ersVisible = !!(this.inlineVisible && document.visibilityState !== "hidden");
+    !ersVisible && this.pip.active && (this.cancelDoorHold(), this.cancelTalkPress());
+    const e = !!((ersVisible || this.pip.active) && !this.pageUnloading);
     if (e !== this.inlineActive && (this.inlineActive = e, !(!this.inline || !this.open))) {
       if (!e) {
         this.suspendInline();
@@ -6359,7 +6890,7 @@ let f = class extends M {
     }, t);
   }
   syncUrl() {
-    if (this.inline || !this.open || !this.config || !this.returnUrl) return;
+    if (this.inline || this.minimized || !this.open || !this.config || !this.returnUrl) return;
     const e = qr(this.returnUrl, {
       liveEntity: this.config.live_entity,
       recordingEntity: this.config.recording_entity,
@@ -6370,10 +6901,11 @@ let f = class extends M {
   }
   finishClose(e = !0, t = !0) {
     if (!this.open) return;
+    this.minimized && (t = !1), this.open = !1, this.setMinimized(!1), this.pip.reset();
     const i = this.inline;
     this.clearAutomaticLiveRecovery();
     const r = this.opener, n = this.returnUrl, o = this.config;
-    this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.stopTalking(), this.lifecycle.dispose(), this.releaseInlineLive(), this.session = this.lifecycle.current(), this.mediaStatus = "idle", this.open = !1, Kr(this), this.suspended = !1, this.resetMediaAttempt(), this.automaticLiveRetry = !0, this.recordingStarted = !0, this.statusAnnouncement = "", this.resetVisitorActions(), this.resetSnapshotAction(), this.setRingingUntil(), this.lastDoorbellEntity = void 0, this.detachGlobalListeners(), document.fullscreenElement && document.exitFullscreen().catch(() => {
+    this.talkbackPlayer()?.stopTalking(), this.lifecycle.dispose(), this.releaseInlineLive(), this.session = this.lifecycle.current(), this.mediaStatus = "idle", this.open = !1, Kr(this), this.suspended = !1, this.resetMediaAttempt(), this.automaticLiveRetry = !0, this.recordingStarted = !0, this.statusAnnouncement = "", this.resetVisitorActions(), this.resetSnapshotAction(), this.setRingingUntil(), this.lastDoorbellEntity = void 0, this.detachGlobalListeners(), t && document.fullscreenElement && document.exitFullscreen().catch(() => {
     }), t && n && o && De(Pe(), o) && Ie(n, null), i || this.dispatchEvent(
       new CustomEvent("viewer-closed", { bubbles: !0, composed: !0 })
     ), t && this.dispatchEvent(
@@ -6418,6 +6950,9 @@ m([
 m([
   _({ type: Boolean, reflect: !0 })
 ], f.prototype, "inline", 2);
+m([
+  _({ type: Boolean, reflect: !0 })
+], f.prototype, "minimized", 2);
 m([
   g()
 ], f.prototype, "ringing", 2);
@@ -6468,6 +7003,12 @@ m([
 ], f.prototype, "statusAnnouncement", 2);
 m([
   g()
+], f.prototype, "activeTalkback", 2);
+m([
+  g()
+], f.prototype, "talkbackReason", 2);
+m([
+  g()
 ], f.prototype, "talkbackReady", 2);
 m([
   g()
@@ -6516,6 +7057,11 @@ let $ = class extends M {
       this.requestUpdate();
     }, this.openViewer = () => {
       if (this.preview || this.isInCardPicker()) return;
+      const ersMin = this.config && ersMinimizedViewer(this.config);
+      if (ersMin) {
+        ersMin.returnPicture();
+        return;
+      }
       this.updateRingAlert();
       const e = this.renderRoot.querySelector(".preview") ?? void 0;
       $e(e ?? this, {
@@ -6534,6 +7080,8 @@ let $ = class extends M {
         opener: t,
         ringingUntil: e.detail.ringingUntil
       });
+    }, this.refreshPicture = () => {
+      this.pictureViewer = this.config ? ersMinimizedViewer(this.config) : void 0, this.pictureViewer && this.config?.dashboard_behavior === "interactive" && (this.inlinePausedForViewer = !0, this.renderRoot?.querySelector("easy-ring-styler-dialog[inline]")?.stopInline());
     }, this.handleViewerClosed = () => {
       this.inlinePausedForViewer && (this.inlinePausedForViewer = !1, this.updateComplete.then(() => this.initializeInlineViewer()));
     }, this.handleKeyDown = (e) => {
@@ -6543,7 +7091,8 @@ let $ = class extends M {
     }, this.handlePreviewLoad = (e) => {
       !(e.currentTarget instanceof HTMLImageElement) || e.currentTarget.dataset.entityId !== this.previewEntityId() || this.applyAutoAspectRatio(q(e.currentTarget));
     }, this.handleInlineAspectRatio = (e) => {
-      e.currentTarget === this.renderRoot.querySelector("easy-ring-styler-dialog[inline]") && this.applyAutoAspectRatio(e.detail.aspectRatio);
+      const t = e.detail.aspectRatio;
+      this.config?.aspect_ratio !== "auto" || e.currentTarget !== this.renderRoot.querySelector("easy-ring-styler-dialog[inline]") || t === void 0 || Se(this.inlineAspectRatio, t) || (this.inlineAspectRatio = t);
     }, this.handleDocumentVisibility = () => {
       this.updatePreviewVisibility();
     };
@@ -6571,7 +7120,7 @@ let $ = class extends M {
   }
   setConfig(e) {
     const t = Me(e);
-    this.intrinsicGridHeight = t.grid_options?.rows === "auto" || t.grid_options?.rows === void 0 && t.aspect_ratio === "auto", t.aspect_ratio !== this.config?.aspect_ratio && (this.autoAspectRatio = void 0), (t.recording_entity !== this.config?.recording_entity || t.snapshot_entity !== this.config?.snapshot_entity) && (this.previewMarkersInitialized = !1, this.recordingMarker = void 0, this.snapshotTimestamp = void 0, this.latestObservedPreviewSource = void 0), this.config = t;
+    this.intrinsicGridHeight = t.grid_options?.rows === "auto" || t.grid_options?.rows === void 0 && t.aspect_ratio === "auto", t.aspect_ratio !== this.config?.aspect_ratio && (this.autoAspectRatio = void 0), (t.aspect_ratio !== this.config?.aspect_ratio || t.recording_entity !== this.config?.recording_entity || t.live_entity !== this.config?.live_entity) && (this.inlineAspectRatio = void 0), (t.recording_entity !== this.config?.recording_entity || t.snapshot_entity !== this.config?.snapshot_entity) && (this.previewMarkersInitialized = !1, this.recordingMarker = void 0, this.snapshotTimestamp = void 0, this.latestObservedPreviewSource = void 0), this.config = t, this.refreshPicture();
   }
   getCardSize() {
     return 3;
@@ -6589,12 +7138,12 @@ let $ = class extends M {
     ), i.min_rows = Math.max(3, e?.min_rows ?? 3), e?.max_rows !== void 0 && (i.max_rows = Math.max(3, e.max_rows)), i);
   }
   connectedCallback() {
-    super.connectedCallback(), document.addEventListener("viewer-closed", this.handleViewerClosed), this.updateRingAlert(), this.updateComplete.then(() => {
+    super.connectedCallback(), document.addEventListener("viewer-closed", this.handleViewerClosed), document.addEventListener(ersPipEvent, this.refreshPicture), this.refreshPicture(), this.inlinePausedForViewer && this.config && !this.pictureViewer && !De(Pe(), this.config) && (this.inlinePausedForViewer = !1), this.updateRingAlert(), this.updateComplete.then(() => {
       !this.isConnected || this.isInCardPicker() || (this.setupPreviewLifecycle(), this.initializeInlineViewer());
     });
   }
   disconnectedCallback() {
-    document.removeEventListener("viewer-closed", this.handleViewerClosed), this.teardownPreviewLifecycle(), this.clearRingAlertTimer(), this.restoreViewerTimer !== void 0 && (window.clearTimeout(this.restoreViewerTimer), this.restoreViewerTimer = void 0), super.disconnectedCallback();
+    document.removeEventListener("viewer-closed", this.handleViewerClosed), document.removeEventListener(ersPipEvent, this.refreshPicture), this.teardownPreviewLifecycle(), this.clearRingAlertTimer(), this.restoreViewerTimer !== void 0 && (window.clearTimeout(this.restoreViewerTimer), this.restoreViewerTimer = void 0), super.disconnectedCallback();
   }
   shouldUpdate(e) {
     for (const i of e.keys())
@@ -6617,10 +7166,10 @@ let $ = class extends M {
     const e = this.previewEntityId(), t = this.hass.states[e], i = this.config.name || x(
       this.hass.states[this.config.recording_entity],
       s(this.hass, "common.camera")
-    ), r = this.ringAlertVisible ? "live" : ae(this.config), n = this.isInCardPicker(), o = n || this.preview, a = n ? !1 : y(t), d = {
+    ), r = this.ringAlertVisible ? "live" : ae(this.config), n = this.isInCardPicker(), o = n || this.preview, a = n ? !1 : y(t), ersInteractive = this.config.dashboard_behavior === "interactive", d = {
       "--easy-ring-styler-aspect-ratio": Zt(
         this.config.aspect_ratio,
-        this.autoAspectRatio
+        ersInteractive && !n ? this.inlineAspectRatio ?? (o ? this.autoAspectRatio : void 0) : this.autoAspectRatio
       ),
       "--easy-ring-styler-fit-mode": this.config.fit_mode
     };
@@ -6634,6 +7183,11 @@ let $ = class extends M {
               @easy-ring-styler-expand=${this.openExpandedViewer}
               @easy-ring-styler-media-aspect-ratio=${this.handleInlineAspectRatio}
             ></easy-ring-styler-dialog>
+            ${!o && this.pictureViewer ? h`
+              <button type="button" class="picture-return" @click=${() => this.pictureViewer?.returnPicture()}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d=${ersPipIconOutline}></path></svg>
+                <span>${s(this.hass, "viewer.pip_return")}</span>
+              </button>` : l}
           </div>
         </ha-card>
       `;
@@ -6648,8 +7202,8 @@ let $ = class extends M {
           style=${xe(d)}
           role=${c ? "button" : "img"}
           tabindex=${c ? "0" : l}
-          aria-label=${b}
-          title=${c ? s(
+          aria-label=${c && this.pictureViewer ? s(this.hass, "viewer.pip_return") : b}
+          title=${c && this.pictureViewer ? s(this.hass, "viewer.pip_return") : c ? s(
       this.hass,
       r === "live" ? "card.open_live" : "card.open_recording"
     ) : l}
@@ -6680,6 +7234,7 @@ let $ = class extends M {
                       ` : l}
                 </div>
               ` : l}
+          ${c && this.pictureViewer ? h`<span class="picture-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=${ersPipIconOutline}></path></svg></span>` : l}
           ${this.ringAlertVisible ? h`<div class="ring-alert" role="status">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d=${Et}></path>
@@ -6712,7 +7267,7 @@ let $ = class extends M {
     i !== r ? this.latestObservedPreviewSource = i ? "last_recording" : "snapshot" : i && (this.latestObservedPreviewSource = void 0), this.recordingMarker = e, this.snapshotTimestamp = t;
   }
   initializeInlineViewer() {
-    if (!this.hass || !this.config || this.inlinePausedForViewer) return;
+    if (!this.hass || !this.config || this.inlinePausedForViewer || ersMinimizedViewer(this.config)) return;
     const e = this.renderRoot.querySelector(
       "easy-ring-styler-dialog[inline]"
     );
@@ -6720,11 +7275,12 @@ let $ = class extends M {
       config: this.config,
       mode: ae(this.config),
       start: this.preview ? "on_demand" : this.config.dashboard_start,
+      aspectRatio: this.inlineAspectRatio,
       ringingUntil: this.ringAlertVisible ? this.lastRingAlertAt + ue : void 0
     }), e.setInlineVisible(this.preview ? !0 : this.previewVisible));
   }
   scheduleViewerRestore() {
-    if (this.restoreViewerTimer !== void 0 || !this.config) return;
+    if (this.restoreViewerTimer !== void 0 || !this.config || ersMinimizedViewer(this.config)) return;
     const e = Pe();
     De(e, this.config) && (this.restoreViewerTimer = window.setTimeout(() => {
       if (this.restoreViewerTimer = void 0, !this.isConnected || !this.hass || !this.config) return;
@@ -6861,6 +7417,12 @@ L([
 L([
   g()
 ], $.prototype, "autoAspectRatio", 2);
+L([
+  g()
+], $.prototype, "inlineAspectRatio", 2);
+L([
+  g()
+], $.prototype, "pictureViewer", 2);
 L([
   g()
 ], $.prototype, "ringAlertVisible", 2);
@@ -7235,6 +7797,19 @@ function Nn(e, t) {
               ]
             }
           }
+        }, {
+          name: "talkback_provider",
+          required: !0,
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "auto", label: s(e, "editor.talkback_auto") },
+                { value: "home_assistant", label: s(e, "editor.talkback_provider_ha") },
+                { value: "ring_view", label: s(e, "editor.talkback_provider_card") }
+              ]
+            }
+          }
         }] : []
       ]
     },
@@ -7405,6 +7980,7 @@ const qn = {
   doorbell_features: "editor.doorbell_features",
   two_way_audio: "editor.two_way_audio",
   talk_mode: "editor.talk_mode",
+  talkback_provider: "editor.talkback_provider",
   doorbell_entity: "editor.doorbell_entity",
   motion_entity: "editor.motion_entity",
   door_access: "editor.door_access",
@@ -7481,6 +8057,7 @@ const qn = {
   recording_muted: "editor.helper_recording_muted",
   live_muted: "editor.helper_live_muted",
   two_way_audio: "editor.helper_two_way_audio",
+  talkback_provider: "editor.helper_talkback_provider",
   doorbell_entity: "editor.helper_doorbell_entity",
   door_entity: "editor.helper_door_entity",
   door_contact_entity: "editor.helper_door_contact_entity",
@@ -7676,6 +8253,7 @@ function rvOrderSel() {
     // same alert, and only one of them exists at a time.
     { id: "ring_indicator", sel: ".ring-indicator, .ring-alert" },
     { id: "snapshot", sel: ".snapshot-action" },
+    { id: "pip", sel: ".pip-action" },
     { id: "chrome", sel: ".chrome-action" },
     { id: "talk", sel: ".talk-action" },
     { id: "door", sel: ".door-action" },
@@ -7968,6 +8546,7 @@ function rvOrderSel() {
     { id: "mode_switch", label: "Recording / Live", icon: "M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,16.5L16,12L10,7.5V16.5Z" },
     { id: "ring_indicator", label: "Ding & Motion alert", icon: "M14,20A2,2 0 0,1 12,22A2,2 0 0,1 10,20H14M12,2A1,1 0 0,1 13,3V4.08C15.84,4.56 18,7.03 18,10V16L21,19V20H3V19L6,16V10C6,7.03 8.16,4.56 11,4.08V3A1,1 0 0,1 12,2Z" },
     { id: "snapshot", label: "Snapshot", icon: "M20,4H16.83L15,2H9L7.17,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,18H4V6H8.05L9.88,4H14.12L15.95,6H20V18M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15Z" },
+    { id: "pip", label: "Picture-in-picture", icon: "M19,11H11V17H19V11M23,19V5C23,3.88 22.1,3 21,3H3A2,2 0 0,0 1,5V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19M21,19H3V4.97H21V19Z" },
     { id: "chrome", label: "Expand / Close", icon: "M5,5H10V7H7V10H5V5M14,5H19V10H17V7H14V5M17,14H19V19H14V17H17V14M10,17V19H5V14H7V17H10Z" },
     { id: "talk", label: "Talk", icon: "M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" },
     { id: "door", label: "Door", icon: "M18,20V10H6V20H18M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V10C4,8.89 4.89,8 6,8H15V6A3,3 0 0,0 12,3A3,3 0 0,0 9,6H7A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18Z" },
@@ -9747,7 +10326,7 @@ function rvSnapshotRouter(dialog, upstream, capture) {
 function rvZone(cfg, id) {
   const ITEMS = [
     "name", "activity", "mode_switch", "ring_indicator",
-    "snapshot", "chrome", "talk", "door", "doorbell_alert"
+    "snapshot", "pip", "chrome", "talk", "door", "doorbell_alert"
   ];
   const explicit = cfg["layout_" + id + "_zone"];
   if (explicit === "start" || explicit === "center" || explicit === "end") {
@@ -10190,6 +10769,7 @@ function ersRecordingHint(hass, cfg) {
     :host([ers-lite]) .mode-switch,
     :host([ers-lite]) .ring-indicator,
     :host([ers-lite]) .snapshot-action,
+    :host([ers-lite]) .pip-action,
     :host([ers-lite]) .chrome-action,
     :host([ers-lite]) .visitor-action,
     :host([ers-lite]) .viewer-feedback-layer .state-card,
@@ -10314,4 +10894,333 @@ function ersRecordingHint(hass, cfg) {
   };
   gated.__ersTokenGate = !0;
   Yt = gated;
+})();
+
+/* ===== Easy Ring Styler: upstream ring-view 0.12.10 - 0.15.0 ===== */
+/* Native Home Assistant two-way audio (0.13.0), the WebRTC reconnect spinner
+   (0.14.2) and picture-in-picture (0.15.0). The smaller fixes from these releases
+   (card height, keyboard Talk, short labels, French, scrolling) are edited into
+   the classes above.
+
+   Picture-in-picture is the system floating window for the video the card is
+   already playing. Upstream 0.15.0 also keeps that window playing across a
+   dashboard change by moving Home Assistant's player under the app root; that
+   part is not ported, so leaving the dashboard closes the window. */
+
+/* ---- talkback provider (0.13.0) ---- */
+function ersHasCardTalkback(e, t, i) {
+  return i !== "home_assistant" && Ee(e, t);
+}
+async function ersNativeTalkback(e, t) {
+  if (!customElements.get(be) && !await ei()) return !1;
+  const i = customElements.get(be);
+  if (typeof i?.prototype.toggleMicrophone != "function") return !1;
+  const r = await e.callWS({ type: "camera/capabilities", entity_id: t });
+  return r?.two_way_audio === !0 && Array.isArray(r.frontend_stream_types) && r.frontend_stream_types.includes("web_rtc");
+}
+async function ersResolveTalkback(e, t, i) {
+  const r = ersHasCardTalkback(e, t, i) ? "ring_view" : "none";
+  if (i === "ring_view") return r;
+  // A dead socket or an unloaded frontend must not hold up Live.
+  let n;
+  try {
+    return await Promise.race([
+      ersNativeTalkback(e, t),
+      new Promise((o) => { n = setTimeout(() => o(!1), 2500); })
+    ]) ? "home_assistant" : r;
+  } catch {
+    return r;
+  } finally {
+    clearTimeout(n);
+  }
+}
+
+/* ---- picture-in-picture (0.15.0) ---- */
+function ersSupportsPip() {
+  return !!(typeof document < "u" && document.pictureInPictureEnabled && typeof document.exitPictureInPicture == "function" && typeof HTMLVideoElement < "u" && typeof HTMLVideoElement.prototype.requestPictureInPicture == "function");
+}
+// The document reports the outer shadow host, which may hold several cards, so
+// check the video in its own root before closing a window.
+function ersOwnsPip(e) {
+  const t = e.getRootNode?.();
+  return t?.pictureInPictureElement === e || document.pictureInPictureElement === e;
+}
+async function ersClosePip(e) {
+  ersOwnsPip(e) && await document.exitPictureInPicture();
+}
+class ErsPip {
+  constructor(e, t, i, r) {
+    this.changed = e, this.onEnter = t, this.onLeave = i, this.onFailure = r, this.source = void 0, this.operation = void 0, this.entered = !1, this.available = !1, this.waiting = !1;
+    this.refresh = () => {
+      const n = this.source?.video, o = !!(n?.isConnected && !n.error && !n.disablePictureInPicture && ersSupportsPip() && typeof n.requestPictureInPicture == "function" && (this.source?.mjpeg || n.readyState >= 1 && n.videoWidth > 0)), a = !!(!o && n?.isConnected && !n.error && !n.disablePictureInPicture && !n.readyState && typeof n.requestPictureInPicture == "function" && ersSupportsPip());
+      o === this.available && a === this.waiting || (this.waiting = a, this.available = o, this.changed());
+    };
+    this.enter = () => {
+      this.entered || (this.entered = !0, this.onEnter(), this.changed());
+    };
+    this.leave = () => this.end(!1);
+  }
+  get active() {
+    return this.entered;
+  }
+  get visible() {
+    return this.available || this.entered;
+  }
+  get waitingForVideo() {
+    return this.waiting;
+  }
+  get busy() {
+    return this.operation !== void 0;
+  }
+  bind(e) {
+    const t = this.source?.video, i = e?.video;
+    if (t !== i) {
+      this.reset(!!i);
+      for (const r of ["loadedmetadata", "resize", "emptied", "error"]) i?.addEventListener(r, this.refresh);
+      i?.addEventListener("enterpictureinpicture", this.enter), i?.addEventListener("leavepictureinpicture", this.leave);
+    }
+    this.source = e, this.refresh(), i && !this.entered && ersOwnsPip(i) && this.enter();
+  }
+  end(e) {
+    this.entered && (this.entered = !1, this.onLeave(e), this.changed());
+  }
+  async toggle() {
+    this.refresh();
+    const e = this.source;
+    if (!e || !this.visible || this.busy) return;
+    const t = e.video, i = this.operation = {};
+    this.changed();
+    try {
+      if (this.active)
+        await ersClosePip(t), this.operation === i && !ersOwnsPip(t) && this.leave();
+      else {
+        // No await before the request: the browser needs the click's user activation.
+        e.request ? await e.request() : await t.requestPictureInPicture(), this.operation !== i ? this.source?.video !== t && await ersClosePip(t) : ersOwnsPip(t) && this.enter();
+      }
+    } catch {
+      this.operation === i && this.onFailure();
+    } finally {
+      this.operation === i && (this.operation = void 0, this.changed());
+    }
+  }
+  reset(e = !1) {
+    const t = this.source?.video;
+    if (t) {
+      this.source = void 0, this.operation = void 0, this.available = !1, this.waiting = !1;
+      for (const i of ["loadedmetadata", "resize", "emptied", "error"]) t.removeEventListener(i, this.refresh);
+      t.removeEventListener("enterpictureinpicture", this.enter), t.removeEventListener("leavepictureinpicture", this.leave), ersClosePip(t).catch(() => {
+      }), this.end(!e), this.changed();
+    }
+  }
+}
+
+(() => {
+  const Dialog = customElements.get("easy-ring-styler-dialog");
+  const Native = customElements.get("easy-ring-styler-native-camera-adapter");
+  const Rtc = customElements.get("easy-ring-styler-ring-webrtc-player");
+  if (!Dialog || Dialog.prototype.__ersUpstream15) return;
+
+  /* ---- the card's own player: let a floating window drop the microphone ---- */
+  if (Rtc) {
+    Object.defineProperty(Rtc.prototype, "videoElement", {
+      configurable: !0,
+      get() {
+        return this.renderRoot?.querySelector("video") ?? null;
+      }
+    });
+    // PiP can outlive the visible controls: release even a muted track, and make
+    // a permission prompt that finishes afterwards a no-op.
+    Rtc.prototype.releaseMicrophone = function () {
+      this.cancelActivePress(), this.microphoneGeneration = (this.microphoneGeneration ?? 0) + 1, this.microphoneRequest = void 0, this.localStream?.getTracks().forEach((e) => e.stop()), this.localStream = void 0, this.microphoneState = "not-requested";
+    };
+  }
+
+  /* ---- Home Assistant's player: native talkback and its PiP source ---- */
+  if (Native) {
+    const P = Native.prototype;
+    Object.defineProperty(P, "pictureSource", {
+      configurable: !0,
+      get() {
+        const e = this.eventHost;
+        if (!e || typeof HTMLVideoElement > "u") return;
+        // A current frontend says which of its players is shown. Otherwise accept
+        // only one unambiguous video.
+        let t;
+        if ("videoElement" in e) t = e.videoElement;
+        else {
+          const n = [...this.observedMedia].filter((o) => o instanceof HTMLVideoElement && o.isConnected && !o.hidden && !o.getRootNode().host?.matches?.(".hidden, [hidden]"));
+          n.length === 1 && (t = n[0]);
+        }
+        if (!t?.isConnected) return;
+        const i = t.getRootNode().host?.localName === "ha-mjpeg-player", r = typeof e.requestPictureInPicture == "function" ? () => e.requestPictureInPicture() : void 0;
+        if (!(i && !r)) return { video: t, request: r, mjpeg: i };
+      }
+    });
+    P.handleCameraCapabilities = function (e) {
+      this.nativeTalkback && (this.nativeCapability = e.detail?.capabilities?.two_way_audio === !0, this.nativeCapability || this.stopTalking(), this.reportTalkback());
+    };
+    P.handleStreamType = function (e) {
+      this.streamType = e.detail?.type, this.notifyVideoChange(), this.nativeTalkback && (this.streamType !== "web_rtc" && this.stopTalking(), this.reportTalkback());
+    };
+    P.handleMicrophone = function (e) {
+      if (!this.nativeTalkback) return;
+      // The HA WebRTC player that sent this owns the track. A stale toggle against
+      // a replacement player could start it, so keep its current state.
+      const t = e.composedPath()[0];
+      typeof t?.toggleMicrophone != "function" || !t.microphoneState || !this.isConnected || !t.isConnected || (this.microphone = t, (!this.holding || document.hidden) && this.micInUse() && this.stopTalking(), this.reportTalkback());
+    };
+    P.micInUse = function () {
+      const e = this.microphone?.microphoneState;
+      return e === "on" || e === "connecting";
+    };
+    P.talkbackState = function () {
+      const e = this.microphone?.microphoneState;
+      let t = this.micError;
+      return window.isSecureContext ? this.nativeCapability ? e === "denied" ? t = "talkback.permission_denied" : this.streamType && this.streamType !== "web_rtc" && (t = "talkback.webrtc_required") : t = "talkback.native_unavailable" : t = "talkback.https_required", {
+        ready: !!(this.ready && this.streamType === "web_rtc" && !t),
+        requesting: e === "connecting",
+        talking: e === "on" && this.holding,
+        reason: t
+      };
+    };
+    P.reportTalkback = function () {
+      this.dispatchEvent(new CustomEvent("ring-talkback-state", { detail: this.talkbackState() }));
+    };
+    P.startTalking = function () {
+      if (!this.nativeTalkback || !this.isConnected || document.hidden || this.holding || this.micInUse() || !this.talkbackState().ready) return;
+      const e = this.renderRoot.querySelector(be);
+      if (!e?.toggleMicrophone) return;
+      this.holding = !0;
+      const t = this.releaseGeneration;
+      this.microphone = void 0, e.toggleMicrophone().catch(() => {
+        !this.isConnected || t !== this.releaseGeneration || (this.micError = "talkback.microphone_busy", this.stopTalking(), this.reportTalkback());
+      }), this.microphone || this.disableNativeMicrophone();
+    };
+    // HA reports "connecting" synchronously, before the permission prompt. If that
+    // contract ever changes, drop the player so capture cannot start unseen.
+    P.disableNativeMicrophone = function () {
+      this.holding = !1, this.microphone = void 0, this.micError = "talkback.native_unavailable", this.streamGeneration = (this.streamGeneration ?? 0) + 1, this.reportTalkback();
+    };
+    P.stopTalking = function () {
+      if (this.holding = !1, this.releaseGeneration = (this.releaseGeneration ?? 0) + 1, this.micInUse()) {
+        const e = this.microphone;
+        e.toggleMicrophone().catch(() => {
+          this.isConnected && this.microphone === e && this.disableNativeMicrophone();
+        });
+      }
+    };
+    P.unwatchConnection = function () {
+      this.watchedConnection?.removeEventListener?.("disconnected", this.handleDisconnect), this.watchedConnection = void 0;
+    };
+    // 0.14.2: Chromium paints its own loading arc over HA's spinner while WebRTC
+    // reconnects. Mask that spot on the controls layer only while HA's spinner shows.
+    P.prepareReconnectIndicator = function (e) {
+      if (e.getElementById("easy-ring-styler-webrtc-reconnect") || !/\b(?:HeadlessChrome|Chrome|Chromium)\//.test(navigator.userAgent)) return;
+      const t = document.createElement("style");
+      t.id = "easy-ring-styler-webrtc-reconnect", t.textContent = `
+        video#remote-stream[controls]:not(:fullscreen):has(+ .reconnecting > ha-spinner)::-webkit-media-controls {
+          mask-image:
+            radial-gradient(circle at 50% calc(50% - 12px), transparent 37px, black 38px),
+            linear-gradient(transparent calc(100% - 64px), black calc(100% - 64px));
+        }
+      `, e.append(t);
+    };
+  }
+
+  /* ---- the viewer ---- */
+  const V = Dialog.prototype;
+  function inEditorPreview(el) {
+    const host = el.getRootNode?.()?.host;
+    return !!(host && host.localName === "easy-ring-styler-card" && host.preview);
+  }
+  Object.defineProperty(V, "pip", {
+    configurable: !0,
+    get() {
+      return this.__ersPip || (this.__ersPip = new ErsPip(
+        () => this.requestUpdate(),
+        () => {
+          this.cancelDoorHold(), this.cancelTalkPress(), this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.releaseMicrophone?.(), this.clearViewerFeedback("pip"), this.minimizeForPicture();
+        },
+        (e) => this.leavePicture(e),
+        () => {
+          this.setViewerFeedback("pip", s(this.hass, "viewer.pip_failed"), "error"), clearTimeout(this.pipFeedbackTimer), this.pipFeedbackTimer = setTimeout(() => this.clearViewerFeedback("pip"), 3e3);
+        }
+      ));
+    }
+  });
+  V.minimizedFor = function (e) {
+    return !!(this.minimized && this.open && this.config?.live_entity === e.live_entity && this.config.recording_entity === e.recording_entity);
+  };
+  V.returnPicture = function () {
+    (this.inline || this.minimized) && this.pip.active && this.pip.toggle();
+  };
+  V.setMinimized = function (e) {
+    this.minimized !== e && (this.minimized = e, document.dispatchEvent(new Event(ersPipEvent)));
+  };
+  V.notifyDialogClosed = function () {
+    this.dispatchEvent(new CustomEvent("dialog-closed", { detail: { dialog: Xe }, bubbles: !0, composed: !0 }));
+  };
+  // The expanded viewer steps aside: hand the dashboard back (history entry and
+  // focus) without stopping the player that feeds the floating window.
+  V.minimizeForPicture = function () {
+    this.inline || !this.open || this.minimized || (this.managedPicture = history.state?.dialog === Xe, this.setMinimized(!0), this.returnUrl && this.config && De(Pe(), this.config) && Ie(this.returnUrl, null), this.managedPicture && this.notifyDialogClosed(), this.opener?.isConnected && this.opener.focus({ preventScroll: !0 }));
+  };
+  V.leavePicture = function (e) {
+    if (this.open) {
+      if (this.inline) {
+        !this.pageUnloading && this.mediaStatus === "ready" && this.updateInlineActivity();
+        return;
+      }
+      if (!(!this.minimized || !this.config)) {
+        // The system event gives no reason. Never steal focus from another view or
+        // dialog, and never reopen a camera that failed or was replaced.
+        if (e || this.pageUnloading || document.hidden || !this.isConnected || this.mediaStatus !== "ready" || Gt() !== this.returnUrl || history.state?.dialog && history.state.dialog !== Xe) {
+          this.finishClose(!1, !1);
+          return;
+        }
+        this.managedPicture ? $e(this.opener?.isConnected ? this.opener : this, {
+          config: this.config,
+          mode: this.mode,
+          opener: this.opener,
+          resumePicture: !0
+        }) : (this.setMinimized(!1), this.syncUrl(), this.updateComplete.then(() => this.focusInitialControl()));
+      }
+    }
+  };
+  V.syncPictureSource = function () {
+    if (!this.open || !this.isConnected || this.mediaStatus !== "ready") {
+      this.pip.reset();
+      return;
+    }
+    const e = this.renderRoot.querySelector("easy-ring-styler-native-camera-adapter"), t = this.renderRoot.querySelector(".video-fallback") ?? this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.videoElement;
+    this.pip.bind(e?.pictureSource ?? (t ? { video: t } : void 0));
+  };
+  V.shouldShowPictureAction = function () {
+    if (!this.config?.show_pip_button) return !1;
+    // The editor preview shows it (disabled) so it can be placed.
+    if (inEditorPreview(this)) return !0;
+    if (this.mediaStatus === "ready") return this.pip.visible || this.pip.waitingForVideo;
+    return ["pending", "retrying", "playback-blocked"].includes(this.mediaStatus) || this.recordingPreparationActive ? ersSupportsPip() : !1;
+  };
+  V.renderPictureAction = function () {
+    const e = this.mediaStatus !== "ready" || !this.pip.visible, t = s(this.hass, e ? "viewer.pip_waiting" : this.pip.active ? "viewer.pip_exit" : "viewer.pip_enter");
+    return h`
+      <button
+        type="button"
+        class="icon-button pip-action"
+        title=${t}
+        aria-label=${t}
+        aria-pressed=${String(this.pip.active)}
+        ?disabled=${e}
+        aria-disabled=${String(e || this.pip.busy)}
+        @click=${() => {
+      this.syncPictureSource(), this.pip.toggle();
+    }}
+      >
+        ${this.icon(this.pip.active ? ersPipIconOutline : ersPipIcon)}
+      </button>
+    `;
+  };
+
+  V.__ersUpstream15 = !0;
 })();

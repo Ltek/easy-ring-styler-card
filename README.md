@@ -22,7 +22,9 @@
 
 - **Arrangeable controls** — put every control and readout on any of the four edges, in any order, each placed left, middle or right on its edge. Hide any of them, or move a whole edge **outside the image** so the buttons sit in their own strip instead of over the video. Overflow degrades gracefully: labels drop, controls shrink, then the edge wraps.
 - **Two recording sources at once** — the official Ring camera *and* a Ring-MQTT Event Select, each with its own button and icon. One plays at a time; tap the source you want.
-- **Live view and two-way audio** — the Talk button works as hold-to-talk or latching (tap on, tap off — handy on a wall panel).
+- **Live view and two-way audio** — the Talk button works as hold-to-talk or latching (tap on, tap off — handy on a wall panel). It uses Home Assistant's own two-way audio where the camera supports it (official Ring on Home Assistant 2026.12 with **Settings → System → Labs → Two-way audio** on), and otherwise the card's own player.
+- **Picture-in-picture** — pop Live or a recording into a floating window and keep using Home Assistant; **Return to viewer** brings it back. Talk and the door button are released while it floats.
+- **English, German and French**, following your Home Assistant language.
 - **Real-time snapshots** — capture the frame your browser is actually decoding, not the cached still Ring hands back, and save it through Home Assistant's media source. A **popover** shows what you saved for a duration you set.
 - **Ding and motion alerts** — a temporary alert with its own icon and wording for each, sharing one placement so they never fight for space.
 - **Door access** — unlock or open a door from the card or the viewer, optionally hold-to-activate.
@@ -81,7 +83,7 @@ live_entity: camera.front_door_live_view
 
 - **Home Assistant 2026.7 or newer.**
 - **Ring media in Home Assistant** (see above). Recording access needs a suitable Ring subscription. The card never talks to Ring itself; it only uses entities already in Home Assistant.
-- **Two-way audio** needs the official Ring **live view** camera, an HTTPS connection to Home Assistant, and microphone permission. Ring-MQTT's live stream has no microphone return path.
+- **Two-way audio** needs an HTTPS connection to Home Assistant and microphone permission, and either Home Assistant's native two-way audio for the Live camera (official Ring: Home Assistant 2026.12 and the **Two-way audio** Labs switch) or the official Ring **live view** camera for the card's own player. Ring-MQTT's live stream has no return audio.
 - **Snapshots to `/config/www/...`** need that folder in `allowlist_external_dirs`. `/media` folders work without it.
 
   ```yaml
@@ -145,7 +147,8 @@ If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh ma
 - **A still image can't play Live on the card.** A centre tap set to Live or Recording opens the larger view in still-image mode.
 - **Placement is shared by the card and the fullscreen viewer**; only **Outside the Parameter** is card-specific.
 - **Recording and Live are one toggle** — a single pill with grouped keyboard navigation; the two recordings are separate buttons within it.
-- **Talk needs the official Ring live camera** over HTTPS (Ring-MQTT's live stream has no return audio).
+- **Talk needs a camera with return audio** over HTTPS: native Home Assistant two-way audio, or the official Ring live camera (Ring-MQTT's live stream has none).
+- **Picture-in-picture ends when you leave the dashboard.** The floating window plays the card's own video, so switching to another dashboard closes it. It needs a browser with picture-in-picture support; the button doesn't show otherwise.
 - **Reserving an edge shifts the video.** With *contain* the image gains margins; with *cover* it is cropped. On a fixed-height card in a Sections dashboard, allow an extra row or use automatic height.
 - **Some editor polish uses Home Assistant frontend internals** (the accordion, panel spacing, the help inside the Snapshots panel). If a release changes them, every setting still works; only the arrangement degrades.
 
