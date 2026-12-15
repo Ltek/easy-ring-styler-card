@@ -33,7 +33,7 @@
 - **Recording controls stay put** — a paused or finished recording keeps its scrubber, volume and fullscreen controls.
 - **Steady size** — with an automatic aspect ratio the card keeps its shape when Home Assistant rotates the camera token.
 - **Reduce effects** — drops the frosted-glass blur over the video on older tablets (automatic on low-end Android).
-- **Full visual editor** — every option is point-and-click, grouped by what it affects, one panel open at a time; no YAML required.
+- **Full visual editor** — every option is point-and-click, grouped by what it affects, one panel open at a time; no YAML required. **Fill from this camera** finds the recording, Ring-MQTT snapshot and Event Select, ding and motion entities that belong to your Live camera and fills them in.
 
 ## Screenshots
 
@@ -162,6 +162,7 @@ If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh ma
 - **A failed recording start is retried once.** For the official Ring recording camera, if the video fails before it plays and its link is still valid, the card tries that same link again before switching to Home Assistant's player (which loses the timeline).
 - **A recording keeps its place when Ring renews its link.** Home Assistant refreshes the signed video link regularly; for the same event the card keeps the link it is already playing, so a playing or paused recording isn't restarted.
 - **One door command at a time.** While an unlock or open is being sent, the door button is disabled on every card and view using the same lock, so it can't be sent twice. With **Live only**, it waits for the video in the larger view too.
+- **Which build is loaded?** Each card carries a `data-easy-ring-styler-version` attribute with its build number. Inspect the card in the browser's developer tools to check whether a device (a wall tablet, for example) is still running an older cached copy.
 - **Reserving an edge shifts the video.** With *contain* the image gains margins; with *cover* it is cropped. On a fixed-height card in a Sections dashboard, allow an extra row or use automatic height.
 - **Some editor polish uses Home Assistant frontend internals** (the accordion, panel spacing, the help inside the Snapshots panel). If a release changes them, every setting still works; only the arrangement degrades.
 

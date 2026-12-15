@@ -1,5 +1,22 @@
 # Changelog
 
+## v2026.12.15.48
+
+Ports from ring-view 0.17.0 beta.4, beta.8 and beta.9, plus one new editor helper.
+
+### Added
+- **Fill from this camera** at the top of the editor. From the Live camera it finds the official Ring Last recording camera, the Ring-MQTT Event Select and snapshot camera (matched by device name), and the ding and motion entities, and fills them in. Only what it finds is changed; you can edit everything afterwards, and **Cancel** discards it.
+- Each card has a `data-easy-ring-styler-version` attribute with its build, to spot a stale cached copy on a device.
+
+### Fixed
+- **No false ring alerts from attribute updates.** A ding sensor that is already on and only changes an attribute (battery, signal) no longer counts as a new press.
+- **A new recording plays when its link arrives.** If Home Assistant sends the new event before its link, the card no longer ties the old link to the new event and stays on the old clip.
+- **The card's own microphone is released at once** when the viewer closes or enters picture-in-picture, even while it is still being connected.
+
+### Changed
+- **The editor redraws only when something it shows changes** (a card entity, the entity or device registry, the language, or the list of entities), not on every state change in the house.
+- The recording-age label and the card's preview observers no longer restart after the card has left the page.
+
 ## v2026.12.15.47
 
 Ports from ring-view 0.16.0 beta.27, beta.28 and 0.17.0 beta.2.

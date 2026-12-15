@@ -1,11 +1,11 @@
-// Version: v2026.12.15.47
+// Version: v2026.12.15.48
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.15.47
+ * Build:  2026.12.15.48
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.15.47";
+const RV_BUILD = "2026.12.15.48";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -266,7 +266,12 @@ const ersFr = {
   "editor.snapshot_dest_download": "Télécharger sur cet appareil",
   "editor.snapshot_dest_both": "Enregistrer dans Home Assistant et télécharger",
   "editor.snapshot_in_recording": "Aussi pendant le dernier enregistrement",
-  "snapshot.downloaded": "Instantané téléchargé"
+  "snapshot.downloaded": "Instantané téléchargé",
+  "editor.fill_from_camera": "Remplir depuis cette caméra",
+  "editor.fill_hint": "Trouve les entités d’enregistrement, d’instantané, de sonnette et de mouvement de la caméra en direct et les renseigne. Chacune reste modifiable.",
+  "editor.fill_done": "Renseigné : {list}.",
+  "editor.fill_none": "Rien d’autre trouvé pour cette caméra.",
+  "editor.fill_need_live": "Choisissez d’abord la caméra en direct."
 };
 let It = class {
   constructor(t, i, r) {
@@ -1248,7 +1253,12 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.helper_snapshot_destination": "Herunterladen speichert ein JPEG über den Browser auf dem verwendeten Gerät. In Home Assistant speichern schreibt es in den Schnappschuss-Ordner.",
   "editor.snapshot_in_recording": "Auch bei der letzten Aufnahme",
   "editor.helper_snapshot_in_recording": "Zeigt die Taste während einer Aufnahme und nimmt das angezeigte Bild auf. Speichern in Home Assistant erfordert einen Administrator und einen Ordner unter /media; manche Ring-Aufnahmen kann der Browser nicht aufnehmen.",
-  "snapshot.downloaded": "Schnappschuss heruntergeladen"
+  "snapshot.downloaded": "Schnappschuss heruntergeladen",
+  "editor.fill_from_camera": "Von dieser Kamera übernehmen",
+  "editor.fill_hint": "Sucht die Aufnahme-, Schnappschuss-, Klingel- und Bewegungs-Entitäten der Live-Kamera und trägt sie ein. Jede lässt sich danach ändern.",
+  "editor.fill_done": "Eingetragen: {list}.",
+  "editor.fill_none": "Für diese Kamera nichts weiter gefunden.",
+  "editor.fill_need_live": "Zuerst die Live-Kamera wählen."
 }, Ui = {
   "common.camera": "Camera",
   "common.close": "Close",
@@ -1615,7 +1625,12 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.helper_snapshot_destination": "Download saves a JPEG through the browser on the device you are using. Saving to Home Assistant writes it to the snapshot folder.",
   "editor.snapshot_in_recording": "Also during Last recording",
   "editor.helper_snapshot_in_recording": "Shows the button while a recording plays and captures the frame on screen. Saving it to Home Assistant needs an administrator and a /media folder; some Ring recordings can't be captured by the browser.",
-  "snapshot.downloaded": "Snapshot downloaded"
+  "snapshot.downloaded": "Snapshot downloaded",
+  "editor.fill_from_camera": "Fill from this camera",
+  "editor.fill_hint": "Finds the recording, snapshot, doorbell and motion entities that belong to the Live camera and fills them in. You can change any of them afterwards.",
+  "editor.fill_done": "Filled in: {list}.",
+  "editor.fill_none": "Nothing else found for this camera.",
+  "editor.fill_need_live": "Choose the Live camera first."
 }, vt = {
   de: Vi,
   en: Ui,
@@ -5084,7 +5099,7 @@ let A = class extends M {
           if (!r) throw new Error(s(this.hass, "talkback.no_microphone"));
           return r.enabled = !1, r.addEventListener("ended", () => {
             ersStale() || this.localStream !== i || (this.cancelActivePress(), this.localStream = void 0, this.microphoneState = "failed", this.showStatusMessage(s(this.hass, "talkback.microphone_ended"), "error"));
-          }), await this.audioSender.replaceTrack(r), ersStale() ? (i.getTracks().forEach((n) => n.stop()), !1) : (this.localStream?.getTracks().forEach((n) => n.stop()), this.localStream = i, this.microphoneState = "ready", this.showStatusMessage(""), !0);
+          }), this.ersAttaching = i, await this.audioSender.replaceTrack(r), this.ersAttaching === i && (this.ersAttaching = void 0), ersStale() ? (i.getTracks().forEach((n) => n.stop()), !1) : (this.localStream?.getTracks().forEach((n) => n.stop()), this.localStream = i, this.microphoneState = "ready", this.showStatusMessage(""), !0);
         } catch (r) {
           return i?.getTracks().forEach((n) => n.stop()), ersStale() || (this.microphoneState = "failed", this.showStatusMessage(gn(this.hass, r), "error")), !1;
         }
@@ -5412,7 +5427,7 @@ let A = class extends M {
     );
   }
   async disposeSession() {
-    this.cancelActivePress();
+    this.cancelActivePress(), this.ersAttaching?.getTracks().forEach((ersT) => ersT.stop()), this.ersAttaching = void 0;
     const e = this.signalingConnection;
     this.signalingConnection = void 0, e && queueMicrotask(() => {
       e.removeEventListener?.("disconnected", this.requestLiveResume);
@@ -5626,8 +5641,8 @@ function ti(e, t, i, r = Date.now()) {
     const a = He(t), d = He(i);
     if (Tt(t) || Tt(i))
       return a !== void 0 && d !== void 0 && d > a;
-    const c = T(t.last_updated), p = T(i.last_updated);
-    return c !== void 0 && p !== void 0 && p > c && Ue(p, r);
+    // An attribute update (battery level, signal) is not evidence of another press.
+    return !1;
   }
   if (!e.startsWith("event.") || !ersDoorbellEventType(i.attributes.event_type, i.attributes.device_class))
     return !1;
@@ -6533,8 +6548,11 @@ let f = class extends M {
     if (this.mode !== "last_recording") return;
     const r = ke(e), n = e?.attributes, o = n && (n.last_video_id ?? n.eventId ?? n.event_id);
     if (!r || o === void 0 || o === null || o === "") return this.ersActiveClip = void 0, r;
-    const a = `${t}:${i}:${o}`, d = this.renderRoot?.querySelector?.(".video-fallback");
-    return this.ersActiveClip?.key === a && d && this.recordingPlayback.has(d) ? this.ersActiveClip.url : (this.ersActiveClip = { key: a, url: r }, r);
+    const a = `${t}:${i}:${o}`, d = this.renderRoot?.querySelector?.(".video-fallback"), c = this.ersActiveClip;
+    if (c?.key === a && d && this.recordingPlayback.has(d)) return c.url;
+    // The event ID can arrive before its new link. Keep the old link unpinned, so
+    // the new event's link is taken as soon as it arrives.
+    return c && c.key !== a && c.url === r ? r : (this.ersActiveClip = { key: a, url: r }, r);
   }
   renderStateLayer(e, t) {
     if (this.ringing && (this.mode !== "live" || this.inline && !this.inlineStarted)) {
@@ -7009,7 +7027,7 @@ let f = class extends M {
     const i = this.inline;
     this.clearAutomaticLiveRecovery();
     const r = this.opener, n = this.returnUrl, o = this.config;
-    this.talkbackPlayer()?.stopTalking(), this.lifecycle.dispose(), this.releaseInlineLive(), this.session = this.lifecycle.current(), this.mediaStatus = "idle", this.open = !1, Kr(this), this.suspended = !1, this.resetMediaAttempt(), this.automaticLiveRetry = !0, this.recordingStarted = !0, this.statusAnnouncement = "", this.resetVisitorActions(), this.resetSnapshotAction(), this.setRingingUntil(), this.lastDoorbellEntity = void 0, this.detachGlobalListeners(), t && document.fullscreenElement && document.exitFullscreen().catch(() => {
+    this.talkbackPlayer()?.stopTalking(), this.renderRoot.querySelector("easy-ring-styler-ring-webrtc-player")?.releaseMicrophone?.(), this.lifecycle.dispose(), this.releaseInlineLive(), this.session = this.lifecycle.current(), this.mediaStatus = "idle", this.open = !1, Kr(this), this.suspended = !1, this.resetMediaAttempt(), this.automaticLiveRetry = !0, this.recordingStarted = !0, this.statusAnnouncement = "", this.resetVisitorActions(), this.resetSnapshotAction(), this.setRingingUntil(), this.lastDoorbellEntity = void 0, this.detachGlobalListeners(), t && document.fullscreenElement && document.exitFullscreen().catch(() => {
     }), t && n && o && De(Pe(), o) && Ie(n, null), i || this.dispatchEvent(
       new CustomEvent("viewer-closed", { bubbles: !0, composed: !0 })
     ), t && this.dispatchEvent(
@@ -8280,6 +8298,7 @@ let U = class extends M {
     )}
             </div>
           ` : l}
+      ${this.renderFillFromCamera ? this.renderFillFromCamera() : l}
       <ha-form
         .hass=${this.hass}
         .data=${this.config}
@@ -11236,7 +11255,7 @@ class ErsPip {
     // PiP can outlive the visible controls: release even a muted track, and make
     // a permission prompt that finishes afterwards a no-op.
     Rtc.prototype.releaseMicrophone = function () {
-      this.cancelActivePress(), this.microphoneGeneration = (this.microphoneGeneration ?? 0) + 1, this.microphoneRequest = void 0, this.localStream?.getTracks().forEach((e) => e.stop()), this.localStream = void 0, this.microphoneState = "not-requested";
+      this.ersAttaching?.getTracks().forEach((e) => e.stop()), this.ersAttaching = void 0, this.cancelActivePress(), this.microphoneGeneration = (this.microphoneGeneration ?? 0) + 1, this.microphoneRequest = void 0, this.localStream?.getTracks().forEach((e) => e.stop()), this.localStream = void 0, this.microphoneState = "not-requested";
     };
   }
 
@@ -11622,4 +11641,132 @@ class ErsPip {
 
   D.prototype.__ersSnapshotRoute = route;
   D.prototype.__ersSnapshotDestPatched = !0;
+})();
+
+/* ===== Easy Ring Styler: fewer redraws, no timers after leaving, version attribute ===== */
+/* ring-view 0.17 beta.4 / beta.9, adapted.
+   - The editor only redraws when something it shows changed: a card entity, the
+     entity or device registry, the language, or the list of entities. Home
+     Assistant sends it every state change in the house otherwise.
+   - A card or recording-age timer that gets one last update after leaving the page
+     no longer restarts itself or its preview observers.
+   - Each card carries data-easy-ring-styler-version, so a stale cached build can be
+     spotted in the browser's element inspector. */
+
+(() => {
+  const Card = customElements.get("easy-ring-styler-card");
+  const Editor = customElements.get("easy-ring-styler-editor");
+  const Activity = customElements.get("easy-ring-styler-activity-time");
+
+  if (Editor && !Editor.prototype.__ersEditorQuiet) {
+    const ENTITY = /^[a-z_]+\.[a-z0-9_]+$/;
+    function referenced(cfg) {
+      const ids = new Set();
+      for (const v of Object.values(cfg || {})) if (typeof v == "string" && ENTITY.test(v)) ids.add(v);
+      return ids;
+    }
+    const origShould = Editor.prototype.shouldUpdate;
+    Editor.prototype.shouldUpdate = function (changed) {
+      if (origShould && !origShould.call(this, changed)) return !1;
+      if (changed.size !== 1 || !changed.has("hass")) return !0;
+      const prev = changed.get("hass"), hass = this.hass;
+      if (!prev || !hass || !this.config) return !0;
+      for (const k of ["entities", "devices", "language", "locale", "themes", "user", "connected"]) if (prev[k] !== hass[k]) return !0;
+      const ps = prev.states, hs = hass.states;
+      for (const id of referenced(this.config)) if (ps?.[id] !== hs?.[id]) return !0;
+      // A new or removed entity belongs in the pickers.
+      return Object.keys(ps || {}).length !== Object.keys(hs || {}).length;
+    };
+    Editor.prototype.__ersEditorQuiet = !0;
+  }
+
+  if (Activity && !Activity.prototype.__ersTimerSafe) {
+    const origUpdated = Activity.prototype.updated;
+    Activity.prototype.updated = function (changed) {
+      if (!this.isConnected) return this.clearRefreshTimer();
+      origUpdated?.call(this, changed);
+    };
+    const origConnected = Activity.prototype.connectedCallback;
+    Activity.prototype.connectedCallback = function () {
+      origConnected?.call(this), this.requestUpdate();
+    };
+    Activity.prototype.__ersTimerSafe = !0;
+  }
+
+  if (Card && !Card.prototype.__ersTimerSafe) {
+    const origSetup = Card.prototype.setupPreviewLifecycle;
+    Card.prototype.setupPreviewLifecycle = function () {
+      if (this.isConnected) return origSetup.call(this);
+    };
+    const origConnected = Card.prototype.connectedCallback;
+    Card.prototype.connectedCallback = function () {
+      try {
+        this.setAttribute("data-easy-ring-styler-version", RV_BUILD);
+      } catch {
+        // Attribute is diagnostic only.
+      }
+      return origConnected.call(this);
+    };
+    Card.prototype.__ersTimerSafe = !0;
+  }
+})();
+
+/* ===== Easy Ring Styler: Fill from this camera ===== */
+/* Starting from the Live camera, finds the entities that belong to the same doorbell
+   and fills them in: the official Ring Last recording camera, the Ring-MQTT Event
+   Select (as the second recording), the Ring-MQTT snapshot camera, and the ding and
+   motion entities. Ring-MQTT is a different device in Home Assistant, so it is
+   matched by device name. Only what is found is changed; anything it fills can
+   still be edited, and Cancel in the card editor discards it. */
+
+function ersFillFromCamera(hass, cfg) {
+  const ents = hass?.entities || {}, live = cfg?.live_entity, entry = live && ents[live];
+  if (!entry?.device_id) return;
+  const states = hass.states || {}, devs = hass.devices || {};
+  const usable = (r) => r && r.disabled_by == null && states[r.entity_id];
+  const onDevice = (id) => Object.values(ents).filter((r) => r.device_id === id && usable(r));
+  const norm = (n) => String(n || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const dev = devs[entry.device_id], name = norm(dev?.name_by_user || dev?.name);
+  const ring = entry.platform === "ring" ? onDevice(entry.device_id) : [];
+  let mqtt = entry.platform === "mqtt" ? onDevice(entry.device_id) : [];
+  if (!mqtt.length && name) {
+    const match = Object.values(devs).find((d) => d.id !== entry.device_id && [d.name_by_user, d.name].some((n) => n && norm(n) === name) && Object.values(ents).some((r) => r.device_id === d.id && r.platform === "mqtt"));
+    match && (mqtt = onDevice(match.id));
+  }
+  const pick = (list, test) => list.find((r) => test(r, r.entity_id, states[r.entity_id]))?.entity_id;
+  const ends = (id, s) => id.endsWith(s);
+  const recording = pick(ring, (r, id, st) => id.startsWith("camera.") && id !== live && r.platform === "ring" && (r.translation_key === "last_recording" || String(r.unique_id || "").endsWith("-last_recording") || (Number(st?.attributes?.supported_features ?? 0) & 2) === 0));
+  const select = pick(mqtt, (r, id) => id.startsWith("select.") && X(hass, id));
+  const snapshot = pick(mqtt, (r, id) => id.startsWith("camera.") && (String(r.unique_id || "").endsWith("_snapshot") || r.original_name === "Snapshot"));
+  const ding = pick(ring, (r, id) => id.startsWith("event.") && (r.translation_key === "ding" || ends(id, "_ding"))) ?? pick(mqtt, (r, id) => id.startsWith("binary_sensor.") && ends(id, "_ding"));
+  const motion = pick(ring, (r, id) => id.startsWith("event.") && (r.translation_key === "motion" || ends(id, "_motion"))) ?? pick(mqtt, (r, id) => id.startsWith("binary_sensor.") && ends(id, "_motion"));
+  const out = {};
+  const primary = recording ?? select;
+  primary && primary !== cfg.recording_entity && (out.recording_entity = primary);
+  recording && select && select !== cfg.recording_entity_alt && (out.recording_entity_alt = select);
+  snapshot && snapshot !== cfg.snapshot_entity && (out.snapshot_entity = snapshot);
+  ding && ding !== cfg.doorbell_entity && (out.doorbell_entity = ding);
+  motion && motion !== cfg.motion_entity && (out.motion_entity = motion);
+  return out;
+}
+
+(() => {
+  const Editor = customElements.get("easy-ring-styler-editor");
+  if (!Editor || Editor.prototype.renderFillFromCamera) return;
+  Editor.prototype.renderFillFromCamera = function () {
+    const hass = this.hass, cfg = this.config, ready = !!hass?.entities?.[cfg?.live_entity]?.device_id;
+    return h`
+      <div class="ers-fill" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px">
+        <ha-button .disabled=${!ready} @click=${() => {
+      const found = ersFillFromCamera(hass, cfg) || {}, keys = Object.keys(found);
+      if (keys.length) {
+        this.valueChanged({ detail: { value: found } });
+        this.ersFillNote = s(hass, "editor.fill_done", { list: keys.map((k) => s(hass, qn[k] ?? k)).join(", ") });
+      } else this.ersFillNote = s(hass, "editor.fill_none");
+      this.requestUpdate();
+    }}>${s(hass, "editor.fill_from_camera")}</ha-button>
+        <span style="flex:1 1 220px;color:var(--secondary-text-color);font-size:12px">${this.ersFillNote ?? s(hass, ready ? "editor.fill_hint" : "editor.fill_need_live")}</span>
+      </div>
+    `;
+  };
 })();
