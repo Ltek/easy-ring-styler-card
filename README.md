@@ -26,7 +26,7 @@
 - **Picture-in-picture** — pop Live or a recording into a floating window and keep using Home Assistant; **Return to viewer** brings it back. Talk and the door button are released while it floats. On iPhone and iPad it also works for recordings that Home Assistant plays as an MJPEG stream; if iOS needs a second tap, the card says so.
 - **English, German and French**, following your Home Assistant language.
 - **Real-time snapshots** — capture the frame your browser is actually decoding, not the cached still Ring hands back, and save it through Home Assistant's media source. A **popover** shows what you saved for a duration you set. Choose whether the button saves to Home Assistant, downloads a JPEG to the device you're using, or both, and optionally show it while a recording plays to capture that frame.
-- **Ding and motion alerts** — a temporary alert with its own icon and wording for each, sharing one placement so they never fight for space.
+- **Ding and motion alerts** — a temporary alert with its own icon and wording for each, sharing one placement so they never fight for space. Doorbell events from other integrations (a `press`, `single_press` or `ding` event on a doorbell) work too, and a press reported late, for example after a reconnect, doesn't raise an alert.
 - **Door access** — unlock or open a door from the card or the viewer, optionally hold-to-activate.
 - **Centre tap** — a large invisible hit area in the middle of the image, clear of the edge controls, with a selectable action and an independent "also open the larger view".
 - **Two render methods** — a light, periodically refreshing still image, or a real live stream embedded in the card.
@@ -160,6 +160,8 @@ If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh ma
 - **Talk needs a camera with return audio** over HTTPS: native Home Assistant two-way audio, or the official Ring live camera (Ring-MQTT's live stream has none).
 - **Picture-in-picture ends when you leave the dashboard.** The floating window plays the card's own video, so switching to another dashboard closes it. It needs a browser with picture-in-picture support; the button doesn't show otherwise.
 - **A failed recording start is retried once.** For the official Ring recording camera, if the video fails before it plays and its link is still valid, the card tries that same link again before switching to Home Assistant's player (which loses the timeline).
+- **A recording keeps its place when Ring renews its link.** Home Assistant refreshes the signed video link regularly; for the same event the card keeps the link it is already playing, so a playing or paused recording isn't restarted.
+- **One door command at a time.** While an unlock or open is being sent, the door button is disabled on every card and view using the same lock, so it can't be sent twice. With **Live only**, it waits for the video in the larger view too.
 - **Reserving an edge shifts the video.** With *contain* the image gains margins; with *cover* it is cropped. On a fixed-height card in a Sections dashboard, allow an extra row or use automatic height.
 - **Some editor polish uses Home Assistant frontend internals** (the accordion, panel spacing, the help inside the Snapshots panel). If a release changes them, every setting still works; only the arrangement degrades.
 

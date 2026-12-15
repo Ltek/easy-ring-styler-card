@@ -1,11 +1,11 @@
-// Version: v2026.12.14.46
+// Version: v2026.12.15.47
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.14.46
+ * Build:  2026.12.15.47
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.14.46";
+const RV_BUILD = "2026.12.15.47";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -2207,12 +2207,13 @@ function kr(e, t) {
   const i = ge(
     e,
     t,
-    (r, n, o) => r.startsWith("button.") && o.platform === "mqtt" && (o.unique_id?.endsWith("_take_snapshot") === !0 || o.original_name === "Take Snapshot")
+    (r, n, o) => r.startsWith("button.") && o.platform === "mqtt" && n?.state !== "unavailable" && (o.unique_id?.endsWith("_take_snapshot") === !0 || o.original_name === "Take Snapshot")
   );
+  // Never fall back to "any MQTT button on the device": it could press something unrelated.
   return i || ge(
     e,
     t,
-    (r, n, o) => r.startsWith("button.") && o.platform === "mqtt"
+    (r, n, o) => r.startsWith("button.") && o.platform === "mqtt" && n?.state !== "unavailable" && !o.unique_id && !o.original_name && r.endsWith("_take_snapshot")
   );
 }
 function Ar(e, t) {
@@ -5616,21 +5617,44 @@ function ti(e, t, i, r = Date.now()) {
   if (!t || Rt.has(t.state))
     return mn(e, i, r);
   if (e.startsWith("binary_sensor.")) {
-    if (t.state === "off" && i.state === "on") return !0;
+    if (t.state === "off" && i.state === "on") {
+      // A press reported long after it happened (a reconnect, a restart) is not a ring.
+      const a = He(i), d = He(t);
+      return Tt(i) ? a !== void 0 && Ue(a, r) && (d === void 0 || a > d) : !i.last_updated || Ue(T(i.last_updated), r);
+    }
     if (t.state !== "on" || i.state !== "on") return !1;
     const a = He(t), d = He(i);
     if (Tt(t) || Tt(i))
       return a !== void 0 && d !== void 0 && d > a;
     const c = T(t.last_updated), p = T(i.last_updated);
-    return c !== void 0 && p !== void 0 && p > c;
+    return c !== void 0 && p !== void 0 && p > c && Ue(p, r);
   }
-  if (!e.startsWith("event.") || i.attributes.event_type !== void 0 && i.attributes.event_type !== "ring")
+  if (!e.startsWith("event.") || !ersDoorbellEventType(i.attributes.event_type, i.attributes.device_class))
     return !1;
   const n = T(t.state), o = T(i.state);
-  return o === void 0 ? !1 : n === void 0 ? Ue(o, r) : o > n;
+  return o === void 0 ? !1 : Ue(o, r) && (n === void 0 || o > n);
+}
+/* Doorbell events from other integrations name the press differently (0.17 beta.2). */
+function ersDoorbellEventType(e, t) {
+  return e === void 0 || e === "ring" || t === "doorbell" && (e === "press" || e === "single_press" || e === "ding");
+}
+/* When the press happened, so the alert lasts 12 s from the press, not from when it arrived. */
+function ersDoorbellPressedAt(e, t = Date.now()) {
+  if (!e) return t;
+  const i = e.entity_id?.startsWith("event.") ? T(e.state) : He(e) ?? T(e.last_updated);
+  return Math.min(i ?? t, t);
+}
+/* A lock command in flight, per lock and Home Assistant connection, so switching
+   cards or views cannot send it twice (0.16 beta.27). */
+const ersPendingDoors = /* @__PURE__ */ new WeakMap();
+function ersDoorOwner(e) {
+  return e?.connection ?? e?.callService ?? e;
+}
+function ersDoorPending(e, t) {
+  return !!(e && t && ersPendingDoors.get(ersDoorOwner(e))?.has(t));
 }
 function mn(e, t, i) {
-  return e.startsWith("binary_sensor.") ? t.state !== "on" ? !1 : Ue(He(t), i) : e.startsWith("event.") && (t.attributes.event_type === void 0 || t.attributes.event_type === "ring") && Ue(T(t.state), i);
+  return e.startsWith("binary_sensor.") ? t.state !== "on" ? !1 : Ue(He(t), i) : e.startsWith("event.") && ersDoorbellEventType(t.attributes.event_type, t.attributes.device_class) && Ue(T(t.state), i);
 }
 function Ue(e, t) {
   if (e === void 0) return !1;
@@ -6282,7 +6306,7 @@ let f = class extends M {
   }
   doorActionDisabled() {
     const e = this.doorEntity();
-    return !this.config?.door_entity || this.doorContactState() === "open" || y(e) || e?.state === "jammed" || this.doorActionStatus === "working" || this.doorActionStatus === "success" || this.doorWaitingForLiveVideo() ? !0 : this.config.door_action === "open" ? !he(e) || ["open", "opening"].includes(e?.state ?? "") : ["unlocked", "unlocking", "open", "opening"].includes(e?.state ?? "");
+    return !this.config?.door_entity || ersDoorPending(this.hass, this.config.door_entity) || this.doorContactState() === "open" || y(e) || e?.state === "jammed" || this.doorActionStatus === "working" || this.doorActionStatus === "success" || this.doorWaitingForLiveVideo() ? !0 : this.config.door_action === "open" ? !he(e) || ["open", "opening"].includes(e?.state ?? "") : ["unlocked", "unlocking", "open", "opening"].includes(e?.state ?? "");
   }
   doorActionLabel() {
     const e = this.doorEntity();
@@ -6318,7 +6342,7 @@ let f = class extends M {
     ) : e;
   }
   doorWaitingForLiveVideo() {
-    return !!(this.inline && this.config?.door_control_visibility === "live_only" && this.mode === "live" && this.mediaStatus !== "ready");
+    return !!(this.config?.door_control_visibility === "live_only" && this.mode === "live" && this.mediaStatus !== "ready");
   }
   doorActionIcon() {
     const e = this.doorEntity(), t = this.doorContactState();
@@ -6345,10 +6369,14 @@ let f = class extends M {
       return;
     }
     this.cancelDoorHold(), this.clearDoorFeedback(), this.doorActionStatus = "working";
-    const r = ++this.doorActionToken;
+    const r = ++this.doorActionToken, ersOwner = ersDoorOwner(e), ersSet = ersPendingDoors.get(ersOwner) ?? /* @__PURE__ */ new Set();
+    ersPendingDoors.set(ersOwner, ersSet), ersSet.add(t);
+    let ersTimer;
     try {
       if (!e.callService) throw new Error("Home Assistant service API unavailable");
-      if (await e.callService("lock", i, { entity_id: t }), r !== this.doorActionToken || !this.open) return;
+      if (await Promise.race([e.callService("lock", i, { entity_id: t }), new Promise((ersNo, ersFail) => {
+        ersTimer = setTimeout(() => ersFail(new Error("Door response timed out")), 3e4);
+      })]), r !== this.doorActionToken || !this.open) return;
       const n = s(
         this.hass,
         i === "open" ? "door.opened" : "door.unlocked"
@@ -6365,6 +6393,8 @@ let f = class extends M {
       this.doorActionStatus = "error", this.setViewerFeedback("door", n, "error"), this.statusAnnouncement = n, this.doorFeedbackTimer = window.setTimeout(() => {
         r === this.doorActionToken && (this.doorFeedbackTimer = void 0, this.clearViewerFeedback("door"), this.doorActionStatus = "idle");
       }, Tn);
+    } finally {
+      clearTimeout(ersTimer), ersSet.delete(t);
     }
   }
   clearDoorFeedback() {
@@ -6385,7 +6415,7 @@ let f = class extends M {
       this.hass.states[o],
       o,
       a
-    ), c = this.mode === "last_recording" ? ke(e) : void 0, p = this.mode === "last_recording" && t.startsWith("select."), u = r && ["pending", "ready", "playback-blocked"].includes(this.mediaStatus), v = !!(u && c && !this.recordingVideoFailed && !this.recordingPreparationActive), b = u && !v && !p && this.activeTalkback !== "detecting", k = !!(r && this.mode === "live" && this.activeTalkback === "ring_view"), R = !!(this.inline && !this.inlineStarted || this.mode === "last_recording" && !this.recordingStarted);
+    ), c = this.ersRecordingUrl(e, t, ersSession), p = this.mode === "last_recording" && t.startsWith("select."), u = r && ["pending", "ready", "playback-blocked"].includes(this.mediaStatus), v = !!(u && c && !this.recordingVideoFailed && !this.recordingPreparationActive), b = u && !v && !p && this.activeTalkback !== "detecting", k = !!(r && this.mode === "live" && this.activeTalkback === "ring_view"), R = !!(this.inline && !this.inlineStarted || this.mode === "last_recording" && !this.recordingStarted);
     return h`
       <div
         class="media-frame"
@@ -6396,7 +6426,7 @@ let f = class extends M {
         <img
           class="poster"
           data-entity-id=${o}
-          src=${d}
+          src=${d || l}
           alt=""
           aria-hidden="true"
           @load=${this.handlePosterLoad}
@@ -6496,6 +6526,15 @@ let f = class extends M {
         ${this.renderStateLayer(i, v)}
       </div>
     `;
+  }
+  /* A signed Ring link is renewed on state refreshes. For the same event, keep the
+     link the video already plays so its position survives (0.16 beta.28). */
+  ersRecordingUrl(e, t, i) {
+    if (this.mode !== "last_recording") return;
+    const r = ke(e), n = e?.attributes, o = n && (n.last_video_id ?? n.eventId ?? n.event_id);
+    if (!r || o === void 0 || o === null || o === "") return this.ersActiveClip = void 0, r;
+    const a = `${t}:${i}:${o}`, d = this.renderRoot?.querySelector?.(".video-fallback");
+    return this.ersActiveClip?.key === a && d && this.recordingPlayback.has(d) ? this.ersActiveClip.url : (this.ersActiveClip = { key: a, url: r }, r);
   }
   renderStateLayer(e, t) {
     if (this.ringing && (this.mode !== "live" || this.inline && !this.inlineStarted)) {
@@ -6941,7 +6980,7 @@ let f = class extends M {
     const t = this.config?.doorbell_entity;
     if (!t || !this.hass) return;
     const i = this.hass.states[t], r = e?.states[t] ?? this.lastDoorbellEntity;
-    this.lastDoorbellEntity = i, ti(t, r, i) && this.setRingingUntil(Date.now() + ue);
+    this.lastDoorbellEntity = i, ti(t, r, i) && this.setRingingUntil(ersDoorbellPressedAt(i) + ue);
   }
   setRingingUntil(e) {
     this.ringAlertTimer !== void 0 && (window.clearTimeout(this.ringAlertTimer), this.ringAlertTimer = void 0);
@@ -7366,7 +7405,7 @@ let $ = class extends M {
     if (!t || !this.hass) return;
     const i = e?.states[t], r = this.hass.states[t];
     if (!ti(t, i, r)) return;
-    const n = Date.now();
+    const n = ersDoorbellPressedAt(r);
     this.lastRingAlertAt = n, this.updateRingAlert();
   }
   updateRingAlert() {
@@ -11510,6 +11549,14 @@ class ErsPip {
     if (!blob) {
       const id = dialog.snapshotEntityId();
       if (!id) throw new Error("no camera");
+      const button = kr(hass, id);
+      if (Sr(hass, id) && !button) throw new Error("Ring-MQTT snapshot refresh control unavailable");
+      // With "both", the save above already refreshed it (0.16 beta.28).
+      if (button && cfg.snapshot_destination === "download") {
+        const wait = dialog.waitForSnapshotUpdate(id, _t(hass, id));
+        await hass.callService("button", "press", {}, { entity_id: button });
+        if (await wait !== "updated") throw new Error("Snapshot refresh timed out");
+      }
       blob = await cameraBlob(hass, id);
       blob.type !== "image/jpeg" && (name = name.replace(/jpg$/, blob.type.slice(6)));
     }

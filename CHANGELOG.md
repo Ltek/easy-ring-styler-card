@@ -1,5 +1,20 @@
 # Changelog
 
+## v2026.12.15.47
+
+Ports from ring-view 0.16.0 beta.27, beta.28 and 0.17.0 beta.2.
+
+### Fixed
+- **Recordings keep their place when Ring renews the video link.** For the same event the card keeps the link already playing, so a playing or paused recording no longer jumps back to the start.
+- **Snapshot downloads from a Ring-MQTT snapshot camera wait for a fresh image**, the same as saving does. Before, *Download to this device* could save the previous still.
+- **Only the camera's own Take Snapshot button is pressed** to refresh a Ring-MQTT snapshot. The card no longer falls back to any MQTT button on the same device.
+- **Door commands can't be sent twice.** While one is in flight, the button is disabled on every card and view using that lock; a reply that never comes ends after 30 seconds. With **Live only**, the larger view also waits for the video before allowing it.
+- **Doorbell alerts** last 12 seconds from the press itself, and a press reported late (a reconnect, a restart) no longer raises one.
+- The card no longer requests an empty poster image when a recording has none.
+
+### Added
+- Doorbell `event` entities from other integrations: a `press`, `single_press` or `ding` event on a doorbell device now raises the ring alert.
+
 ## v2026.12.14.46
 
 Ports from ring-view 0.16.0 beta.16 and beta.18.
