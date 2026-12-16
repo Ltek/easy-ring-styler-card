@@ -1,11 +1,11 @@
-// Version: v2026.12.15.48
+// Version: v2026.12.16.49
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.15.48
+ * Build:  2026.12.16.49
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.15.48";
+const RV_BUILD = "2026.12.16.49";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -271,7 +271,9 @@ const ersFr = {
   "editor.fill_hint": "Trouve les entités d’enregistrement, d’instantané, de sonnette et de mouvement de la caméra en direct et les renseigne. Chacune reste modifiable.",
   "editor.fill_done": "Renseigné : {list}.",
   "editor.fill_none": "Rien d’autre trouvé pour cette caméra.",
-  "editor.fill_need_live": "Choisissez d’abord la caméra en direct."
+  "editor.fill_need_live": "Choisissez d’abord la caméra en direct.",
+  "editor.doorbell_open_viewer": "Ouvrir la grande vue quand on sonne",
+  "editor.doorbell_viewer_seconds": "Fermer la grande vue après"
 };
 let It = class {
   constructor(t, i, r) {
@@ -1258,7 +1260,11 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.fill_hint": "Sucht die Aufnahme-, Schnappschuss-, Klingel- und Bewegungs-Entitäten der Live-Kamera und trägt sie ein. Jede lässt sich danach ändern.",
   "editor.fill_done": "Eingetragen: {list}.",
   "editor.fill_none": "Für diese Kamera nichts weiter gefunden.",
-  "editor.fill_need_live": "Zuerst die Live-Kamera wählen."
+  "editor.fill_need_live": "Zuerst die Live-Kamera wählen.",
+  "editor.doorbell_open_viewer": "Beim Klingeln die große Ansicht öffnen",
+  "editor.helper_doorbell_open_viewer": "Auf Bildschirmen mit dieser Karte öffnet ein Klingeln die große Ansicht in Live, mit Sprech- und Türtaste. Für andere Bildschirme und Telefone ein Popup von Easy Alerts & Popups nutzen (siehe README).",
+  "editor.doorbell_viewer_seconds": "Große Ansicht schließen nach",
+  "editor.helper_doorbell_viewer_seconds": "0 lässt sie offen. Sie bleibt offen, solange du sie berührst, sprichst oder die Tür bedienst."
 }, Ui = {
   "common.camera": "Camera",
   "common.close": "Close",
@@ -1630,7 +1636,11 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.fill_hint": "Finds the recording, snapshot, doorbell and motion entities that belong to the Live camera and fills them in. You can change any of them afterwards.",
   "editor.fill_done": "Filled in: {list}.",
   "editor.fill_none": "Nothing else found for this camera.",
-  "editor.fill_need_live": "Choose the Live camera first."
+  "editor.fill_need_live": "Choose the Live camera first.",
+  "editor.doorbell_open_viewer": "Open the larger view when the doorbell rings",
+  "editor.helper_doorbell_open_viewer": "On screens showing this card, a ring opens the larger view in Live, with Talk and the door button. For other screens and phones, use an Easy Alerts & Popups popup (see the README).",
+  "editor.doorbell_viewer_seconds": "Close the larger view after",
+  "editor.helper_doorbell_viewer_seconds": "0 keeps it open. It stays open while you touch it, talk or use the door."
 }, vt = {
   de: Vi,
   en: Ui,
@@ -2314,6 +2324,8 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   snapshot_source: "auto",
   snapshot_capture: "server",
   snapshot_destination: "home_assistant",
+  doorbell_open_viewer: !1,
+  doorbell_viewer_seconds: 60,
   snapshot_in_recording: !1,
   snapshot_directory: _r,
   snapshot_popover: !1,
@@ -2456,6 +2468,8 @@ function Me(e) {
     talk_mode: e.talk_mode ?? w.talk_mode,
     talkback_provider: e.talkback_provider ?? w.talkback_provider,
     doorbell_entity: e.doorbell_entity || void 0,
+    doorbell_open_viewer: e.doorbell_open_viewer ?? w.doorbell_open_viewer,
+    doorbell_viewer_seconds: e.doorbell_viewer_seconds ?? w.doorbell_viewer_seconds,
     motion_entity: e.motion_entity || void 0,
     door_entity: e.door_entity || void 0,
     door_contact_entity: e.door_contact_entity || void 0,
@@ -8039,7 +8053,9 @@ function Nn(e, t) {
               ]
             }
           }
-        }
+        },
+        ...t.doorbell_entity ? [{ name: "doorbell_open_viewer", selector: { boolean: {} } }] : [],
+        ...t.doorbell_entity && t.doorbell_open_viewer ? [{ name: "doorbell_viewer_seconds", selector: { number: { min: 0, max: 600, step: 5, mode: "box", unit_of_measurement: "s" } } }] : []
       ]
     },
     {
@@ -8117,6 +8133,8 @@ const qn = {
   talk_mode: "editor.talk_mode",
   talkback_provider: "editor.talkback_provider",
   snapshot_destination: "editor.snapshot_destination",
+  doorbell_open_viewer: "editor.doorbell_open_viewer",
+  doorbell_viewer_seconds: "editor.doorbell_viewer_seconds",
   snapshot_in_recording: "editor.snapshot_in_recording",
   doorbell_entity: "editor.doorbell_entity",
   motion_entity: "editor.motion_entity",
@@ -8196,6 +8214,8 @@ const qn = {
   two_way_audio: "editor.helper_two_way_audio",
   talkback_provider: "editor.helper_talkback_provider",
   snapshot_destination: "editor.helper_snapshot_destination",
+  doorbell_open_viewer: "editor.helper_doorbell_open_viewer",
+  doorbell_viewer_seconds: "editor.helper_doorbell_viewer_seconds",
   snapshot_in_recording: "editor.helper_snapshot_in_recording",
   doorbell_entity: "editor.helper_doorbell_entity",
   door_entity: "editor.helper_door_entity",
@@ -11769,4 +11789,106 @@ function ersFillFromCamera(hass, cfg) {
       </div>
     `;
   };
+})();
+
+/* ===== Easy Ring Styler: doorbell popups ===== */
+/* 1. A copy of this card shown in a popup (Easy Alerts & Popups, or a Home Assistant
+   dialog) takes over the camera's inline Live stream from a dashboard card on the
+   same screen - only one inline viewer may stream a camera at a time. When the popup
+   closes, the dashboard card resumes.
+   2. doorbell_open_viewer: on screens showing this card, a ring opens the larger
+   viewer in Live, and closes it after doorbell_viewer_seconds unless someone is using
+   it. Never from a card inside a popup, and not while an Easy Alerts popup is open. */
+
+function ersInPopup(el) {
+  for (let n = el, hops = 0; n && hops < 300; hops++) {
+    if (n.id === "eac-popup-root" || /^(ha-dialog|ha-md-dialog|ha-adaptive-dialog|browser-mod-popup)$/.test(n.localName || "")) return !0;
+    n = n.parentNode || n.host || null;
+  }
+  return !1;
+}
+const ersPausedLive = /* @__PURE__ */ new Map();
+const ersAutoOpened = /* @__PURE__ */ new Map();
+
+(() => {
+  const D = customElements.get("easy-ring-styler-dialog");
+  const Card = customElements.get("easy-ring-styler-card");
+  if (!D || !Card || D.prototype.__ersPopupPatched) return;
+
+  const origClaim = D.prototype.claimInlineLive;
+  D.prototype.claimInlineLive = function (force = !1) {
+    const id = this.config?.live_entity, holder = id && de.get(id);
+    if (!force && this.inline && holder && holder !== this && ersInPopup(this) && !ersInPopup(holder)) {
+      (ersPausedLive.get(id) || ersPausedLive.set(id, []).get(id)).push(holder);
+      this.__ersTookLive = id;
+      return origClaim.call(this, !0);
+    }
+    return origClaim.call(this, force);
+  };
+  const origClose = D.prototype.finishClose;
+  D.prototype.finishClose = function (...args) {
+    const id = this.__ersTookLive;
+    this.__ersTookLive = void 0;
+    const r = origClose.apply(this, args);
+    if (id) setTimeout(() => {
+      if (de.get(id)) return;
+      const list = ersPausedLive.get(id) || [];
+      ersPausedLive.delete(id);
+      for (let k = list.length - 1; k >= 0; k--) {
+        const v = list[k];
+        if (v.isConnected && v.open && v.inline && v.mode === "live" && v.mediaStatus === "awaiting-resume") {
+          v.resumeLive();
+          break;
+        }
+      }
+    }, 0);
+    return r;
+  };
+
+  function popupOpen() {
+    const r = document.getElementById("eac-popup-root");
+    return !!(r && r.isConnected && r.hasAttribute("open"));
+  }
+  function autoClose(token, secs) {
+    if (!(secs > 0)) return;
+    setTimeout(function check() {
+      const v = ne;
+      if (!v || v.__ersAutoToken !== token || !v.open || v.inline || v.minimized) return;
+      if (v.talkbackTalking || ["holding", "working"].includes(v.doorActionStatus)) return void setTimeout(check, 5e3);
+      v.close();
+    }, secs * 1e3);
+  }
+  function autoOpen(card) {
+    const cfg = card.config, ring = cfg.doorbell_entity;
+    if (card.preview || card.isInCardPicker() || !card.isConnected || document.visibilityState === "hidden" || ersInPopup(card) || popupOpen()) return;
+    if (ne?.open && !ne.inline) return; // a larger view is already open
+    const now = Date.now();
+    if (now - (ersAutoOpened.get(ring) || 0) < 5e3) return; // another card for this doorbell just did
+    ersAutoOpened.set(ring, now);
+    const until = card.lastRingAlertAt + ue, token = now;
+    if (cfg.dashboard_behavior === "interactive") {
+      const d = card.renderRoot.querySelector("easy-ring-styler-dialog[inline]");
+      if (!d) return;
+      d.stopInline(), card.inlinePausedForViewer = !0, $e(d, { config: cfg, mode: "live", opener: d, ringingUntil: until });
+    } else card.openViewer();
+    // Tag the viewer once Home Assistant has shown it; any touch or key keeps it open.
+    setTimeout(() => {
+      const v = ne;
+      if (!v?.open || v.inline) return;
+      v.__ersAutoToken = token;
+      const keep = () => v.__ersAutoToken === token && (v.__ersAutoToken = 0);
+      v.addEventListener("pointerdown", keep, { once: !0 }), v.addEventListener("keydown", keep, { once: !0 });
+      autoClose(token, Number(cfg.doorbell_viewer_seconds));
+    }, 400);
+  }
+
+  const origDetect = Card.prototype.detectDoorbellEvent;
+  Card.prototype.detectDoorbellEvent = function (previous) {
+    const id = this.config?.doorbell_entity;
+    const rang = !!(id && this.hass && this.config.doorbell_open_viewer && ti(id, previous?.states[id], this.hass.states[id]));
+    origDetect?.call(this, previous);
+    rang && autoOpen(this);
+  };
+
+  D.prototype.__ersPopupPatched = !0;
 })();

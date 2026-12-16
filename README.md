@@ -150,6 +150,38 @@ If a Ring-MQTT snapshot camera is in **interval** mode, its on-demand refresh ma
 - Either raises one alert for **twelve seconds**: a coloured pill on the still card, a badge in the viewer, and the tap-opens-Live override.
 - **A ding always wins.** Motion never replaces an active ding alert, and a ding arriving during motion takes over immediately.
 
+## Doorbell popups
+
+There are two ways to bring the camera up when someone rings.
+
+**On a screen that already shows the card** (a wall tablet on the doorbell dashboard): turn on **Open the larger view when the doorbell rings** in the Alerts panel. A ring opens the larger view in Live, with Talk and the door button. It closes after **Close the larger view after** seconds (0 keeps it open), and stays open while you touch it, talk or use the door. It needs a **Doorbell** entity.
+
+**On every open screen and phone**, whatever page it's on: use [Easy Alerts & Popups](https://github.com/Ltek/easy-alert-popups), which shows any card as a popup. Show this card in it with `dashboard_start: live`:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.front_door_ding   # or your event.*_ding
+    to: "on"
+actions:
+  - action: easy_alerts.show
+    data:
+      id: doorbell
+      title: Someone is at the front door
+      duration: 60
+      card:
+        type: custom:easy-ring-styler-card
+        recording_entity: camera.front_door_last_recording
+        live_entity: camera.front_door_live_view
+        two_way_audio: true
+        dashboard_behavior: interactive
+        dashboard_start: live
+```
+
+Or save it once on the Easy Alerts page (**Popups → New popup**, name `doorbell`, cards: the card above) and use `popup: doorbell` in the action. Add `users:` or `devices:` to limit who gets it, and `easy_alerts.close` with `id: doorbell` to close it everywhere.
+
+Only one card can stream a camera's Live at a time. The popup takes the stream over from a dashboard card on the same screen, and the dashboard card resumes when the popup closes. A card inside a popup never opens the larger view itself, and **Open the larger view…** waits while an Easy Alerts popup is open, so a screen doesn't get both. If you use both, the popup is the one you see.
+
 ## Notes & limitations
 
 - **`camera.snapshot` can't produce a live Ring frame.** Both Ring paths return a stored still. On-screen capture is the only route to a current image, and only while Live is playing.

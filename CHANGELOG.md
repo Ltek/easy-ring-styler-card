@@ -1,5 +1,14 @@
 # Changelog
 
+## v2026.12.16.49
+
+### Added
+- **Open the larger view when the doorbell rings** (Alerts panel, needs a Doorbell entity). On screens showing the card, a ring opens the larger view in Live with Talk and the door button. **Close the larger view after** (default 60 s, 0 = stay open) closes it, unless someone is touching it, talking or using the door.
+- **README: doorbell popups with Easy Alerts & Popups**, for every screen and phone, with an example automation.
+
+### Fixed
+- **A copy of the card in a popup gets the Live stream.** Only one card may stream a camera at a time, so a popup (Easy Alerts, or a Home Assistant dialog) used to show *Resume live* while a dashboard card on the same screen was streaming. The popup now takes the stream over, and the dashboard card resumes when the popup closes.
+
 ## v2026.12.15.48
 
 Ports from ring-view 0.17.0 beta.4, beta.8 and beta.9, plus one new editor helper.
