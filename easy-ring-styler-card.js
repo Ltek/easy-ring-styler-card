@@ -1,11 +1,11 @@
-// Version: v2026.12.16.49
+// Version: v2026.12.17.50
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.16.49
+ * Build:  2026.12.17.50
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.16.49";
+const RV_BUILD = "2026.12.17.50";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -11891,4 +11891,141 @@ const ersAutoOpened = /* @__PURE__ */ new Map();
   };
 
   D.prototype.__ersPopupPatched = !0;
+})();
+
+/* ===== Easy Ring Styler: Live recovers on its own (wall panels) ===== */
+/* Three ways Live used to stay stuck until someone tapped Retry or reloaded:
+   1. Frozen picture. With a screensaver drawn over the page, the page never counts
+      as hidden, so Live keeps running. When the camera ends the session, the video
+      stops on its last frame and the card still believes it is playing. A watchdog
+      checks that frames keep arriving and reconnects when they stop.
+   2. Waking before Home Assistant does. Starting Live while the app is still
+      reconnecting fails. Now it waits for the connection, then starts.
+   3. Errors that never retry. After "Live failed", or the camera being unavailable
+      for a moment (an integration reload, a restart), Live retries by itself while
+      the card is on screen: as soon as the camera is back, then after 10, 30, 60 and
+      every 120 seconds.
+   Nothing here runs while the card is hidden, in picture-in-picture or while
+   someone is talking. */
+
+const ERS_STALL_MS = 20e3, ERS_WAKE_STALL_MS = 8e3, ERS_TICK_MS = 4e3;
+const ERS_RETRY_MS = [10e3, 3e4, 6e4, 12e4];
+
+function ersFrameCount(v) {
+  try {
+    const q = v.getVideoPlaybackQuality?.();
+    if (q && q.totalVideoFrames > 0) return q.totalVideoFrames;
+  } catch {
+    // Not supported: fall back to currentTime.
+  }
+  return v.webkitDecodedFrameCount ?? void 0;
+}
+function ersLiveVideo(d) {
+  const n = d.renderRoot?.querySelector?.("easy-ring-styler-native-camera-adapter");
+  return n?.pictureSource?.video ?? d.renderRoot?.querySelector?.("easy-ring-styler-ring-webrtc-player")?.videoElement ?? void 0;
+}
+function ersTrackEnded(v) {
+  const s = v?.srcObject;
+  try {
+    const t = s && typeof s.getVideoTracks == "function" ? s.getVideoTracks() : [];
+    return t.length > 0 && t.every((x) => x.readyState === "ended");
+  } catch {
+    return !1;
+  }
+}
+
+(() => {
+  const D = customElements.get("easy-ring-styler-dialog");
+  if (!D || D.prototype.__ersLiveRecovery) return;
+  const P = D.prototype;
+
+  // 2. Never start Live into a dead connection: wait for it, then start.
+  const origStart = P.startMedia;
+  P.startMedia = function () {
+    if (this.open && !this.suspended && this.mode === "live" && this.hass?.connection?.connected === !1 && !y(this.activeEntity())) {
+      this.prepareAutomaticLiveResume();
+      return;
+    }
+    return origStart.call(this);
+  };
+
+  P.ersOnScreen = function () {
+    return !!(this.open && this.isConnected && document.visibilityState !== "hidden" && !this.minimized && (!this.inline || this.inlineActive && this.inlineStarted));
+  };
+  P.ersRestartLive = function (why) {
+    const now = Date.now(), log = (this.__ersRestarts || []).filter((t) => now - t < 3e5);
+    // Give up after 3 restarts in 5 minutes; the error retry below takes over from there.
+    if (log.length >= 3) return void this.failMedia();
+    log.push(now), this.__ersRestarts = log;
+    console.info("[easy-ring-styler] reconnecting Live: " + why);
+    this.__ersStall = void 0, this.clearAutomaticLiveRecovery(), this.resetMediaAttempt(), this.scheduleLiveReconnect(500);
+  };
+
+  P.ersTick = function () {
+    if (!this.open || !this.isConnected) return this.ersStopRecovery();
+    const now = Date.now();
+    if (this.mode !== "live" || !this.ersOnScreen() || this.pip?.active) return void (this.__ersStall = void 0);
+    const st = this.mediaStatus;
+    if (st === "ready") {
+      this.__ersRetry = 0;
+      if (this.talkbackTalking) return void (this.__ersStall = void 0);
+      const v = ersLiveVideo(this);
+      if (!v || v.paused) return void (this.__ersStall = void 0);
+      if (ersTrackEnded(v)) return this.ersRestartLive("the stream ended");
+      const frames = ersFrameCount(v), time = v.currentTime, s = this.__ersStall;
+      if (!s || s.video !== v || frames !== void 0 && frames !== s.frames || frames === void 0 && time !== s.time)
+        return void (this.__ersStall = { video: v, frames, time, since: now });
+      const limit = now - (this.__ersWokeAt || 0) < 3e4 ? ERS_WAKE_STALL_MS : ERS_STALL_MS;
+      if (now - s.since >= limit) this.ersRestartLive("no new frames for " + Math.round((now - s.since) / 1e3) + " s");
+      return;
+    }
+    this.__ersStall = void 0;
+    // 3. Retry errors by themselves while on screen and connected.
+    if (st !== "error" || this.hass?.connection?.connected === !1 || y(this.activeEntity())) return;
+    const wasUnavailable = this.__ersUnavailable;
+    this.__ersUnavailable = !1;
+    const n = this.__ersRetry || 0, due = (this.__ersErrorAt ||= now) + (wasUnavailable ? 0 : ERS_RETRY_MS[Math.min(n, ERS_RETRY_MS.length - 1)]);
+    if (now < due) return;
+    this.__ersRetry = n + 1, this.__ersErrorAt = void 0, this.__ersRestarts = [];
+    console.info("[easy-ring-styler] retrying Live" + (wasUnavailable ? ": the camera is available again" : ""));
+    this.retry();
+  };
+  P.ersStartRecovery = function () {
+    if (this.__ersTimer) return;
+    this.__ersTimer = setInterval(() => this.ersTick(), ERS_TICK_MS);
+    this.__ersWake = () => {
+      if (document.visibilityState === "hidden") return;
+      this.__ersWokeAt = Date.now(), this.__ersStall = void 0;
+      setTimeout(() => this.ersTick(), 1e3);
+    };
+    document.addEventListener("visibilitychange", this.__ersWake), window.addEventListener("pageshow", this.__ersWake), window.addEventListener("focus", this.__ersWake);
+  };
+  P.ersStopRecovery = function () {
+    clearInterval(this.__ersTimer), this.__ersTimer = void 0;
+    this.__ersWake && (document.removeEventListener("visibilitychange", this.__ersWake), window.removeEventListener("pageshow", this.__ersWake), window.removeEventListener("focus", this.__ersWake));
+    this.__ersWake = void 0, this.__ersStall = void 0;
+  };
+
+  const origUpdated = P.updated;
+  P.updated = function (changed) {
+    origUpdated?.call(this, changed);
+    this.open ? P.ersStartRecovery.call(this) : P.ersStopRecovery.call(this);
+    if (this.mediaStatus === "error") {
+      this.__ersErrorAt ||= Date.now();
+      y(this.activeEntity()) && (this.__ersUnavailable = !0);
+    } else this.__ersErrorAt = void 0;
+  };
+  // A camera coming back must reach the viewer even though the redraw filter skips it.
+  const origShould = P.shouldUpdate;
+  P.shouldUpdate = function (changed) {
+    if (this.__ersUnavailable && changed.has("hass") && this.open && !y(this.activeEntity())) return queueMicrotask(() => this.ersTick()), !0;
+    return origShould ? origShould.call(this, changed) : !0;
+  };
+  const origDisc = P.disconnectedCallback;
+  P.disconnectedCallback = function () {
+    this.ersStopRecovery();
+    return origDisc?.call(this);
+  };
+
+  P.__ersLiveRecovery = !0;
 })();

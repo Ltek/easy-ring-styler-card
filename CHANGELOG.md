@@ -1,5 +1,14 @@
 # Changelog
 
+## v2026.12.17.50
+
+### Fixed
+- **Live no longer stays stuck after a wall panel wakes.** Three causes, each now recovered without a tap or a reload:
+  - **Frozen picture.** With a screensaver drawn over the page, the page never counts as hidden, so Live keeps running; when the camera ends the session the video stops on its last frame. The card now checks that frames keep arriving and reconnects after 20 seconds without one (8 seconds just after the screen wakes), or at once if the stream ends.
+  - **Waking before Home Assistant does.** Live started while the app was still reconnecting and failed. It now waits for the connection, then starts.
+  - **Errors that never retried.** After *Live failed*, Live retries by itself while the card is on screen (after 10 s, 30 s, 60 s, then every 2 minutes), and immediately when the camera becomes available again (an integration reload, a restart).
+- It never interrupts a paused video, picture-in-picture or Talk, and does nothing while the card is hidden. After three reconnects in five minutes it shows the error and falls back to the slower retry.
+
 ## v2026.12.16.49
 
 ### Added
