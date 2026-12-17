@@ -1,5 +1,10 @@
 # Changelog
 
+## v2026.12.17.51
+
+### Added
+- **Pause Live while** (Live camera panel), for wall panels. Pick the tablet's screensaver or screen entity. While the screensaver is on, or the screen is off, the card stops Live (and the still image's refresh) and keeps the still image; when it ends, Live starts again by itself, with no tap. A doorbell ring still starts Live, until its alert ends. **Paused when the entity is**: *Automatic* (on for an entity whose id contains `screensaver`, off otherwise), *On* or *Off*. Unknown or unavailable states never pause.
+
 ## v2026.12.17.50
 
 ### Fixed

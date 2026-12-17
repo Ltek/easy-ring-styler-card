@@ -1,11 +1,11 @@
-// Version: v2026.12.17.50
+// Version: v2026.12.17.51
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.17.50
+ * Build:  2026.12.17.51
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.17.50";
+const RV_BUILD = "2026.12.17.51";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -273,7 +273,12 @@ const ersFr = {
   "editor.fill_none": "Rien d’autre trouvé pour cette caméra.",
   "editor.fill_need_live": "Choisissez d’abord la caméra en direct.",
   "editor.doorbell_open_viewer": "Ouvrir la grande vue quand on sonne",
-  "editor.doorbell_viewer_seconds": "Fermer la grande vue après"
+  "editor.doorbell_viewer_seconds": "Fermer la grande vue après",
+  "editor.live_pause_entity": "Mettre le direct en pause pendant",
+  "editor.live_pause_when": "En pause quand l’entité est",
+  "editor.live_pause_auto": "Automatique",
+  "editor.live_pause_on": "Activée",
+  "editor.live_pause_off": "Désactivée"
 };
 let It = class {
   constructor(t, i, r) {
@@ -1264,7 +1269,14 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.doorbell_open_viewer": "Beim Klingeln die große Ansicht öffnen",
   "editor.helper_doorbell_open_viewer": "Auf Bildschirmen mit dieser Karte öffnet ein Klingeln die große Ansicht in Live, mit Sprech- und Türtaste. Für andere Bildschirme und Telefone ein Popup von Easy Alerts & Popups nutzen (siehe README).",
   "editor.doorbell_viewer_seconds": "Große Ansicht schließen nach",
-  "editor.helper_doorbell_viewer_seconds": "0 lässt sie offen. Sie bleibt offen, solange du sie berührst, sprichst oder die Tür bedienst."
+  "editor.helper_doorbell_viewer_seconds": "0 lässt sie offen. Sie bleibt offen, solange du sie berührst, sprichst oder die Tür bedienst.",
+  "editor.live_pause_entity": "Live pausieren während",
+  "editor.helper_live_pause_entity": "Für Wandtablets: die Bildschirmschoner- oder Bildschirm-Entität des Tablets. Solange der Bildschirmschoner läuft (oder der Bildschirm aus ist), stoppt die Karte Live und zeigt das Standbild; danach startet Live von selbst. Ein Klingeln startet Live trotzdem.",
+  "editor.live_pause_when": "Pausiert, wenn die Entität ist",
+  "editor.helper_live_pause_when": "Automatisch: an bei einer Bildschirmschoner-Entität (ID enthält \"screensaver\"), sonst aus (Bildschirm oder Beleuchtung).",
+  "editor.live_pause_auto": "Automatisch",
+  "editor.live_pause_on": "An",
+  "editor.live_pause_off": "Aus"
 }, Ui = {
   "common.camera": "Camera",
   "common.close": "Close",
@@ -1640,7 +1652,14 @@ const Ii = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role=
   "editor.doorbell_open_viewer": "Open the larger view when the doorbell rings",
   "editor.helper_doorbell_open_viewer": "On screens showing this card, a ring opens the larger view in Live, with Talk and the door button. For other screens and phones, use an Easy Alerts & Popups popup (see the README).",
   "editor.doorbell_viewer_seconds": "Close the larger view after",
-  "editor.helper_doorbell_viewer_seconds": "0 keeps it open. It stays open while you touch it, talk or use the door."
+  "editor.helper_doorbell_viewer_seconds": "0 keeps it open. It stays open while you touch it, talk or use the door.",
+  "editor.live_pause_entity": "Pause Live while",
+  "editor.helper_live_pause_entity": "For wall panels: the tablet's screensaver or screen entity. While it shows the screensaver is on (or the screen is off), the card stops Live and keeps the still image; Live starts again by itself when it ends. A doorbell ring still starts Live.",
+  "editor.live_pause_when": "Paused when the entity is",
+  "editor.helper_live_pause_when": "Automatic: on for a screensaver entity (its id contains \"screensaver\"), off for anything else (a screen or backlight).",
+  "editor.live_pause_auto": "Automatic",
+  "editor.live_pause_on": "On",
+  "editor.live_pause_off": "Off"
 }, vt = {
   de: Vi,
   en: Ui,
@@ -2325,6 +2344,7 @@ const Ge = "custom:easy-ring-styler-card", Ce = "easy-ring-styler-card", xr = "E
   snapshot_capture: "server",
   snapshot_destination: "home_assistant",
   doorbell_open_viewer: !1,
+  live_pause_when: "auto",
   doorbell_viewer_seconds: 60,
   snapshot_in_recording: !1,
   snapshot_directory: _r,
@@ -2431,6 +2451,8 @@ function Nr(e) {
     throw new Error(s(void 0, "config.doorbell_entity"));
   if (e.door_entity !== void 0 && e.door_entity !== "" && (typeof e.door_entity != "string" || !e.door_entity.startsWith("lock.")))
     throw new Error(s(void 0, "config.door_entity"));
+  if (e.live_pause_when !== void 0 && !["auto", "on", "off"].includes(e.live_pause_when))
+    throw new Error("live_pause_when must be auto, on or off.");
   if (e.snapshot_destination !== void 0 && !["home_assistant", "download", "both"].includes(e.snapshot_destination))
     throw new Error("snapshot_destination must be home_assistant, download or both.");
   if (e.talkback_provider !== void 0 && !["auto", "home_assistant", "ring_view"].includes(e.talkback_provider))
@@ -2469,6 +2491,8 @@ function Me(e) {
     talkback_provider: e.talkback_provider ?? w.talkback_provider,
     doorbell_entity: e.doorbell_entity || void 0,
     doorbell_open_viewer: e.doorbell_open_viewer ?? w.doorbell_open_viewer,
+    live_pause_entity: e.live_pause_entity || void 0,
+    live_pause_when: e.live_pause_when ?? w.live_pause_when,
     doorbell_viewer_seconds: e.doorbell_viewer_seconds ?? w.doorbell_viewer_seconds,
     motion_entity: e.motion_entity || void 0,
     door_entity: e.door_entity || void 0,
@@ -5682,6 +5706,17 @@ function ersDoorOwner(e) {
 function ersDoorPending(e, t) {
   return !!(e && t && ersPendingDoors.get(ersDoorOwner(e))?.has(t));
 }
+/* Pause Live while a wall panel's screensaver is up (or its screen is off). The
+   kiosk app draws the screensaver over the page, so the browser can't tell. A
+   ring still starts Live. Unknown or unavailable states never pause. */
+function ersLivePaused(e) {
+  const t = e?.config, i = t?.live_pause_entity;
+  if (!i || e.preview || e.ringAlertVisible) return !1;
+  const r = e.hass?.states?.[i]?.state;
+  if (r !== "on" && r !== "off") return !1;
+  const n = t.live_pause_when === "on" || t.live_pause_when === "off" ? t.live_pause_when : /screen_?saver/i.test(i) ? "on" : "off";
+  return r === n;
+}
 function mn(e, t, i) {
   return e.startsWith("binary_sensor.") ? t.state !== "on" ? !1 : Ue(He(t), i) : e.startsWith("event.") && ersDoorbellEventType(t.attributes.event_type, t.attributes.device_class) && Ue(T(t.state), i);
 }
@@ -7474,7 +7509,7 @@ let $ = class extends M {
   }
   updatePreviewVisibility() {
     if (this.isInCardPicker()) return;
-    const e = this.previewIntersecting && document.visibilityState !== "hidden";
+    const e = this.previewIntersecting && document.visibilityState !== "hidden" && !ersLivePaused(this);
     if (e !== this.previewVisible) {
       if (this.previewVisible = e, this.config?.dashboard_behavior === "interactive" && !this.preview) {
         this.stopPreviewRefreshTimer(), this.renderRoot.querySelector("easy-ring-styler-dialog[inline]")?.setInlineVisible(e);
@@ -7920,6 +7955,16 @@ function Nn(e, t) {
         ...t.dashboard_behavior === "interactive"
           ? [{ name: "dashboard_live_muted", selector: { boolean: {} } }]
           : [],
+        { name: "live_pause_entity", selector: { entity: { domain: ["binary_sensor", "switch", "input_boolean", "light", "sensor"] } } },
+        ...t.live_pause_entity ? [{
+          name: "live_pause_when",
+          required: !0,
+          selector: { select: { mode: "dropdown", options: [
+            { value: "auto", label: s(e, "editor.live_pause_auto") },
+            { value: "on", label: s(e, "editor.live_pause_on") },
+            { value: "off", label: s(e, "editor.live_pause_off") }
+          ] } }
+        }] : [],
         { name: "two_way_audio", selector: { boolean: {} } },
         ...t.two_way_audio ? [{
           name: "talk_mode",
@@ -8122,6 +8167,8 @@ const qn = {
   center_tap_open_large: "editor.center_tap_open_large",
   dashboard_recording_muted: "editor.dashboard_recording_muted",
   dashboard_live_muted: "editor.dashboard_live_muted",
+  live_pause_entity: "editor.live_pause_entity",
+  live_pause_when: "editor.live_pause_when",
   viewer_behavior: "editor.viewer_behavior",
   default_mode: "editor.default_mode",
   remember_last_mode: "editor.remember_last_mode",
@@ -8206,6 +8253,8 @@ const qn = {
   dashboard_start: "editor.helper_dashboard_start",
   dashboard_recording_muted: "editor.helper_dashboard_recording_muted",
   dashboard_live_muted: "editor.helper_dashboard_live_muted",
+  live_pause_entity: "editor.helper_live_pause_entity",
+  live_pause_when: "editor.helper_live_pause_when",
   default_mode: "editor.helper_default_mode",
   remember_last_mode: "editor.helper_remember_last_mode",
   autoplay_recording: "editor.helper_autoplay_recording",
@@ -12028,4 +12077,28 @@ function ersTrackEnded(v) {
   };
 
   P.__ersLiveRecovery = !0;
+})();
+
+/* ===== Easy Ring Styler: Pause Live while (screensaver) ===== */
+/* updatePreviewVisibility() now counts a paused screen as not visible, which stops
+   the inline Live stream (or the still image's refresh) and starts it again, with
+   no tap, when the screensaver ends. These hooks re-check it when the entity or the
+   ring alert changes, since neither normally redraws the card. */
+(() => {
+  const Card = customElements.get("easy-ring-styler-card");
+  if (!Card || Card.prototype.__ersPausePatched) return;
+  const recheck = (card) => queueMicrotask(() => card.isConnected && card.updatePreviewVisibility());
+  const origShould = Card.prototype.shouldUpdate;
+  Card.prototype.shouldUpdate = function (changed) {
+    const id = this.config?.live_pause_entity, prev = changed.get?.("hass");
+    if (id && changed.has("hass") && prev?.states?.[id] !== this.hass?.states?.[id]) recheck(this);
+    return origShould ? origShould.call(this, changed) : !0;
+  };
+  const origRing = Card.prototype.updateRingAlert;
+  Card.prototype.updateRingAlert = function (...args) {
+    const was = this.ringAlertVisible, r = origRing.apply(this, args);
+    this.config?.live_pause_entity && was !== this.ringAlertVisible && recheck(this);
+    return r;
+  };
+  Card.prototype.__ersPausePatched = !0;
 })();
