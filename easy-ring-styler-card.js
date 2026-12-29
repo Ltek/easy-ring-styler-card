@@ -1,11 +1,11 @@
-// Version: v2026.12.17.51
+// Version: v2026.12.29.52
 /*!
  * Easy Ring Styler Card - a Ring camera card with an arrangeable control layout.
- * Build:  2026.12.17.51
+ * Build:  2026.12.29.52
  * Base:   easy-ring-styler 0.12.2 (github.com/thomasgregg/easy-ring-styler), forked
  * Repo:   github.com/Ltek/easy-ring-styler-card
  */
-const RV_BUILD = "2026.12.17.51";
+const RV_BUILD = "2026.12.29.52";
 console.info(
   "%c Easy Ring Styler Card %c " + RV_BUILD + " ",
   "background:#c62828;color:#fff;font-weight:600;border-radius:3px 0 0 3px",
@@ -5073,6 +5073,9 @@ D([
   _({ attribute: !1 })
 ], E.prototype, "connection", 2);
 D([
+  _({ attribute: !1 })
+], E.prototype, "appBridge", 2);
+D([
   g()
 ], E.prototype, "streamGeneration", 2);
 D([
@@ -5716,6 +5719,44 @@ function ersLivePaused(e) {
   if (r !== "on" && r !== "off") return !1;
   const n = t.live_pause_when === "on" || t.live_pause_when === "off" ? t.live_pause_when : /screen_?saver/i.test(i) ? "on" : "off";
   return r === n;
+}
+/* Keep the picture on screen while the next one loads (ring-view 0.18 beta.19).
+   Returns the URL the <img> should show: the last loaded one until a new URL has
+   finished loading in the background, then the new one. A missing URL (no token
+   yet, e.g. while Home Assistant reconnects) keeps the last picture instead of
+   blanking it. A different camera starts fresh. The preload is in this document, so
+   the visible image reuses it rather than fetching it again. */
+function ersSteadySrc(host, slot, key, url) {
+  const all = host.__ersSteady || (host.__ersSteady = {});
+  let s = all[slot];
+  if (!s || s.key !== key) s = all[slot] = { key, shown: url || "", want: url || "" };
+  if (!url || url === s.shown) return s.shown;
+  if (!s.shown) return s.shown = s.want = url;
+  if (s.want !== url) {
+    s.want = url;
+    const img = new Image(), done = () => {
+      clearTimeout(timer);
+      // Named, so the card's redraw filter lets it through.
+      if (all[slot] === s && s.want === url) s.shown = url, host.requestUpdate?.("__ersSteady", null);
+    }, timer = setTimeout(done, 1e4);
+    img.onload = img.onerror = done;
+    img.src = url;
+  }
+  return s.shown;
+}
+/* Draw the current video frame; wait for the next one if it is still blank
+   (ring-view 0.18 beta.21). Some decoders report a size before drawing anything,
+   which gives a transparent frame. A canvas the browser won't let us read throws
+   SecurityError, which callers report as blocked. */
+async function ersDrawFrame(video, canvas) {
+  const ctx = canvas.getContext("2d");
+  for (let i = 0; i < 4; i++) {
+    canvas.width = video.videoWidth, canvas.height = video.videoHeight;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    if (ctx.getImageData(0, 0, 1, 1).data[3] && ctx.getImageData(canvas.width >> 1, canvas.height >> 1, 1, 1).data[3]) return canvas;
+    await new Promise((r) => typeof video.requestVideoFrameCallback == "function" ? video.requestVideoFrameCallback(() => r()) : setTimeout(r, 120));
+  }
+  throw new Error("No frame yet");
 }
 function mn(e, t, i) {
   return e.startsWith("binary_sensor.") ? t.state !== "on" ? !1 : Ue(He(t), i) : e.startsWith("event.") && ersDoorbellEventType(t.attributes.event_type, t.attributes.device_class) && Ue(T(t.state), i);
@@ -6490,7 +6531,7 @@ let f = class extends M {
         <img
           class="poster"
           data-entity-id=${o}
-          src=${d || l}
+          src=${ersSteadySrc(this, "poster", o, d) || l}
           alt=""
           aria-hidden="true"
           @load=${this.handlePosterLoad}
@@ -6535,6 +6576,7 @@ let f = class extends M {
                         class=${this.mediaStatus === "pending" ? "pending" : ""}
                         .stateObj=${e}
                         .connection=${this.hass?.connection}
+                        .appBridge=${ersCompanionBridge(this.hass?.auth?.external)}
                         .nativeTalkback=${this.mode === "live" && this.activeTalkback === "home_assistant"}
                         @native-live-resume=${this.handleLiveResumeRequired}
                         @ring-talkback-state=${this.handleTalkbackState}
@@ -7384,7 +7426,7 @@ let $ = class extends M {
           ${!a && !this.previewFailed ? h`
                 <img
                   data-entity-id=${e}
-                  src=${n ? On : this.lastPoster ?? ""}
+                  src=${n ? On : ersSteadySrc(this, "card", JSON.stringify([e, this.hass?.user?.id]), this.lastPoster ?? "")}
                   alt=${s(this.hass, "card.preview_alt", { name: i })}
                   @load=${this.handlePreviewLoad}
                   @error=${this.handlePreviewError}
@@ -9784,11 +9826,8 @@ function rvSnapshotRouter(dialog, upstream, capture) {
     return null;
   }
 
-  function grabFrame(video) {
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+  async function grabFrame(video) {
+    const canvas = await ersDrawFrame(video, document.createElement("canvas"));
     return new Promise((resolve, reject) => {
       canvas.toBlob(
         (blob) => (blob ? resolve(blob) : reject(new Error("Could not encode the captured frame"))),
@@ -11116,6 +11155,53 @@ function ersRecordingHint(hass, cfg) {
    dashboard change by moving Home Assistant's player under the app root; that
    part is not ported, so leaving the dashboard closes the window. */
 
+/* ---- Talk in the Companion app over local HTTP (0.19.0) ---- */
+/* On a plain http:// address the browser blocks the microphone. The Home Assistant
+   Companion app can open it itself, through the same external_app message Home
+   Assistant's own camera dialog uses: it starts a separate audio-only WebRTC
+   session and returns its ID once connected. */
+function ersCompanionBridge(e) {
+  return !window.isSecureContext && e?.config?.webrtc?.hasCameraMicrophoneStream === !0 && typeof e.sendMessage == "function" && typeof e.fireMessage == "function" ? e : void 0;
+}
+class ErsCompanionMic {
+  constructor(e, t) {
+    this.bridge = e, this.report = t, this.session = void 0, this.cancelled = !1;
+    this.stopped = (i) => {
+      const r = i.detail;
+      this.session && r?.session_id === this.session && this.ended(r.code);
+    };
+  }
+  get state() {
+    return this.session ? "on" : "connecting";
+  }
+  async start(e) {
+    try {
+      const { session_id: t } = await this.bridge.sendMessage({ type: "webrtc/stream/start", payload: { stream_type: "microphone", entity_id: e } });
+      if (!t || typeof t != "string") throw new Error("Missing microphone session");
+      this.session = t;
+    } catch (t) {
+      this.cancelled || this.ended(t?.code);
+      return;
+    }
+    // The app only returns the ID once connected: a hold released meanwhile stops
+    // its late session here, even if the player has gone.
+    if (this.cancelled) return this.stop();
+    window.addEventListener("webrtc-stream-stopped", this.stopped), this.report("on");
+  }
+  ended(e) {
+    this.session = void 0, this.stop(), this.report(e === "interrupted" ? "interrupted" : e === "microphone_denied" ? "denied" : "failed");
+  }
+  stop() {
+    this.cancelled = !0, window.removeEventListener("webrtc-stream-stopped", this.stopped);
+    const e = this.session;
+    if (this.session = void 0, e) try {
+      this.bridge.fireMessage({ type: "webrtc/stream/stop", payload: { session_id: e } });
+    } catch {
+      this.report("failed");
+    }
+  }
+}
+
 /* ---- talkback provider (0.13.0) ---- */
 function ersHasCardTalkback(e, t, i) {
   return i !== "home_assistant" && Ee(e, t);
@@ -11356,7 +11442,7 @@ class ErsPip {
       this.streamType = e.detail?.type, this.notifyVideoChange(), this.nativeTalkback && (this.streamType !== "web_rtc" && this.stopTalking(), this.reportTalkback());
     };
     P.handleMicrophone = function (e) {
-      if (!this.nativeTalkback) return;
+      if (!this.nativeTalkback || this.appBridge) return;
       // The HA WebRTC player that sent this owns the track. A stale toggle against
       // a replacement player could start it, so keep its current state.
       const t = e.composedPath()[0];
@@ -11367,8 +11453,15 @@ class ErsPip {
       return e === "on" || e === "connecting";
     };
     P.talkbackState = function () {
-      const e = this.microphone?.microphoneState;
+      const e = this.appBridge ? this.appMic?.state : this.microphone?.microphoneState;
       let t = this.micError;
+      if (this.appBridge && !this.appMic && t === "talkback.https_required") t = void 0;
+      if (this.appBridge) return t = t || (this.nativeCapability ? this.streamType && this.streamType !== "web_rtc" ? "talkback.webrtc_required" : void 0 : "talkback.native_unavailable"), {
+        ready: !!(this.ready && this.streamType === "web_rtc" && !t && this.connection?.connected !== !1),
+        requesting: e === "connecting",
+        talking: e === "on" && this.holding,
+        reason: t
+      };
       return window.isSecureContext ? this.nativeCapability ? e === "denied" ? t = "talkback.permission_denied" : this.streamType && this.streamType !== "web_rtc" && (t = "talkback.webrtc_required") : t = "talkback.native_unavailable" : t = "talkback.https_required", {
         ready: !!(this.ready && this.streamType === "web_rtc" && !t),
         requesting: e === "connecting",
@@ -11381,6 +11474,18 @@ class ErsPip {
     };
     P.startTalking = function () {
       if (!this.nativeTalkback || !this.isConnected || document.hidden || this.holding || this.micInUse() || !this.talkbackState().ready) return;
+      if (this.appBridge) {
+        if (!this.stateObj || this.appMic) return;
+        this.holding = !0, this.micError = void 0;
+        const mic = new ErsCompanionMic(this.appBridge, (r) => {
+          if (mic !== this.appMic) return;
+          if (r !== "on") this.appMic = void 0, this.holding = !1, this.micError = r === "denied" ? "talkback.permission_denied" : r === "failed" ? "talkback.microphone_busy" : void 0;
+          else if (!this.isConnected || document.hidden || !this.holding) return this.stopTalking();
+          this.reportTalkback();
+        });
+        this.appMic = mic, mic.start(this.stateObj.entity_id), this.reportTalkback();
+        return;
+      }
       const e = this.renderRoot.querySelector(be);
       if (!e?.toggleMicrophone) return;
       this.holding = !0;
@@ -11395,6 +11500,10 @@ class ErsPip {
       this.holding = !1, this.microphone = void 0, this.micError = "talkback.native_unavailable", this.streamGeneration = (this.streamGeneration ?? 0) + 1, this.reportTalkback();
     };
     P.stopTalking = function () {
+      if (this.appMic) {
+        const m = this.appMic;
+        this.appMic = void 0, this.holding = !1, m.stop(), this.reportTalkback?.();
+      }
       if (this.holding = !1, this.releaseGeneration = (this.releaseGeneration ?? 0) + 1, this.micInUse()) {
         const e = this.microphone;
         e.toggleMicrophone().catch(() => {
@@ -11554,10 +11663,8 @@ class ErsPip {
   }
   // Never touch crossOrigin on the playing video: a signed Ring recording can play
   // while the browser forbids reading its pixels, which surfaces as SecurityError.
-  function frameBlob(video) {
-    const c = document.createElement("canvas");
-    c.width = video.videoWidth, c.height = video.videoHeight;
-    c.getContext("2d").drawImage(video, 0, 0);
+  async function frameBlob(video) {
+    const c = await ersDrawFrame(video, document.createElement("canvas"));
     return new Promise((res, rej) => {
       try {
         c.toBlob((b) => b && b.size ? res(b) : rej(new Error("Frame encoding failed")), "image/jpeg", 0.95);

@@ -1,5 +1,16 @@
 # Changelog
 
+## v2026.12.29.52
+
+Ports from ring-view 0.18.0 and 0.19.0.
+
+### Added
+- **Talk in the Companion app over local HTTP.** On a plain `http://` address the browser blocks the microphone; the Home Assistant Companion app can open it itself, as Home Assistant's own camera dialog does. The card now uses that when the app supports it and the Live camera has native two-way audio (**Talkback provider** on *Automatic* or *Home Assistant*). Releasing Talk while it is still connecting stops the session as soon as the app reports it. Other browsers, kiosk WebViews and the card's own player still need HTTPS.
+
+### Fixed
+- **No black flash on still images.** The card and the larger view keep the current picture until the next one has loaded, and keep it while Home Assistant reconnects (before, the picture went blank until the camera's new token arrived). Switching to a different camera clears it straight away.
+- **No blank snapshots.** If the browser reports a video frame before it has drawn it, *Grab the frame on screen* and recording snapshots wait for the next frame instead of saving an empty image.
+
 ## v2026.12.17.51
 
 ### Added
